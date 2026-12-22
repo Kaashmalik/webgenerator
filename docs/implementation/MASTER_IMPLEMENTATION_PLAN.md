@@ -134,7 +134,7 @@ SEO 69 is the demos' deliberate `noindex` ("page is blocked from indexing"); a c
 
 ## Phase 9: security and release checks
 
-- [ ] Code review and security review. No secrets in the browser bundle or in Git.
+- [x] Code review and security review. No secrets in the browser bundle or in Git. (23 Dec 2026: secret scan clean on 206 files and the builds; no visitor HTML rendered, the two raw CSS blocks come from fixed constants, JSON-LD escaped, every new-tab link has `noopener`. Content-Security-Policy from the `securityHeaders()` build hook: own origin only, inline scripts by SHA-256, no framing; `check-build` fails if an inline script is missing from it. Checked live: 34 pages, 0 blocked scripts.)
 - [ ] Every item in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 ## Phase 10: deployment
