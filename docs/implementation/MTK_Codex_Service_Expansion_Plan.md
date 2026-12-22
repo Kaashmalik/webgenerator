@@ -54,3 +54,25 @@ Work on the local webgenerator repo first. Read the current master implementatio
 Use existing page structure, URLs and approved brand styling. Add a dedicated route only when it serves a distinct purpose and can be completed with confirmed scope and suitable content. Include route, canonical, navigation and redirects in the inventory for any required URL change. Keep the demo sites noindex and their estimate transport browser-only. Keep production routing, DNS, CRM, Crisp and deployment for separately approved work.
 
 Run the existing format, lint, type, build and browser checks. Verify service cards on mobile and desktop, keyboard focus, image loading, navigation, empty and mixed estimate selections, Back/reload, and the preview payload. Record the exact tested revision, commands, browser coverage and screenshots. Keep physical-phone checks in final release QA. Report completed pages, deferred pages with reasons, asset gaps and Git status.
+
+## Free video candidates
+
+Links only. No video is downloaded or used on a page yet. The titles come from Pexels; nobody has watched the clips for this project.
+
+| Service | Candidate | Where it would go |
+| --- | --- | --- |
+| Faucets and minor plumbing | [Close-up of plumber repairing faucet](https://www.pexels.com/video/close-up-of-plumber-repairing-faucet-9890448/), chosen by the owner | Punch List general repairs |
+| Pressure washing | [Person cleaning the sidewalk with a power spray](https://www.pexels.com/video/person-cleaning-the-sidewalk-with-a-power-spray-6160411/), or [man cleaning the floor with a power spray](https://www.pexels.com/video/man-cleaning-the-floor-with-a-power-spray-6160412/) | Punch List pressure washing |
+| Interior painting | [Person painting a wall](https://www.pexels.com/video/person-painting-a-wall-6473930/). Seems to show a spray gun, so check that it suits small home jobs | Deferred interior painting page |
+| Small repairs, general | [A person using a screwdriver](https://www.pexels.com/video/a-person-using-a-screwdriver-7859358/). Seems to show technical work, so a weak match | Only if nothing better is found |
+| Moving | [A family is moving boxes into a new home](https://www.pexels.com/video/a-family-is-moving-boxes-into-a-new-home-4569388/), or [man carrying boxes of goods](https://www.pexels.com/video/video-of-man-carrying-boxes-of-goods-5043432/) | Future moving demo |
+| Still to find | Gutters, garage doors, drywall, furniture assembly, shelves, outdoor lighting, appliance repair | Punch List, Dusk and future demos |
+
+Before a clip is used:
+
+- [ ] Watch it in full: safe work, and no brands, house numbers or legible names.
+- [ ] Read the [Pexels license](https://www.pexels.com/license/) and the clip's own page. Do not imply that the people shown work for or endorse a business.
+- [ ] Record it in `ASSET_REGISTER.md` and `media/manifest.json`, and name Pexels on the Terms page.
+- [ ] Host a short, silent, compressed copy with the site. Do not embed the Pexels player: the demos load nothing from other sites.
+- [ ] Show a still picture first, never play by itself for people who ask for less motion, and give it a pause button.
+- [ ] Set a video size limit in the build check, and never present a clip as finished work.
