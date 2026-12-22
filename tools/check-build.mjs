@@ -1,4 +1,5 @@
 // Checks the built sites as files: search rules, broken links, third-party requests, image rules and size limits.
+import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -65,6 +66,16 @@ for (const app of apps) {
   const headers = files.includes('_headers') ? await readFile(path.join(dist, '_headers'), 'utf8') : '';
   if (!/^\/\*\n(?:\s+.+\n)*?\s+X-Robots-Tag: noindex, nofollow$/m.test(headers.replaceAll('\r', '')))
     fail('_headers', 'needs the noindex header for every path');
+  // The policy must let every inline script run, by its exact hash, and must not fall back to allowing any inline script.
+  const policy = headers.match(/^\s+Content-Security-Policy: (.+)$/m)?.[1] ?? '';
+  if (!policy) fail('_headers', 'needs a Content-Security-Policy');
+  if (/script-src[^;]*'unsafe-inline'/.test(policy)) fail('_headers', "script-src must not allow 'unsafe-inline'");
+  for (const [file, html] of pages)
+    for (const [, attributes, body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/\bsrc=|application\/ld\+json/.test(attributes) || !body.trim()) continue;
+      const hash = `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
+      if (!policy.includes(hash)) fail(file, `inline script is not in the Content-Security-Policy: ${body.slice(0, 50)}`);
+    }
 }
 
 // Every photo in an app must be approved in the manifest.
