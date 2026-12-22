@@ -1,4 +1,4 @@
-// Builds the Punch List site for the local lead lab, into .lab-dist. It is never published and Git ignores it.
+// Builds the Tally Home Repair site for the local lead lab, into .lab-dist. It is never published and Git ignores it.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 

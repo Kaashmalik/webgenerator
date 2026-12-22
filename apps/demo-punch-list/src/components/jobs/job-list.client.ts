@@ -28,6 +28,7 @@ if (root && jobs.length) {
       link.setAttribute('href', ids.length ? withJobs(link.getAttribute('href') ?? '', ids) : '/estimate/');
     setText('[data-count]', summary.count);
     setText('[data-time]', summary.time);
+    setText('[data-visit]', summary.visit);
     setText('[data-other-jobs]', elsewhere.length ? `Also on your list: ${elsewhere.join(', ')}` : '');
     setText(
       '[data-picked-jobs]',

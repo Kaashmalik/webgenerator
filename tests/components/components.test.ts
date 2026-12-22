@@ -52,7 +52,7 @@ describe('shared components', () => {
     expect(html).not.toContain('<img src=x');
   });
   it('labels a demo as a demo', async () => {
-    expect(await render(DemoNotice, { brand: 'Dusk' })).toContain('not a real company');
+    expect(await render(DemoNotice, { brand: 'Dusk' })).toContain('Dusk is a made-up business');
   });
   it('gives demos noindex and no business data, and gives a verified client both', async () => {
     const demo = await render(Seo, { site: dusk });

@@ -1,4 +1,5 @@
 ---
+import type { Crumb } from '@mtk/seo';
 import type { Site } from '@mtk/site-schema';
 import DemoNotice from './DemoNotice.astro';
 import MobileBar from './MobileBar.astro';
@@ -12,8 +13,10 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Pages between home and this one, for breadcrumb structured data on indexable client sites. */
+  crumbs?: Crumb[];
 }
-const { site, themeColor, title, description, noindex } = Astro.props;
+const { site, themeColor, title, description, noindex, crumbs } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,7 +26,7 @@ const { site, themeColor, title, description, noindex } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content={themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Seo {site} {title} {description} {noindex} />
+    <Seo {site} {title} {description} {noindex} {crumbs} />
     <slot name="head" />
   </head>
   <body class="bg-page text-ink font-body">

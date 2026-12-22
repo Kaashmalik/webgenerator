@@ -321,7 +321,7 @@ test('photos have no captions, and the demo bar and Terms page say what the site
   for (const path of ['', 'services/', 'services/general-repairs/', 'services/doors/', 'projects/', 'about/', 'service-areas/', 'faq/']) {
     await page.goto(`${origin}/${path}`);
     await expect(page.locator('main')).not.toContainText(/Unsplash|made with AI|sample p|not our|real site/i);
-    await expect(page.getByText('Punch List is not a real company').first()).toBeVisible();
+    await expect(page.getByText('Tally Home Repair is a made-up business').first()).toBeVisible();
   }
   await page.goto(`${origin}/terms/`);
   await expect(page.getByText(/before and after photos in the project gallery were made with AI/)).toBeVisible();

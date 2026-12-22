@@ -45,6 +45,20 @@ describe('site config', () => {
     expect(errorsOf({ ...client, phone: demo.phone })).toEqual(['phone.e164']);
     expect(errorsOf({ ...client, leads: { destination: 'preview' } })).toEqual(['leads.destination']);
   });
+  it('takes real reviews with a source link on a client site, and refuses any on a demo', () => {
+    const review = {
+      author: 'Maria G.',
+      text: 'Fixed three things in one visit.',
+      rating: 5,
+      source: 'Google',
+      url: 'https://g.page/r/example',
+      date: '2026-11-02',
+    };
+    expect(errorsOf({ ...client, reviews: [review] })).toEqual([]);
+    expect(errorsOf({ ...demo, reviews: [review] })).toEqual(['reviews']);
+    expect(errorsOf({ ...client, reviews: [{ ...review, rating: 6 }] })).toEqual(['reviews.0.rating']);
+    expect(errorsOf({ ...client, reviews: [{ ...review, url: 'http://insecure.example' }] })).toEqual(['reviews.0.url']);
+  });
   it('refuses duplicate jobs and links to other sites', () => {
     const job = { id: 'fan', label: 'Fan', minutes: 60 };
     expect(errorsOf({ ...demo, jobs: [job, job] })).toEqual(['jobs']);

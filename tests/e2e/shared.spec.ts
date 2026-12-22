@@ -7,7 +7,7 @@ const tabTo = async (page: Page, link: Locator, browserName: string) => {
   else await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
 };
-const sites = { 'Punch List': 'http://localhost:4501', Dusk: 'http://localhost:4502' };
+const sites = { 'Tally Home Repair': 'http://localhost:4501', Dusk: 'http://localhost:4502' };
 const widths = [360, 768, 1280, 1920];
 
 for (const [name, origin] of Object.entries(sites))
@@ -134,7 +134,7 @@ test.describe('without JavaScript', () => {
 });
 
 const pages = {
-  'Punch List': [
+  'Tally Home Repair': [
     'services',
     'services/drywall-and-painting',
     'services/doors',

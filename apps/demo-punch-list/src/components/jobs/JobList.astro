@@ -72,6 +72,8 @@ const empty = summarize([], site.jobs);
       <span class:list={[!examples && 'text-right']} data-time>
         {empty.time}
       </span>
+      {/* Half-day or full-day, from the timed jobs only. Empty until one is picked. */}
+      <span class:list={['basis-full text-sm font-semibold empty:hidden', !examples && 'text-right']} data-visit></span>
     </p>
     <slot />
   </div>

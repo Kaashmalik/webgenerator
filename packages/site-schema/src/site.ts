@@ -44,6 +44,21 @@ export const verificationSchema = z.object({
   permissionForPhotos: z.literal(true),
 });
 
+/**
+ * A review a real customer left on a public platform, copied word for word with a link to it.
+ * Never on a demo. No rating markup is built from these: search engines ignore self-published business ratings.
+ */
+export const reviewSchema = z.object({
+  /** First name and last initial, as the platform shows it. */
+  author: text(40),
+  text: text(500),
+  rating: z.number().int().min(1).max(5),
+  /** Where it was left, for example "Google". */
+  source: text(30),
+  url: z.url({ protocol: /^https$/ }),
+  date: z.iso.date(),
+});
+
 const uniqueIds = (items: { id: string }[]) => new Set(items.map((item) => item.id)).size === items.length;
 
 export const siteSchema = z
@@ -66,6 +81,7 @@ export const siteSchema = z
     leads: z.object({ destination: leadDestinationSchema }),
     chat: chatSchema.default({ provider: 'none' }),
     verification: verificationSchema.optional(),
+    reviews: z.array(reviewSchema).max(12).default([]),
   })
   .superRefine((site, ctx) => {
     const fail = (path: string[], message: string) => ctx.addIssue({ code: 'custom', path, message });
@@ -74,6 +90,7 @@ export const siteSchema = z
       if (!['preview', 'mtkcodex'].includes(site.leads.destination)) fail(['leads', 'destination'], 'Demo leads may only go to preview or mtkcodex');
       if (!/^\+1\d{3}55501\d{2}$/.test(site.phone.e164)) fail(['phone', 'e164'], 'Demos must use a fictional 555-01XX number');
       if (site.verification) fail(['verification'], 'A demo is fictional and cannot be verified');
+      if (site.reviews.length) fail(['reviews'], 'A demo business has no customers, so it can have no reviews');
       return;
     }
     if (!site.verification) fail(['verification'], 'A client site needs verified facts and photo permission');
@@ -86,6 +103,7 @@ export type SiteInput = z.input<typeof siteSchema>;
 export type Job = z.infer<typeof jobSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Faq = z.infer<typeof faqSchema>;
+export type Review = z.infer<typeof reviewSchema>;
 export type LinkItem = z.infer<typeof linkSchema>;
 
 /** Validates a site config. The build stops with a readable message when it is wrong. */

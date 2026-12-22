@@ -78,7 +78,7 @@ test('the preview payload is complete, and stays in the browser', async ({ page 
     message: 'Side gate is locked. <b>Ring first</b>',
     landingPage: '/estimate/',
     utm: { source: 'text', medium: '', campaign: 'spring' },
-    consentText: 'Punch List may contact me about this request.',
+    consentText: 'Tally Home Repair may contact me about this request.',
     submittedAt: expect.stringMatching(/^\d{4}-\d\d-\d\dT/),
   });
   expect(second!['submissionId']).not.toBe(first!['submissionId']);

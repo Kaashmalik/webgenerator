@@ -2,7 +2,7 @@
 @import '@fontsource-variable/archivo/wdth.css';
 @source '../../../../packages/ui/src';
 
-/* Punch List: porcelain, spruce and tape-measure yellow, with wide workwear lettering and square corners. */
+/* Tally Home Repair: porcelain, spruce and tape-measure yellow, with wide workwear lettering and square corners. */
 @theme {
   --font-body: 'Archivo Variable', system-ui, sans-serif;
   --color-page: #eef2f0;

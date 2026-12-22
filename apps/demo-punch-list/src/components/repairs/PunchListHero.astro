@@ -26,7 +26,14 @@ const shown = site.jobs.filter((job) => repairs[job.id]);
       return (
         <figure data-repair={job.id} hidden={index !== 0}>
           <div class="punch-print" style={focusStyle(repair)}>
-            <Photo src={repair.src} alt={repair.alt} sizes="(min-width: 64rem) 349px, 200px" widths={[200, 349]} quality={80} priority={index === 0} />
+            <Photo
+              src={repair.src}
+              alt={repair.alt}
+              sizes="(min-width: 64rem) 349px, (min-width: 40rem) 10rem, 7rem"
+              widths={[200, 349]}
+              quality={80}
+              priority={index === 0}
+            />
           </div>
           <figcaption>
             <p class="punch-name">{job.label}</p>
@@ -37,6 +44,12 @@ const shown = site.jobs.filter((job) => repairs[job.id]);
       );
     })}
   </div>
+  {/* Wide screens only: on a phone the same promises are in the next section, and the list comes first. */}
+  <ul class="punch-promise" aria-label="How a visit works">
+    <li>One written price for the whole list</li>
+    <li>Nothing extra without your yes</li>
+    <li>Every item checked off with you before we leave</li>
+  </ul>
   {/* Other pages link here. The tabindex lets the link move keyboard focus to the list as well as the view. */}
   <div class="punch-jobs" id="punch-list" tabindex="-1" role="group" aria-label="Repair list">
     <JobList title="Your punch list" jobs={shown} examples={repairs}>

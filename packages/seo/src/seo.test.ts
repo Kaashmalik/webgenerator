@@ -19,9 +19,27 @@ describe('page SEO', () => {
     });
     expect(pageSeo(client, { path: '/thanks/', noindex: true })).toMatchObject({ robots: 'noindex, nofollow', jsonLd: [] });
   });
+  it('adds a breadcrumb trail from the home page, only where business data is allowed', () => {
+    const crumbs = [
+      { name: 'Services', path: '/services/' },
+      { name: 'Gutters', path: '/services/gutters/' },
+    ];
+    const ld = pageSeo(client, { path: '/services/gutters/', crumbs }).jsonLd;
+    expect(ld).toHaveLength(2);
+    expect(ld[1]).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: 'Example', item: 'https://example.com/' },
+        { position: 2, name: 'Services', item: 'https://example.com/services/' },
+        { position: 3, name: 'Gutters', item: 'https://example.com/services/gutters/' },
+      ],
+    });
+    expect(pageSeo(demo, { path: '/services/gutters/', crumbs }).jsonLd).toEqual([]);
+    expect(pageSeo(client, { path: '/thanks/', noindex: true, crumbs }).jsonLd).toEqual([]);
+  });
   it('lets crawlers read the noindex rule and lists no demo sitemap', () => {
     expect(robotsTxt(demo)).not.toMatch(/Disallow|Sitemap/);
-    expect(robotsTxt(client)).toContain('https://example.com/sitemap-index.xml');
+    expect(robotsTxt(client)).toContain('https://example.com/sitemap.xml');
   });
   it('cannot be broken out of a script tag', () => {
     expect(jsonLdText({ name: '</script><b>' })).not.toContain('</script>');

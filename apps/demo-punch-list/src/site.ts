@@ -6,10 +6,10 @@ const lab = process.env['LEAD_LAB'] === '1';
 export const site = defineSite({
   id: 'demo-punch-list',
   kind: 'demo',
-  brand: 'Punch List',
+  brand: 'Tally Home Repair',
   trade: 'handyman',
   origin: 'https://handyman-demo.mtkcodex.tech',
-  title: 'Punch List: handyman website demo',
+  title: 'Tally Home Repair: handyman website demo',
   description: 'A demo handyman website by MTK Codex. Tick the repairs you need, see an example of each and ask for one written price.',
   phone: { display: '555-0118', e164: '+15555550118' },
   navigation: [

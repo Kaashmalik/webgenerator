@@ -5,8 +5,8 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
 const checks = [
-  ['Punch List home cards', 'http://localhost:4501/', '#services li h3 a, #services li p'],
-  ['Punch List service cards', 'http://localhost:4501/services/', 'main li h3 a, main li p'],
+  ['Tally Home Repair home cards', 'http://localhost:4501/', '#services li h3 a, #services li p'],
+  ['Tally Home Repair service cards', 'http://localhost:4501/services/', 'main li h3 a, main li p'],
   ...[0, 30, 58, 100].map((time) => [
     `Dusk hero, slider ${time}`,
     'http://localhost:4502/',

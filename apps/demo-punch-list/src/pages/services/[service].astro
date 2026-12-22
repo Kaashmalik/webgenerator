@@ -7,7 +7,7 @@ import JobList from '../../components/jobs/JobList.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import BeforeAfter from '../../components/repairs/BeforeAfter.astro';
 import { projects } from '../../content/projects.ts';
-import { serviceDetails, topics, type Topic } from '../../content/services.ts';
+import { serviceDetails, serviceReferences, serviceSeo, topics, type Topic } from '../../content/services.ts';
 import Layout from '../../layouts/Layout.astro';
 import { servicePhotos } from '../../photos.ts';
 import { site } from '../../site.ts';
@@ -41,11 +41,29 @@ const parent = 'parent' in service ? site.services.find((item) => item.id === se
 const closer = topics.filter((item) => item.id !== service.id && item.parent === (parent?.id ?? service.id));
 const others = site.services.filter((item) => item.id !== service.id);
 const link = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-4';
+const seo = serviceSeo[service.id];
+const reference = serviceReferences[service.id];
+const crumbs = [
+  { name: 'Services', path: '/services/' },
+  ...(parent ? [{ name: parent.title, path: parent.href }] : []),
+  { name: service.title, path: service.href },
+];
+/** The same visit on every service, in the order it happens. Process promises of the sample business, like the rest of its copy. */
+const visitDay = [
+  { title: 'On the way', text: 'You get a text with the technician’s name when they set off.' },
+  { title: 'Anything new is written first', text: 'If we find more to do, we write it down with its price. Nothing starts without your yes.' },
+  { title: 'Floors covered, mess gone', text: 'Drop cloths down before work starts. Dust, offcuts and packaging leave with us.' },
+  { title: 'Walk the list together', text: 'We check off every job with you before we leave.' },
+];
 ---
 
 <Layout
-  title={service.title}
-  description={`${service.title}: what the technician can handle, what we confirm before a visit and how to ask for an estimate. Handyman demo by MTK Codex.`}
+  title={seo?.title ?? service.title}
+  description={
+    seo?.description ??
+    `${service.title}: what the technician can handle, what we confirm before a visit and how to ask for an estimate. Handyman demo by MTK Codex.`
+  }
+  {crumbs}
 >
   <PageIntro
     title={detail.heading}
@@ -126,6 +144,59 @@ const link = 'inline-flex min-h-11 items-center font-semibold underline underlin
         <p class="mt-2 max-w-prose">{detail.prepare}</p>
       </div>
     </div>
+  </section>
+
+  {reference && (
+    <section class="px-gutter grid gap-x-[5vw] gap-y-8 bg-white py-16 lg:grid-cols-[1fr_1.4fr] lg:py-24">
+      <div>
+        <h2 class="heading-lg">{reference.title}</h2>
+        <p class="mt-5 max-w-prose text-lg">{reference.intro}</p>
+        <p class="mt-4 max-w-prose">{reference.note}</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left tabular-nums">
+          <caption class="sr-only">{reference.title}</caption>
+          <thead>
+            <tr class="border-rule border-b-2">
+              {reference.columns.map((column) => (
+                <th scope="col" class="py-3 pr-4 font-bold">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {reference.rows.map(([label, ...cells]) => (
+              <tr class="border-line border-b">
+                <th scope="row" class="py-3 pr-4 font-semibold">
+                  {label}
+                </th>
+                {cells.map((cell) => (
+                  <td class="py-3 pr-4">{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="px-gutter bg-sky py-16 lg:py-24" aria-labelledby="visit-day">
+    <h2 id="visit-day" class="heading-lg">
+      What happens on the day
+    </h2>
+    <ol class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+      {visitDay.map((step, index) => (
+        <li class="border-rule border-t-2 pt-4">
+          <p class="text-2xl leading-tight font-black [font-stretch:122%]" aria-hidden="true">
+            {index + 1}
+          </p>
+          <h3 class="mt-2 text-xl font-bold">{step.title}</h3>
+          <p class="mt-1">{step.text}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
   {examples.length > 0 && (

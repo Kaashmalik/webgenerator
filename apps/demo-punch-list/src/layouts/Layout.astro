@@ -1,5 +1,6 @@
 ---
 import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import type { Crumb } from '@mtk/seo';
 import BaseLayout from '@mtk/ui/BaseLayout.astro';
 import SiteHeader from '@mtk/ui/SiteHeader.astro';
 import { site } from '../site.ts';
@@ -9,7 +10,10 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  crumbs?: Crumb[];
 }
+const [name, ...rest] = site.brand.split(' ');
+const trade = rest.join(' ');
 ---
 
 <BaseLayout {site} themeColor="#143d33" {...Astro.props}>
@@ -17,10 +21,48 @@ interface Props {
   <div slot="header" class="bg-sky">
     <SiteHeader {site}>
       <img src="/favicon.svg" alt="" width="28" height="28" />
-      <span class="text-xl font-black [font-stretch:122%]">{site.brand}</span>
+      {/* One line: the short name carries the brand in heavy wide type, the trade follows lighter and narrower, so it fits beside the menu at 360px. */}
+      <span class="whitespace-nowrap leading-none">
+        <span class="text-xl font-black [font-stretch:122%] sm:text-2xl">{name}</span>
+        {trade && <span class="text-[0.95rem] font-semibold sm:text-base"> {trade}</span>}
+      </span>
     </SiteHeader>
   </div>
   <slot />
+  <div slot="footer" class="mb-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+    <div>
+      <h2 class="font-bold">Services</h2>
+      <ul>
+        {site.services.map((service) => (
+          <li>
+            <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={service.href}>
+              {service.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-bold">Company</h2>
+      <ul>
+        {site.navigation
+          .filter((item) => item.href !== '/services/')
+          .map((item) => (
+            <li>
+              <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-bold">Hours</h2>
+      <p class="mt-2">Monday to Friday, 8 am to 6 pm</p>
+      <p>Saturday, 9 am to 2 pm</p>
+      <p class="mt-3">Quotes answered within one working day.</p>
+    </div>
+  </div>
   <nav slot="footer" aria-label="More" class="flex flex-wrap gap-x-6">
     <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/privacy/">
       Privacy

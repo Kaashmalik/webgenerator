@@ -318,6 +318,13 @@ importers:
       '@mtk/site-schema':
         specifier: workspace:*
         version: link:../site-schema
+    devDependencies:
+      '@types/node':
+        specifier: 24.19.5
+        version: 24.19.5
+      astro:
+        specifier: 7.5.3
+        version: 7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1)
 
   packages/site-schema:
     dependencies:

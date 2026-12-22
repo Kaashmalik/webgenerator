@@ -1,23 +1,27 @@
 # Deployment guide (nothing is deployed yet)
 
-Deploying needs the owner's yes each time.
+Deploying needs the owner's yes each time. The MTK Codex site stays on Vercel. The two demos and every client site go on Cloudflare (decision 30). The MTK Codex service page links to the live demos and shows their screenshots.
 
-## Demos: Vercel
+## Demos: Cloudflare Pages
 
-One Vercel project per demo, because `mtkcodex.tech` DNS is already there.
+One Pages project per demo. Each app already has its `wrangler.jsonc` and `public/_headers`.
 
 | Setting | Value |
 | --- | --- |
-| Root directory | `apps/demo-punch-list` or `apps/demo-dusk`, with files outside it included |
+| Pages project | `tally-home-repair-demo` (from `apps/demo-punch-list`), `dusk-lighting-demo` (from `apps/demo-dusk`) |
 | Install | `corepack pnpm install --frozen-lockfile` |
-| Build | `corepack pnpm run build` |
-| Output | `dist` |
+| Build | `corepack pnpm --filter <app> run build` |
+| Output | `dist`. Pages serves `about/index.html` at `/about/`, matching Astro's `trailingSlash: 'always'`, and uses `404.html` for missing pages |
 | Node | 24 |
 | Address | `handyman-demo.mtkcodex.tech`, `lighting-demo.mtkcodex.tech` |
 
-`vercel.json` in each app sends `noindex` and basic security headers. A content security policy is a Phase 9 task, because it depends on Crisp.
+Deploy from the app folder after a build: `npx wrangler pages deploy` (Wrangler is not a project dependency). The first deploy gives a `<project>.pages.dev` address.
 
-Order: preview deployment, phone and desktop check, owner approval, record current DNS, add the address, check again. To roll back, promote the previous deployment in Vercel.
+`public/_headers` sends `noindex` and basic security headers on every path, and caches `/_astro/` files for a year. `check-build.mjs` fails if the noindex header is missing. A content security policy is a Phase 9 task, because it depends on Crisp.
+
+**Custom address, with DNS staying on Vercel:** in the Pages project, add the custom domain (for example `handyman-demo.mtkcodex.tech`). Then in Vercel DNS add a CNAME record from `handyman-demo` to `tally-home-repair-demo.pages.dev`, and from `lighting-demo` to `dusk-lighting-demo.pages.dev`. Nothing else in `mtkcodex.tech` changes.
+
+Order: build, `check-build`, deploy to `pages.dev`, phone and desktop check, owner approval, then the custom address and CNAME, check again. To roll back, choose the previous deployment in the Pages dashboard and roll back to it.
 
 ## Client sites: Cloudflare
 
@@ -28,12 +32,11 @@ One Worker with static assets per client, inside the client's own domain zone. R
 {
   "name": "client-example",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
 }
 ```
 
-- Headers go in `public/_headers`, because Cloudflare does not read `vercel.json`.
-- Preview addresses must send `noindex`. The live address must not.
+- Headers go in `public/_headers`. A client site's live address must **not** send `noindex`; its previews must.
 - To roll back, use `wrangler rollback`.
 
 ## Settings per site (Phase 5)

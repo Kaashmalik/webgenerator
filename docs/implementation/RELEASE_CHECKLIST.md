@@ -10,7 +10,7 @@
 | Text over photos checked by eye | **Open.** Needs a person. Measured first: every Punch List text over a photo is 11 or higher, where 4.5 is needed |
 | WebKit and Firefox results recorded | Done, below |
 | Real Safari on an iPhone or Mac | **Open, final check.** Never tested. WebKit on Windows does not count |
-| Lead figures in Git history | **Open. Blocks any push.** Local commit `cd4a306` holds an early copy of the service plan with JellyBean lead totals. Later commits remove them from the files, but not from history. Rewrite that commit before the first push |
+| Lead figures in Git history | **Done.** The public repository (github.com/Kaashmalik/webgenerator) was started on 22 December 2026 from two clean commits taken from the MTK Codex handoff branch. Commit `cd4a306` is not in it, and no file in either commit holds lead figures |
 | Service scope | **Open.** Sample copy on both demos, pending client confirmation |
 | Lighting compatibility guide | **Open.** Needs checked facts for each brand, with sources |
 | Missing photos | **Open.** Garage door before and after, furniture being assembled, indoor painting. List: [12-service-map.md](12-service-map.md) |

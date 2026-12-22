@@ -59,3 +59,9 @@ All photos: Unsplash License (free commercial use, credit not required), downloa
 **Drawn in code, owned by MTK Codex:** Punch List house, tape measure, Dusk roofline house, roofline light effects, icons in the drafts.
 
 **Fonts:** Archivo and Jost, both SIL Open Font License 1.1, self-hosted from Fontsource 5.3.1. Sofia Sans and Gabarito are used only in the B references.
+
+**Share images, 22 December 2026**
+
+| File | Source | Note |
+| --- | --- | --- |
+| `apps/demo-punch-list/public/og.jpg`, `apps/demo-dusk/public/og.jpg` | Screenshots of each site's own home page at 1200 x 630, made from the approved photos above | Shown when a link is shared. They include the "Sample website by MTK Codex" bar. Retake them when the home page changes |

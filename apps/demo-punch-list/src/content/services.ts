@@ -301,3 +301,67 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
 };
+
+/**
+ * Search titles and descriptions, led by the words people type ("drywall repair", "TV mounting"). Sample copy like the rest.
+ * The title gets " | brand" added; keep it under 41 characters so the whole title stays near 60.
+ */
+export const serviceSeo: Record<string, { title: string; description: string }> = {
+  'drywall-and-painting': {
+    title: 'Drywall Repair and Touch-Up Painting',
+    description: 'Drywall holes, cracks and dents patched, sanded and painted to match. Add trim or a single wall to the same visit for one written price.',
+  },
+  doors: {
+    title: 'Door and Sliding Window Repair',
+    description: 'Sticking, dragging or off-track doors and sliding windows fixed: hinges, latches, rollers and tracks. One written price for your list.',
+  },
+  'mounting-and-shelves': {
+    title: 'TV Mounting and Shelf Installation',
+    description: 'TVs, shelves, pictures and rails mounted level, into studs or the right anchors. Includes a TV size and viewing distance guide.',
+  },
+  'furniture-assembly': {
+    title: 'Furniture Assembly Service',
+    description: 'Flat-pack beds, desks and storage assembled, levelled and, where needed, fixed to the wall. Add other small jobs to the same visit.',
+  },
+  'gutters-and-outside': {
+    title: 'Gutters, Gates and Pressure Washing',
+    description: 'Outside jobs in one visit: gutters cleaned and refastened, leaning gates fixed, and driveways, paths and patios pressure washed.',
+  },
+  'general-repairs': {
+    title: 'Handyman Repairs: Faucets, Fans and More',
+    description: 'Dripping faucets, dead ceiling fans, loose cabinet doors and crooked shelves fixed in one handyman visit, with one written price.',
+  },
+  gutters: {
+    title: 'Gutter Cleaning and Repair',
+    description: 'Gutters cleared and checked, and sagging runs refastened, so rain goes to the downspout instead of down your wall.',
+  },
+  'garage-doors': {
+    title: 'Garage Door Repair Assessment',
+    description: 'A first look at a noisy or sticking garage door, with small fixes on the spot. Springs, cables and openers go to a specialist.',
+  },
+  'pressure-washing': {
+    title: 'Pressure Washing: Driveways and Patios',
+    description: 'Driveways, patios and paths pressure washed back to clean, at the right pressure for each surface. Add it to a handyman visit.',
+  },
+};
+
+export type Reference = { title: string; intro: string; columns: string[]; rows: string[][]; note: string };
+
+/** Plain rule-of-thumb tables that answer a question people search for. General guidance, not a claim about the business. */
+export const serviceReferences: Record<string, Reference> = {
+  'mounting-and-shelves': {
+    title: 'TV size and viewing distance',
+    intro:
+      'For a 4K TV, sit about 1 to 1.5 times the screen size away. Mount it so the middle of the screen is near eye level when you sit, about 42 inches from the floor.',
+    columns: ['Screen size', 'Sit this far away'],
+    rows: [
+      ['43 inches', '3.6 to 5.4 feet'],
+      ['50 inches', '4.2 to 6.3 feet'],
+      ['55 inches', '4.6 to 6.9 feet'],
+      ['65 inches', '5.4 to 8.1 feet'],
+      ['75 inches', '6.3 to 9.4 feet'],
+      ['85 inches', '7.1 to 10.6 feet'],
+    ],
+    note: 'A rule of thumb. Above a fireplace the screen sits higher, so a tilting mount helps. We confirm the wall and the height with you before drilling.',
+  },
+};

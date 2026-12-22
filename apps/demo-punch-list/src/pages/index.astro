@@ -2,6 +2,7 @@
 import CtaBand from '@mtk/ui/CtaBand.astro';
 import Faq from '@mtk/ui/Faq.astro';
 import Photo from '@mtk/ui/Photo.astro';
+import Reviews from '@mtk/ui/Reviews.astro';
 import ServiceCard from '@mtk/ui/ServiceCard.astro';
 import PunchListHero from '../components/repairs/PunchListHero.astro';
 import Layout from '../layouts/Layout.astro';
@@ -67,6 +68,8 @@ const steps = [
       </a>
     </p>
   </section>
+
+  <Reviews reviews={site.reviews} />
 
   <section id="faq" class="px-gutter grid gap-x-[6vw] gap-y-8 bg-white py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28">
     <h2 class="heading-lg">Before you book</h2>

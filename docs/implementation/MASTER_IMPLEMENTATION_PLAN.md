@@ -16,9 +16,9 @@ Version 2.1, 22 December 2026. Combines the original Word plan, the phased playb
 | 5 | MTK Codex connection (Crisp and forms) | Local preparation **approved** at `68de2da`. **Not connected**; the first public release is browser-only: [07-lead-connection.md](07-lead-connection.md) |
 | 6 | MTK Codex service page | Built on the local branch `feat/home-service-websites` in the `mtkcodex` repository. **Not published**: [11-service-page.md](11-service-page.md) |
 | 7 | Dusk demo | All pages built. Brand compatibility guide and owner approval open: [10-dusk.md](10-dusk.md) |
-| 8 | SEO, accessibility, performance | Some automated checks done. Lighthouse and manual checks open |
+| 8 | SEO, accessibility, performance | **Done except the manual keyboard and contrast pass.** Lighthouse mobile 97 to 100 on performance, 100 on accessibility and best practices |
 | 9 | Security and release checks | Not started |
-| 10 | Deployment | Not started |
+| 10 | Deployment | Both demos on Cloudflare Pages previews (`tally-home-repair-demo.pages.dev`, `dusk-lighting-demo.pages.dev`), 22 December 2026. Custom addresses and release gates open |
 | 11 | Generator and pilot clients | Not started |
 
 Service growth across the demos and the agency catalog follows the [service expansion plan](MTK_Codex_Service_Expansion_Plan.md). Current state: [12-service-map.md](12-service-map.md).
@@ -42,7 +42,7 @@ Service growth across the demos and the agency catalog follows the [service expa
 - [x] Artwork, styling, logic and page script in separate files.
 - [x] Photo review, retouching and AVIF/WebP pipeline.
 - [x] Quote contract and submission interface, sending nothing.
-- [x] Deployment guide for Vercel and Cloudflare.
+- [x] Deployment guide for Cloudflare (demos and client sites).
 - [ ] CI run on GitHub. The workflow is written, but cannot run until the owner approves a push.
 
 **Acceptance evidence, 22 December 2026, on this computer:**
@@ -114,10 +114,23 @@ Work happens on a branch of the `mtkcodex` repository.
 
 ## Phase 8: SEO, accessibility, performance
 
-- [ ] Titles, descriptions, canonicals, sitemap, robots, social images. Structured data only for true facts.
-- [ ] Demos stay `noindex`. The service page is indexed.
-- [ ] WCAG 2.2 AA: automated checks plus a manual keyboard and contrast pass, including text over photos.
-- [ ] Mobile lab targets: LCP under 2.5 s, CLS under 0.1, Lighthouse 95+ on main pages, measured with Crisp loaded.
+- [x] Titles, descriptions, canonicals, sitemap, robots, social images. Structured data only for true facts. Keyword-led titles and descriptions for every handyman service page (`serviceSeo`); `og:image` and `twitter:card` on every page from `public/og.jpg`; `sitemap.xml` written after the build from pages marked `index, follow` only (`@mtk/seo/astro`), so demos get none; breadcrumb and business data only on verified, indexable client pages.
+- [x] Demos stay `noindex`: page tag plus Cloudflare `_headers`. The service page on the MTK Codex site is indexed (that repository).
+- [ ] WCAG 2.2 AA: automated checks pass (axe in every browser test, Lighthouse accessibility 100). The manual keyboard and contrast pass, including text over photos, still needs a person.
+- [x] Mobile lab targets without Crisp: see the table. Recheck once Crisp is connected (Phase 5b).
+
+**Lighthouse, mobile, 22 December 2026, production builds on this computer:**
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| Tally home | 99 | 100 | 100 | 69 | 2.1 s | 0 |
+| Tally gutters | 98 | 100 | 100 | 69 | 2.3 s | 0 |
+| Tally estimate | 100 | 100 | 100 | 69 | 1.7 s | 0.001 |
+| Dusk home | 97 | 100 | 100 | 69 | 2.1 s | 0 |
+
+SEO 69 is the demos' deliberate `noindex` ("page is blocked from indexing"); a client build is not blocked. After the run: CSS is inlined into each page (it blocked the first paint by about 150 ms), and the Tally hero photo's `sizes` now matches its frame, so phones fetch the 200 px file instead of 349 px.
+
+**Features taken from a review of US and UK handyman sites (Ace Handyman Services, Taskrabbit, Fantastic Handyman), as ideas only:** visit length on the list (half-day, full-day, more), "What happens on the day" on every service page, a TV size and viewing distance table, and a reviews section that the schema allows only on a verified client site with a link to each original review. Not taken: star ratings, press logos and insurance claims (none are true of a sample business), published prices (owner decision pending).
 
 ## Phase 9: security and release checks
 
@@ -126,7 +139,7 @@ Work happens on a branch of the `mtkcodex` repository.
 
 ## Phase 10: deployment
 
-- [ ] Demos: Vercel previews, then `handyman-demo.mtkcodex.tech` and `lighting-demo.mtkcodex.tech`.
+- [ ] Demos: Cloudflare Pages previews (`pages.dev`), then `handyman-demo.mtkcodex.tech` and `lighting-demo.mtkcodex.tech` by CNAME from the Vercel DNS.
 - [ ] Client sites: Cloudflare, in the client's own domain zone. Recheck limits and prices first.
 - [ ] Written rollback tested once before launch. Errors and lead delivery checked daily for the first three days.
 

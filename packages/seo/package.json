@@ -4,12 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./sitemap": "./src/sitemap.ts",
+    "./astro": "./src/astro.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@mtk/site-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "astro": "7.5.3"
   }
 }

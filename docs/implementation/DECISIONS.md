@@ -3,7 +3,7 @@
 | # | Decision | Why | Status |
 | --- | --- | --- | --- |
 | 1 | Astro + Tailwind for demos and client sites | Fast static pages, little script | Agreed |
-| 2 | Demos on Vercel, client sites on Cloudflare | `mtkcodex.tech` DNS is already on Vercel; Cloudflare serves static files free and suits many client domains | Changed from "Cloudflare for all" |
+| 2 | Demos on Vercel, client sites on Cloudflare | `mtkcodex.tech` DNS is already on Vercel; Cloudflare serves static files free and suits many client domains | Changed from "Cloudflare for all". **Replaced by 30** |
 | 3 | Demos connect to MTK Codex first; Jelly Bean or the client's CRM after a sale | Owner instruction, 22 Dec 2026 | Agreed |
 | 4 | New Crisp workspace and new webhook for MTK Codex | It has no Crisp today | Workspace needed from owner |
 | 5 | Free images only, matched to common home-service jobs | Owner instruction | Agreed |
@@ -30,6 +30,8 @@
 | 26 | Demo links on the service page stay off until both demos are public (`DEMOS_LIVE`) | No dead links | My call; change it at launch |
 | 27 | No captions under photos and no "on a real site" asides in either demo. Replaces the caption rule in 25 | Owner instruction: the demos should read like finished sites. The demo bar, footer line, Terms page and noindex stay, so nobody takes them for a real company | **Owner decision** 22 Dec 2026 |
 | 28 | The service expansion plan sets the order of new pages. No JellyBean figures are kept in either repository | Owner approved the report for planning only. Rule 4 of the master plan stands, with no exception: no figures, report file, customer records or messages | **Owner decision** 22 Dec 2026 |
+| 29 | The handyman demo's brand is Tally Home Repair, not Punch List. "Punch list" stays as the trade term in copy, and folder, package and test names keep `punch-list` | Many real US handyman businesses trade as Punch List (Punch List Pros, PunchList LLC, Punch List Complete LLC); a web search found none called Tally Home Repair | **Owner decision** 22 Dec 2026 |
+| 30 | Demos on Cloudflare Pages too, not Vercel. The MTK Codex site stays on Vercel and links to the live demos and their screenshots. Each app has `wrangler.jsonc` (Pages) and `public/_headers`; `vercel.json` removed. Replaces 2 | One host for demos and client sites, so the demos show the speed and setup a client gets. Pages, not Workers: a Pages custom subdomain works with a CNAME in the existing Vercel DNS, so `mtkcodex.tech` does not move | **Owner decision** 22 Dec 2026 |
 
 ## Independent review findings (Codex, 22 December 2026)
 
@@ -41,6 +43,6 @@
 | Check both designs across widths | 360, 768, 1280, 1920 px, homepage and parts page | `shared.spec.ts` |
 | Optimize the Dusk hero | 748 KB original; phones now get an AVIF under 150 KB, the largest is 155 KB | `dusk.spec.ts`, `check-build.mjs` |
 | Verify font licenses | Archivo and Jost: SIL Open Font License 1.1, commercial use allowed. License file ships with each site | `public/font-license.txt` |
-| Demos must be noindex | Config refuses an indexable demo; page tag and Vercel header both set | `schema.test.ts`, `check-build.mjs` |
+| Demos must be noindex | Config refuses an indexable demo; page tag and Cloudflare `_headers` both set | `schema.test.ts`, `check-build.mjs` |
 | Crisp must stay optional | Off by default; no chat code on the page | `schema.test.ts`, `check-build.mjs` |
 | Keep demo leads apart from production CRM data | Demo configs cannot name a client CRM; nothing is sent in Phase 3 | `schema.test.ts`, `connect.test.ts` |

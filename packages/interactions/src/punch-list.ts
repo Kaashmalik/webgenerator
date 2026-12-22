@@ -22,6 +22,18 @@ export function formatMinutes(total: number): string {
 /** The time shown beside one job. */
 export const jobTime = (job: JobLike): string => (job.minutes === undefined ? ASSESS : formatMinutes(job.minutes));
 
+/** Half-day and full-day visits, the way most handyman firms book a list. */
+export const HALF_DAY = 4 * 60;
+export const FULL_DAY = 8 * 60;
+
+/** Which visit the timed jobs fit in. Empty when nothing timed is picked: jobs to assess have no length yet. */
+export function visitLength(minutes: number): string {
+  if (minutes <= 0) return '';
+  if (minutes <= HALF_DAY) return 'Fits in a half-day visit';
+  if (minutes <= FULL_DAY) return 'Fits in a full-day visit';
+  return 'More than a day: we suggest how to split it';
+}
+
 export function summarize(ids: readonly string[], jobs: readonly JobLike[]) {
   const picked = jobs.filter((job) => ids.includes(job.id));
   const minutes = picked.reduce((sum, job) => sum + (job.minutes ?? 0), 0);
@@ -31,6 +43,7 @@ export function summarize(ids: readonly string[], jobs: readonly JobLike[]) {
     labels: picked.map((job) => job.label),
     minutes,
     toAssess,
+    visit: visitLength(minutes),
     count: picked.length === 0 ? 'Nothing yet' : `${picked.length} ${picked.length === 1 ? 'job' : 'jobs'}`,
     time: picked.length === 0 ? 'Pick a job to start' : toAssess === picked.length ? ASSESS : toAssess ? `${timed}, plus ${toAssess} to assess` : timed,
   };

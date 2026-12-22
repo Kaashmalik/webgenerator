@@ -41,7 +41,11 @@ for (const app of apps) {
 
   const size = async (ext) => Promise.all(files.filter((name) => name.endsWith(ext)).map(async (name) => (await stat(path.join(dist, name))).size / 1024));
   const sum = (list) => list.reduce((a, b) => a + b, 0);
-  const report = { css: sum(await size('.css')), js: sum(await size('.js')), largestAvif: Math.max(...(await size('.avif'))) };
+  // CSS is inlined into each page, so the limit applies to the heaviest page: its inline styles plus any stylesheet files.
+  const inlineCss = [...pages.values()].map((html) =>
+    sum([...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(([, css]) => Buffer.byteLength(css) / 1024)),
+  );
+  const report = { css: Math.max(0, ...inlineCss) + sum(await size('.css')), js: sum(await size('.js')), largestAvif: Math.max(...(await size('.avif'))) };
   for (const [key, value] of Object.entries(report)) if (value > LIMITS[key]) fail('', `${key} is ${value.toFixed(0)} KB, limit ${LIMITS[key]} KB`);
   console.log(
     `${app}: ${pages.size} pages, ${Object.entries(report)
@@ -57,8 +61,10 @@ for (const app of apps) {
     if (/x-mtk-(signature|time|site)|signing key/i.test(text)) fail(file, 'contains server-only lead code');
   }
 
-  const vercel = await readFile(path.join(root, 'apps', app, 'vercel.json'), 'utf8');
-  if (!vercel.includes('"noindex, nofollow"')) fail('vercel.json', 'needs the noindex header');
+  // Cloudflare sends these headers. Without the file, search engines could index a demo.
+  const headers = files.includes('_headers') ? await readFile(path.join(dist, '_headers'), 'utf8') : '';
+  if (!/^\/\*\n(?:\s+.+\n)*?\s+X-Robots-Tag: noindex, nofollow$/m.test(headers.replaceAll('\r', '')))
+    fail('_headers', 'needs the noindex header for every path');
 }
 
 // Every photo in an app must be approved in the manifest.

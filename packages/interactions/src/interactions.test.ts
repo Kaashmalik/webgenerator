@@ -12,6 +12,7 @@ import {
   sceneHint,
   slotColors,
   summarize,
+  visitLength,
   withJobs,
   type DuskState,
   type Tab,
@@ -31,12 +32,22 @@ describe('punch list', () => {
       toAssess: 0,
       count: '2 jobs',
       time: 'About 1 hr 15 min',
+      visit: 'Fits in a half-day visit',
     });
     expect(summarize(['gutter'], jobs)).toMatchObject({ count: '1 job', time: 'About 1 hr' });
     const more = [...jobs, { id: 'garage-door', label: 'Garage door repair' }];
     expect(summarize(['faucet', 'garage-door'], more)).toMatchObject({ count: '2 jobs', minutes: 45, toAssess: 1, time: 'About 45 min, plus 1 to assess' });
     expect(summarize(['garage-door'], more)).toMatchObject({ count: '1 job', minutes: 0, time: 'Assessment required' });
     expect(summarize([], jobs)).toMatchObject({ count: 'Nothing yet' });
+  });
+  it('says which visit the timed jobs fit in', () => {
+    expect(visitLength(0)).toBe('');
+    expect(visitLength(240)).toBe('Fits in a half-day visit');
+    expect(visitLength(241)).toBe('Fits in a full-day visit');
+    expect(visitLength(480)).toBe('Fits in a full-day visit');
+    expect(visitLength(481)).toBe('More than a day: we suggest how to split it');
+    // Jobs to assess add no time, so they never change the visit length.
+    expect(summarize(['garage-door'], [{ id: 'garage-door', label: 'Garage door repair' }]).visit).toBe('');
   });
   it('drops unknown and repeated ids', () => {
     expect(cleanJobIds(['shelf', 'gutter', 'shelf', '<script>'], jobs)).toEqual(['gutter', 'shelf']);
