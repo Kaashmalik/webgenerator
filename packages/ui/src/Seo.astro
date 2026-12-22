@@ -1,0 +1,31 @@
+---
+import type { Site } from '@mtk/site-schema';
+import { jsonLdText, pageSeo } from '@mtk/seo';
+
+interface Props {
+  site: Site;
+  title?: string | undefined;
+  description?: string | undefined;
+  noindex?: boolean | undefined;
+}
+const { site, title, description, noindex } = Astro.props;
+const seo = pageSeo(site, {
+  path: Astro.url.pathname,
+  ...(title && { title }),
+  ...(description && { description }),
+  ...(noindex && { noindex }),
+});
+---
+
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<meta name="robots" content={seo.robots} />
+<link rel="canonical" href={seo.canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={seo.title} />
+<meta property="og:description" content={seo.description} />
+<meta property="og:url" content={seo.canonical} />
+<meta property="og:site_name" content={site.brand} />
+{seo.jsonLd.map((data) => (
+  <script is:inline type="application/ld+json" set:html={jsonLdText(data)} />
+))}

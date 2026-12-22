@@ -1,0 +1,57 @@
+---
+import { jobTime } from '@mtk/interactions';
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import PageIntro from '../components/PageIntro.astro';
+import BeforeAfter from '../components/repairs/BeforeAfter.astro';
+import { projects } from '../content/projects.ts';
+import Layout from '../layouts/Layout.astro';
+import { onTheJob } from '../photos.ts';
+import { site } from '../site.ts';
+
+const time = (id: string) => jobTime(site.jobs.find((job) => job.id === id)!);
+---
+
+<Layout
+  title="Project gallery"
+  description="Nine home repairs before and after, from a leaning gate to a stained driveway. Sample gallery from a handyman demo website by MTK Codex."
+>
+  <PageIntro title="Repair Results, Before & After" lead="Choose Before or After to see what changed." />
+
+  <section class="px-gutter py-16 lg:py-24">
+    <h2 class="sr-only">Repairs</h2>
+    <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <li>
+          <BeforeAfter id={project.id} title={project.title} at={project.at} {...project.photos} />
+          <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            <dt class="font-bold">Before</dt>
+            <dd>{project.before}</dd>
+            <dt class="font-bold">After</dt>
+            <dd>{project.after}</dd>
+            {project.job && (
+              <>
+                <dt class="font-bold">Time</dt>
+                <dd>About {time(project.job)}</dd>
+              </>
+            )}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="px-gutter bg-white py-16 lg:py-24">
+    <h2 class="heading-lg">On the job</h2>
+    <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">
+      {onTheJob.map((photo) => (
+        <li class="aspect-3/2 overflow-hidden rounded">
+          <Photo {...photo} sizes="(min-width: 40rem) 46vw, 92vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Which one sounds familiar?" action={site.primaryAction}>
+    <p>Put it on a list with everything else that needs fixing.</p>
+  </CtaBand>
+</Layout>

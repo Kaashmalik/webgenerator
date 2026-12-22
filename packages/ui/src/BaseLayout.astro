@@ -1,0 +1,50 @@
+---
+import type { Site } from '@mtk/site-schema';
+import DemoNotice from './DemoNotice.astro';
+import MobileBar from './MobileBar.astro';
+import Seo from './Seo.astro';
+import SiteFooter from './SiteFooter.astro';
+import './base.css';
+
+interface Props {
+  site: Site;
+  themeColor: string;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { site, themeColor, title, description, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo {site} {title} {description} {noindex} />
+    <slot name="head" />
+  </head>
+  <body class="bg-page text-ink font-body">
+    <a class="skip-link" href="#main">
+      Skip to main content
+    </a>
+    {site.kind === 'demo' && <DemoNotice brand={site.brand} />}
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter {site}>
+      <slot name="footer" />
+    </SiteFooter>
+    <MobileBar phone={site.phone} action={site.primaryAction} />
+  </body>
+</html>
+
+<script>
+  import { firstLanding } from '@mtk/connect/attribution';
+
+  // Remembers where this visit started, so a quote sent from a later page keeps its campaign.
+  firstLanding(window, location);
+</script>

@@ -1,0 +1,31 @@
+---
+import Street from './Street.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  back?: { label: string; href: string };
+  /** The hour of the evening this page sits in. */
+  sky?: 'sunset' | 'dusk' | 'night';
+  /** How many houses on the street are lit, 0 to 6. */
+  lit?: number;
+}
+const { title, lead, back, sky = 'dusk', lit = 1 } = Astro.props;
+const skies = {
+  sunset: 'linear-gradient(#262a63, #57427a 55%, #8c5673)',
+  dusk: 'linear-gradient(#182150, #35397d 60%, #5b4a86)',
+  night: 'linear-gradient(#10183a, #1c2a63 70%, #2b3a7c)',
+};
+---
+
+<section class="px-gutter relative isolate overflow-hidden pt-32 pb-44 text-white lg:pt-40 lg:pb-60" style={`background:${skies[sky]}`}>
+  {back && (
+    <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={back.href}>
+      {back.label}
+    </a>
+  )}
+  <h1 class="heading-page max-w-[13em]">{title}</h1>
+  <p class="mt-5 max-w-2xl text-xl">{lead}</p>
+  <slot />
+  <Street {lit} />
+</section>

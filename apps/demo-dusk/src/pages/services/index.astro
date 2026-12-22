@@ -1,0 +1,29 @@
+---
+import Photo from '@mtk/ui/Photo.astro';
+import ServiceCard from '@mtk/ui/ServiceCard.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Sunrise from '../../components/Sunrise.astro';
+import Layout from '../../layouts/Layout.astro';
+import { photos } from '../../photos.ts';
+import { site } from '../../site.ts';
+---
+
+<Layout
+  overHero
+  title="Outdoor lighting services"
+  description="Roofline, path, tree and patio lighting, holiday colors and repairs. Sample services page from a lighting website demo by MTK Codex."
+>
+  <PageIntro title="Six ways to light a house" lead="Start with one. Most homes need less light than people think, in better places." sky="sunset" lit={1} />
+  <section class="px-gutter py-20 lg:py-28">
+    <h2 class="sr-only">Services</h2>
+    {/* The roofline is the main trade, so it gets the widest frame. */}
+    <ul class="grid auto-rows-[19rem] gap-5 md:grid-cols-2 lg:auto-rows-[23rem] lg:grid-cols-3">
+      {site.services.map((service, index) => (
+        <ServiceCard {service} class={[0, 3, 4].includes(index) ? 'lg:col-span-2' : ''}>
+          <Photo {...photos[service.id]!} sizes="(min-width: 64rem) 60vw, (min-width: 48rem) 46vw, 92vw" />
+        </ServiceCard>
+      ))}
+    </ul>
+  </section>
+  <Sunrise title="Not sure where to start?" text="Send a photo of the house by day. We suggest the first place to light." action={site.primaryAction} />
+</Layout>

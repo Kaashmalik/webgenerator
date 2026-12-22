@@ -1,0 +1,54 @@
+---
+// Every shared part in this site's look, for design review and automated checks. Always noindex, never linked.
+import Button from '@mtk/ui/Button.astro';
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import QuoteForm from '@mtk/ui/QuoteForm.astro';
+import ServiceCard from '@mtk/ui/ServiceCard.astro';
+import photo from '../assets/photos/workshop-measuring-board.jpg';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+
+const [service] = site.services;
+if (!service) throw new Error('A site needs at least one service');
+---
+
+<Layout title="Shared parts" noindex>
+  <div class="px-gutter grid gap-14 py-12">
+    <section class="grid gap-3">
+      <h1 class="heading-xl">Shared parts</h1>
+      <h2 class="heading-lg">Large heading</h2>
+      <h3 class="heading-sm">Small heading</h3>
+      <p class="max-w-prose">Body text at its normal size and line length, long enough to wrap on a phone.</p>
+    </section>
+    <section>
+      <h2 class="heading-sm mb-4">Buttons</h2>
+      <div class="bg-surface flex flex-wrap gap-4 p-6">
+        <Button href="/">Main action</Button>
+        <Button tone="strong">Second action</Button>
+        <Button disabled>Not available</Button>
+      </div>
+    </section>
+    <section>
+      <h2 class="heading-sm mb-4">Service cards</h2>
+      <ul class="grid gap-6 md:grid-cols-2">
+        <ServiceCard {service} class="h-64">
+          <Photo src={photo} alt="Sample photo for a service card" sizes="(min-width: 48rem) 45vw, 92vw" />
+        </ServiceCard>
+        <ServiceCard {service} layout="stacked" />
+      </ul>
+    </section>
+    <section>
+      <h2 class="heading-sm mb-4">Questions</h2>
+      <Faq items={site.faqs} />
+    </section>
+  </div>
+  <CtaBand title="Ready when you are" action={site.primaryAction}>
+    <p>One line of support text.</p>
+  </CtaBand>
+  <section id="quote" class="bg-accent text-on-accent px-gutter py-16">
+    <h2 class="heading-lg mb-6">Quote form</h2>
+    <QuoteForm {site} />
+  </section>
+</Layout>

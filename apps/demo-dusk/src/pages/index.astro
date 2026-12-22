@@ -1,0 +1,74 @@
+---
+import Faq from '@mtk/ui/Faq.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import QuoteForm from '@mtk/ui/QuoteForm.astro';
+import ServiceCard from '@mtk/ui/ServiceCard.astro';
+import bulbs from '../assets/photos/bulbs-blue-hour.jpg';
+import snow from '../assets/photos/house-snow-night-lights.jpg';
+import PlaceDrawing from '../components/PlaceDrawing.astro';
+import EveningHero from '../components/evening/EveningHero.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+---
+
+<Layout overHero>
+  <EveningHero {site} />
+
+  <section id="light" class="px-gutter grid items-center gap-x-[7vw] gap-y-12 py-20 lg:grid-cols-[1fr_1.35fr] lg:py-36">
+    <div class="grid gap-6">
+      <h2 class="heading-lg">By nine, the lights are the architecture</h2>
+      <p class="max-w-prose">Small LEDs sit in a slim track under your roof edge. By day you see the house. At night you see its shape.</p>
+    </div>
+    <figure>
+      <div class="aspect-4/3">
+        <Photo src={snow} alt="House at night in snow with lit windows and string lights" sizes="(min-width: 64rem) 52vw, 92vw" />
+      </div>
+    </figure>
+  </section>
+
+  <section id="places" class="bg-surface px-gutter py-20 lg:py-36">
+    <h2 class="heading-lg">Three places light belongs</h2>
+    <ul class="mt-12 grid gap-x-[4vw] gap-y-10 md:grid-cols-[1.3fr_1fr_1fr]">
+      {site.services.slice(0, 3).map((service) => (
+        <ServiceCard {service} layout="stacked">
+          <PlaceDrawing id={service.id} />
+        </ServiceCard>
+      ))}
+    </ul>
+    <p class="mt-10 flex flex-wrap gap-x-8">
+      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/services/">
+        All lighting services
+      </a>
+      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/projects/">
+        Try colors on six houses
+      </a>
+    </p>
+  </section>
+
+  <section class="px-gutter relative isolate flex min-h-[36rem] items-end py-20 lg:min-h-[44rem] lg:py-36">
+    <div class="absolute inset-0 -z-10">
+      <Photo src={bulbs} alt="" sizes="100vw" widths={[640, 1000, 1600]} />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(#1c2654,#1c265400_40%),linear-gradient(90deg,#10183ae0,#10183a40)]"></div>
+    <div class="grid gap-6 text-white">
+      <h2 class="heading-lg">Around midnight, they dim themselves</h2>
+      <p class="max-w-prose">Set a schedule once. Lights come on at sunset, soften late, and your neighbors sleep well too.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="px-gutter grid gap-x-[7vw] gap-y-8 py-20 lg:grid-cols-[1fr_1.35fr] lg:py-36">
+    <h2 class="heading-lg">Before the first evening</h2>
+    <Faq items={site.faqs} />
+  </section>
+
+  <section
+    id="quote"
+    class="dawn px-gutter text-on-accent grid items-end gap-x-[7vw] gap-y-12 bg-[linear-gradient(var(--color-page),#8d7fae_14rem,var(--color-rose)_26rem,var(--color-dawn)_44rem)] pt-[26rem] pb-20 lg:grid-cols-[1.2fr_1fr] lg:pb-36"
+  >
+    <div class="grid gap-6 self-start">
+      <h2 class="heading-lg">At sunrise, it's just your house again</h2>
+      <p class="max-w-prose">Tell us about the front of your home. We draw the lights on a photo of it, so you can see the idea before you pay for anything.</p>
+    </div>
+    <QuoteForm {site} />
+  </section>
+</Layout>

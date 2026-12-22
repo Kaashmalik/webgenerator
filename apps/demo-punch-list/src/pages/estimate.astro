@@ -1,0 +1,22 @@
+---
+import QuoteForm from '@mtk/ui/QuoteForm.astro';
+import JobList from '../components/jobs/JobList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+---
+
+<Layout
+  title="Get a quote"
+  description="Check your punch list, say how to reach you and ask for one written price. A sample estimate page from a website by MTK Codex."
+>
+  <PageIntro title="One list, one written price" lead="Check the list, tell us how to reach you, and add anything we should know." />
+  <section class="bg-accent text-on-accent px-gutter py-16 lg:py-24">
+    <div class="mx-auto max-w-3xl">
+      <QuoteForm {site} headings={{ contact: '2. How do we reach you?', details: '3. What should we know?' }}>
+        <h2 class="heading-sm mb-3">1. Is this everything?</h2>
+        <JobList title="Your punch list" jobs={site.jobs} form="quote-form" columns />
+      </QuoteForm>
+    </div>
+  </section>
+</Layout>

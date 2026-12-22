@@ -1,0 +1,49 @@
+---
+import { SLOTS } from '@mtk/interactions';
+import type { Concept } from '../../content/concepts.ts';
+
+interface Props {
+  concept: Concept;
+}
+const { concept } = Astro.props;
+let at = 0;
+const bulbs = concept.runs.flatMap(([x1, y1, x2, y2]) => {
+  const count = Math.round(Math.hypot(x2 - x1, y2 - y1) / 13);
+  return Array.from({ length: count + 1 }, (_, n) => ({ x: x1 + ((x2 - x1) * n) / count, y: y1 + ((y2 - y1) * n) / count, slot: at++ % SLOTS }));
+});
+const blur = `soft-${concept.id}`;
+---
+
+<svg viewBox="0 0 400 260" class="block h-full w-full" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <filter id={blur} x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"></feGaussianBlur>
+    </filter>
+  </defs>
+  <rect width="400" height="260" fill="var(--sky)"></rect>
+  <path d="M0 216H400V260H0Z" fill="var(--ground)"></path>
+  {concept.walls && <path d={concept.walls} fill="var(--wall)" />}
+  {concept.roof && <path d={concept.roof} fill="var(--roof)" />}
+  {concept.trim && <path d={concept.trim} fill="var(--trim)" />}
+  {concept.windows.map(([x, y, width, height]) => (
+    <rect {x} {y} {width} {height} fill="var(--window)" />
+  ))}
+  <g class="concept-lights">
+    <g filter={`url(#${blur})`}>
+      {bulbs.map(({ x, y, slot }) => (
+        <circle cx={x} cy={y + 5} r="9" style={`fill:var(--slot-${slot})`} opacity=".7" />
+      ))}
+      {concept.glows.map(([x, y, r], i) => (
+        <ellipse cx={x} cy={y} rx={r} ry={r * 0.62} style={`fill:var(--slot-${i % SLOTS})`} opacity=".6" />
+      ))}
+    </g>
+    {bulbs.map(({ x, y, slot }) => (
+      <circle data-led cx={x} cy={y} r="2.6" style={`fill:var(--bulb, var(--slot-${slot}))`} />
+    ))}
+    {concept.glows
+      .filter(([, , r]) => r < 60)
+      .map(([x, y], i) => (
+        <circle data-led cx={x} cy={y} r="3.4" style={`fill:var(--bulb, var(--slot-${i % SLOTS}))`} />
+      ))}
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "name": "mtk-home-services",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.23.4 <25",
+    "pnpm": ">=12.30.1 <13"
+  },
+  "scripts": {
+    "dev:punch-list": "corepack pnpm --filter demo-punch-list dev",
+    "dev:dusk": "corepack pnpm --filter demo-dusk dev",
+    "images": "node tools/prepare-images.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "corepack pnpm -r --parallel run typecheck",
+    "test": "vitest run",
+    "build": "corepack pnpm --filter \"./apps/*\" --parallel run build",
+    "test:secrets": "node tools/check-secrets.mjs",
+    "test:build": "node tools/check-build.mjs",
+    "test:e2e": "playwright test",
+    "check": "corepack pnpm test:secrets && corepack pnpm format:check && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build && corepack pnpm test:build && corepack pnpm build:lab && corepack pnpm test:e2e",
+    "build:lab": "node tools/build-lab.mjs",
+    "lab": "node tools/lead-lab.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "astro": "7.5.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "sharp": "0.35.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

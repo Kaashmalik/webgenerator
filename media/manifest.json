@@ -1,0 +1,786 @@
+[
+  {
+    "id": "carpenters-miter-saw",
+    "photographer": "Annie Gray",
+    "source": "https://unsplash.com/photos/WEWTGkPUVT0",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Brand badge on the saw motor softened.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "retouch": [
+      {
+        "op": "blur",
+        "left": 876,
+        "top": 374,
+        "width": 52,
+        "height": 66,
+        "sigma": 7
+      }
+    ]
+  },
+  {
+    "id": "workshop-measuring-board",
+    "photographer": "Ryno Marais",
+    "source": "https://unsplash.com/photos/EJHhkiVt45g",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No readable brand at the sizes used.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "hanging-picture-hammer",
+    "photographer": "Barney Goodman",
+    "source": "https://unsplash.com/photos/eG-zUR9Zkv8",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand, number or wiring.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "armchair-and-side-table",
+    "photographer": "Di_An_h",
+    "source": "https://unsplash.com/photos/g_8MrEZAvyE",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand, number or wiring.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "exterior-wall-ladder",
+    "photographer": "Jesus Loves Austin",
+    "source": "https://unsplash.com/photos/l0U0nrep1NM",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No readable brand. Person shown at work, no endorsement implied.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "white-house-sunset",
+    "photographer": "Clay Banks",
+    "source": "https://unsplash.com/photos/yqozBsi5ioc",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "House number removed from the porch post. Lights are drawn on, and the page says so.",
+    "usedBy": [
+      "demo-dusk"
+    ],
+    "retouch": [
+      {
+        "op": "clone",
+        "left": 906,
+        "top": 902,
+        "width": 34,
+        "height": 50,
+        "fromLeft": 906,
+        "fromTop": 956
+      }
+    ]
+  },
+  {
+    "id": "house-snow-night-lights",
+    "photographer": "Allen Boguslavsky",
+    "source": "https://unsplash.com/photos/XZIxdIJaiRo",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "House number plate removed.",
+    "usedBy": [
+      "demo-dusk"
+    ],
+    "retouch": [
+      {
+        "op": "clone",
+        "left": 440,
+        "top": 522,
+        "width": 64,
+        "height": 44,
+        "fromLeft": 440,
+        "fromTop": 572
+      }
+    ]
+  },
+  {
+    "id": "bulbs-blue-hour",
+    "photographer": "Alexander Lunyov",
+    "source": "https://unsplash.com/photos/KJoTary0_Fs",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "handyman-drilling-exterior-door",
+    "photographer": "Jimmy Nilsson Masth",
+    "source": "https://unsplash.com/photos/UovTD1dG-lA",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "rejected",
+    "review": "Tool and glove brands, and open wiring that suggests electrical work."
+  },
+  {
+    "id": "painting-siding-porch-roof",
+    "photographer": "Matt Adams",
+    "source": "https://unsplash.com/photos/nUXYMHQ9sWI",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "rejected",
+    "review": "Work on a roof edge with no visible fall protection."
+  },
+  {
+    "id": "worker-on-shingle-roof",
+    "photographer": "Raze Solar",
+    "source": "https://unsplash.com/photos/Q2IyhjRmtXU",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "rejected",
+    "review": "Shirt print, and the job shown is not gutter cleaning."
+  },
+  {
+    "id": "fixing-wall-bracket",
+    "photographer": "Sleepline",
+    "source": "https://unsplash.com/photos/nvY2UmZI_Vg",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "unreviewed",
+    "review": "Check for brands and numbers before first use."
+  },
+  {
+    "id": "black-kitchen-faucet",
+    "photographer": "Kelly Sikkema",
+    "source": "https://unsplash.com/photos/BK3h3qXspQU",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "unreviewed",
+    "review": "Check for brands and numbers before first use."
+  },
+  {
+    "id": "white-kitchen-appliances",
+    "photographer": "roam in color",
+    "source": "https://unsplash.com/photos/z3QZ6gjGRt4",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "unreviewed",
+    "review": "Check for brands and numbers before first use."
+  },
+  {
+    "id": "garage-doors-modern-house",
+    "photographer": "GoodLifeConstruction",
+    "source": "https://unsplash.com/photos/3qRx6B4cT6g",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Checked at full size: no brand, lettering or house number.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "roof-eave-string-lights",
+    "photographer": "Knopka Ivy",
+    "source": "https://unsplash.com/photos/i9aPNxsRPTo",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "unreviewed",
+    "review": "Check for brands and numbers before first use."
+  },
+  {
+    "id": "cabin-lights-night",
+    "photographer": "Lance Reis",
+    "source": "https://unsplash.com/photos/sB9HTRDpzD8",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "unreviewed",
+    "review": "Check for brands and numbers before first use."
+  },
+  {
+    "id": "gabled-house-night",
+    "photographer": "Adam Davis",
+    "source": "https://unsplash.com/photos/ym1FrvYZJN0",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or readable number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "garden-path-hydrangeas",
+    "photographer": "DOKYUNG KIM",
+    "source": "https://unsplash.com/photos/fj5Xg6-jVIE",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "leaves-lit-at-night",
+    "photographer": "Erdem Aydin",
+    "source": "https://unsplash.com/photos/I5WKue2V5Vc",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "pergola-string-lights",
+    "photographer": "Randy Fath",
+    "source": "https://unsplash.com/photos/csK5XPO87lI",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "garden-lamps-dusk",
+    "photographer": "Débora Silva",
+    "source": "https://unsplash.com/photos/mTgfBsDObuk",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No readable brand.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "timber-house-blue-hour",
+    "photographer": "vu anh",
+    "source": "https://unsplash.com/photos/TiVPTYCG_3E",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "modern-house-lawn-night",
+    "photographer": "Lissete Laverde",
+    "source": "https://unsplash.com/photos/TnJYodl9Grg",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "porch-blue-holiday-lights",
+    "photographer": "James Wheeler",
+    "source": "https://unsplash.com/photos/faMVPE56PnU",
+    "license": "Unsplash License",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Cropped to the porch. The full photo shows a trademarked cartoon inflatable and must not be used.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "craftsman-warm-holiday-lights",
+    "file": "craftsman-warm-holiday-lights.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "File data (C2PA) says it was made with ChatGPT. Always captioned as AI-made, never shown as finished work. No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "roofline-blue-hour-home",
+    "file": "roofline-blue-hour-home.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "File data (C2PA) says it was made with ChatGPT. Always captioned as AI-made, never shown as finished work. No brand or number.",
+    "usedBy": [
+      "demo-dusk"
+    ]
+  },
+  {
+    "id": "under-sink-trap-repair",
+    "file": "under-sink-trap-repair.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "File data (C2PA) says it was made with ChatGPT, so the person is not real. Always captioned as AI-made. No brand on the pliers.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "repair-gutter",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 2,
+      "top": 2,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-fan",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 358,
+      "top": 2,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-faucet",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 713,
+      "top": 2,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-drywall",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 1067,
+      "top": 2,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-shelf",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 1421,
+      "top": 2,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-cabinet",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 2,
+      "top": 447,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-door",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 358,
+      "top": 447,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-gate",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 713,
+      "top": 447,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-sliding-window",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 1067,
+      "top": 447,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "repair-garage-door",
+    "file": "home-repair-sheet.png",
+    "photographer": "None. Made with ChatGPT and supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "crop": {
+      "left": 1421,
+      "top": 447,
+      "width": 349,
+      "height": 436
+    }
+  },
+  {
+    "id": "gallery-gate-before",
+    "file": "gallery-gate-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-gate-after",
+    "file": "gallery-gate-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-gutter-before",
+    "file": "gallery-gutter-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-gutter-after",
+    "file": "gallery-gutter-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-drywall-before",
+    "file": "gallery-drywall-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-drywall-after",
+    "file": "gallery-drywall-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-interior-door-before",
+    "file": "gallery-interior-door-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-interior-door-after",
+    "file": "gallery-interior-door-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-shelf-before",
+    "file": "gallery-shelf-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-shelf-after",
+    "file": "gallery-shelf-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-cabinet-hinge-before",
+    "file": "gallery-cabinet-hinge-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-cabinet-hinge-after",
+    "file": "gallery-cabinet-hinge-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-faucet-before",
+    "file": "gallery-faucet-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-faucet-after",
+    "file": "gallery-faucet-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-ceiling-fan-before",
+    "file": "gallery-ceiling-fan-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-ceiling-fan-after",
+    "file": "gallery-ceiling-fan-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-pressure-washing-before",
+    "file": "gallery-pressure-washing-before.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-pressure-washing-after",
+    "file": "gallery-pressure-washing-after.webp",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked side by side. No people, brands or house numbers. No label on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "technician-arriving",
+    "file": "technician-arriving.png",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-22",
+    "status": "approved",
+    "review": "File data names OpenAI as the maker. The person is not real. No brands, lettering or house number. The Terms page says it is AI-made. Never present as a real technician of a client.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  }
+]

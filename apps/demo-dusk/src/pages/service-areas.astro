@@ -1,0 +1,59 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import Sunrise from '../components/Sunrise.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+
+const evenings = [
+  { night: 'Tuesday', side: 'North side', text: 'Older streets with tall trees. We bring the uplights.' },
+  { night: 'Wednesday', side: 'Middle of town', text: 'Small front yards, short paths and shared driveways.' },
+  { night: 'Thursday', side: 'South side', text: 'Newer homes with long rooflines and wide garages.' },
+];
+/** A made-up town: rows of house lights, brighter on the side we visit that night. */
+const homes = Array.from({ length: 13 * 17 }, (_, i) => ({ row: Math.floor(i / 13), column: i % 13 }))
+  .filter(({ row, column }) => row % 6 !== 5 && column !== 6 && (row * 7 + column * 5) % 9 !== 0)
+  .map(({ row, column }) => ({ x: 34 + column * 44, y: 30 + row * 33 + (column % 2) * 6, side: Math.floor(row / 6) }));
+---
+
+<Layout
+  overHero
+  title="Service areas"
+  description="Evening visits planned by side of town, shown on a made-up map. Sample service area page from a lighting website demo by MTK Codex."
+>
+  <PageIntro title="One side of town each evening" lead="Lights can only be judged after dark, so we group evening visits by area." sky="night" lit={4} />
+  <section class="px-gutter grid items-center gap-x-[6vw] gap-y-12 py-20 lg:grid-cols-2 lg:py-28">
+    <svg viewBox="0 0 600 600" class="rounded-card bg-surface mx-auto block w-full max-w-xl" aria-hidden="true">
+      <g fill="none" stroke="#3a4a94" stroke-width="10" stroke-linecap="round">
+        <path d="M-10 200H610M-10 400H610M300 -10V610"></path>
+      </g>
+      {homes.map(({ x, y, side }) => (
+        <circle cx={x} cy={y} r="6.5" fill={['#ffd9a0', '#e9a493', '#8fa0ea'][side]} />
+      ))}
+      <g fill="#fff" stroke="#1c2654" stroke-width="7" paint-order="stroke" font-size="30" text-anchor="middle">
+        {evenings.map(({ night }, index) => (
+          <text x="300" y={110 + index * 200}>
+            {night}
+          </text>
+        ))}
+      </g>
+    </svg>
+    <div>
+      <h2 class="heading-lg">Three evenings a week</h2>
+      <ul class="mt-8">
+        {evenings.map((evening, index) => (
+          <li class="border-line grid grid-cols-[2.25rem_1fr] border-t py-5">
+            <span class="mt-2 size-4 rounded-full" style={`background:${['#ffd9a0', '#e9a493', '#8fa0ea'][index]}`} aria-hidden="true" />
+            <div>
+              <h3 class="heading-sm">{evening.side}</h3>
+              <p>
+                {evening.night} evenings. {evening.text}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 max-w-prose">Outside these areas? Put your ZIP code in the quote form and we check.</p>
+    </div>
+  </section>
+  <Sunrise title="Which evening suits you?" text="A ZIP code is enough to start." action={site.primaryAction} />
+</Layout>

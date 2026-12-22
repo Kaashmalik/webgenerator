@@ -1,0 +1,20 @@
+---
+import type { LinkItem } from '@mtk/site-schema';
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  action: LinkItem;
+}
+const { title, action } = Astro.props;
+---
+
+<section class="bg-accent text-on-accent px-gutter flex flex-wrap items-center justify-between gap-8 py-16">
+  <div class="grid gap-3">
+    <h2 class="heading-lg">{title}</h2>
+    <slot />
+  </div>
+  <Button href={action.href} tone="strong">
+    {action.label}
+  </Button>
+</section>

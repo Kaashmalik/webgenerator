@@ -1,0 +1,68 @@
+---
+import { DEFAULT_TIME, clockLabel, evening } from '@mtk/interactions';
+import Button from '@mtk/ui/Button.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import type { Site } from '@mtk/site-schema';
+import house from '../../assets/photos/white-house-sunset.jpg';
+import Lights from './Lights.astro';
+import ScenePicker from './ScenePicker.astro';
+import { windowMask } from './drawing.ts';
+import { sceneRules } from './scenes.ts';
+import './evening.css';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+const start = evening(DEFAULT_TIME);
+const vars = `--dark:${start.dark};--windows:${start.windows};--lights:${start.lights};--window-mask:${windowMask}`;
+// Colors are plain CSS driven by the radio buttons. Nothing about a color can reach the time slider.
+const sceneCss = sceneRules('.evening', 'scene');
+// The photo fills the screen height, so its real width follows the height on tall phones.
+const photo = { src: house, widths: [640, 960, 1440, 1920], quality: 46, sizes: '(max-width: 48rem) 80vh, max(100vw, 150vh)' };
+---
+
+<section class="evening" style={vars} data-evening>
+  <style is:inline set:html={sceneCss}></style>
+  <div class="evening-photo">
+    <Photo {...photo} alt="White two-storey house, with light effects drawn along the roofline and path" priority />
+  </div>
+  <div class="night"></div>
+  <div class="evening-photo evening-windows">
+    <Photo {...photo} alt="" priority />
+  </div>
+  <Lights />
+  <div class="evening-shade"></div>
+  <div class="px-gutter pt-[calc(5.5rem+4vh)]">
+    <h1 class="heading-xl max-w-[6.5em]">Your house, after sunset</h1>
+  </div>
+  <div class="evening-controls px-gutter">
+    <div class="grid" data-time hidden>
+      <label for="evening-time">Drag to nightfall</label>
+      <output for="evening-time" class="text-3xl tabular-nums" data-clock>
+        {clockLabel(DEFAULT_TIME)}
+      </output>
+      <input
+        id="evening-time"
+        class="time-slider"
+        type="range"
+        min="0"
+        max="100"
+        value={DEFAULT_TIME}
+        aria-valuetext={clockLabel(DEFAULT_TIME)}
+        autocomplete="off"
+      />
+    </div>
+    <div>
+      <ScenePicker name="scene" legend="Light color" />
+      <p role="status" class="max-w-xs text-base empty:hidden" data-hint></p>
+    </div>
+    <div class="hidden lg:block">
+      <Button href={site.primaryAction.href}>See it on my house</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './evening.client.ts';
+</script>

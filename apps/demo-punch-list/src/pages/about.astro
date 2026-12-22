@@ -1,0 +1,44 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { workshop } from '../photos.ts';
+import { site } from '../site.ts';
+
+const habits = [
+  { title: 'We write it down', text: 'The list, the price and the day. You have all three before we start.' },
+  { title: 'We ask before we add', text: 'If a job turns out bigger, we stop and show you. You decide.' },
+  { title: 'We know our limits', text: 'Some work needs a licensed trade. We say so instead of trying.' },
+  { title: 'We leave it clean', text: 'Dust sheets down first, vacuum out last.' },
+];
+const photo = workshop;
+---
+
+<Layout title="About" description="How the demo handyman business works. A sample about page from a website by MTK Codex.">
+  <PageIntro
+    title="We finish lists"
+    lead="Most homes don't need a big project. They need eight small things done by someone who turns up with the right tools."
+  />
+  <section class="px-gutter grid items-center gap-x-[6vw] gap-y-12 bg-white py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+    <figure>
+      <div class="aspect-5/4">
+        <Photo {...photo} sizes="(min-width: 64rem) 50vw, 92vw" priority />
+      </div>
+    </figure>
+    <div>
+      <h2 class="heading-lg">Four habits</h2>
+      <ul class="mt-6">
+        {habits.map((habit) => (
+          <li class="border-rule border-t-2 py-4">
+            <h3 class="text-xl font-bold">{habit.title}</h3>
+            <p>{habit.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title="What is on your list?" action={site.primaryAction}>
+    <p>One job or ten.</p>
+  </CtaBand>
+</Layout>

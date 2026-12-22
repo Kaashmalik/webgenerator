@@ -1,0 +1,26 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { faqGroups } from '../content/faqs.ts';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+---
+
+<Layout
+  title="Questions"
+  description="Answers about booking, pricing and the visit from a demo handyman business. A sample questions page from a website by MTK Codex."
+>
+  <PageIntro title="Questions people ask first" lead="If yours isn't here, put it in the quote form or call." />
+  <div class="px-gutter grid gap-16 bg-white py-16 lg:py-24">
+    {faqGroups.map((group) => (
+      <section class="grid gap-x-[6vw] gap-y-6 lg:grid-cols-[1fr_1.6fr]">
+        <h2 class="heading-lg">{group.title}</h2>
+        <Faq items={group.items} />
+      </section>
+    ))}
+  </div>
+  <CtaBand title="Ready to write your list?" action={site.primaryAction}>
+    <p>It takes about two minutes.</p>
+  </CtaBand>
+</Layout>

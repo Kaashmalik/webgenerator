@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from '@mtk/ui/Photo.astro';
+import './before-after.css';
+
+type Side = { src: ImageMetadata; alt: string };
+interface Props {
+  /** Unique on the page. */
+  id: string;
+  title: string;
+  before: Side;
+  after: Side;
+  /** Which part of a wide photo the square frame keeps, such as `15% 50%`. */
+  at?: string | undefined;
+  /** Width on screen, when the pair is not in the three-column gallery. */
+  sizes?: string;
+}
+const { id, title, before, after, at, sizes = '(min-width: 80rem) 411px, (min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw' } = Astro.props;
+const picture = { sizes, widths: [411, 640, 883], quality: 70 };
+---
+
+{/* Both photos fill one frame and the buttons choose which shows. They are radio buttons styled by CSS, so they also work without JavaScript. */}
+<div class="pair" style={at && `--at:${at}`}>
+  <div class="pair-frame">
+    <Photo {...before} {...picture} class="pair-before" />
+    <Photo {...after} {...picture} class="pair-after" />
+  </div>
+  <h3 class="heading-sm mt-4">{title}</h3>
+  <fieldset class="pair-switch">
+    <legend class="sr-only">Photo shown: {title}</legend>
+    <label>
+      <input type="radio" name={`pair-${id}`} value="before" autocomplete="off" checked />
+      Before
+    </label>
+    <label>
+      <input type="radio" name={`pair-${id}`} value="after" autocomplete="off" />
+      After
+    </label>
+  </fieldset>
+</div>

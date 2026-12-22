@@ -1,0 +1,17 @@
+---
+import type { Faq } from '@mtk/site-schema';
+
+interface Props {
+  items: readonly Faq[];
+}
+const { items } = Astro.props;
+---
+
+<div>
+  {items.map((item, index) => (
+    <details class="border-rule border-t-2 py-2" open={index === 0}>
+      <summary class="min-h-11 cursor-pointer py-2 text-lg font-bold">{item.question}</summary>
+      <p class="max-w-prose pb-3">{item.answer}</p>
+    </details>
+  ))}
+</div>

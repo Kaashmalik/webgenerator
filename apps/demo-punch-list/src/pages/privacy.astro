@@ -1,0 +1,34 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Privacy" description="What this demo website does with what you type: it stays in your browser. Sample handyman website by MTK Codex.">
+  <PageIntro title="What happens to what you type" lead="This is a demo website. Nothing you put in the quote form is sent or stored by us." />
+  <div class="px-gutter grid gap-8 bg-white py-16 text-lg lg:py-24">
+    <section>
+      <h2 class="heading-sm">Your repair list</h2>
+      <p class="mt-2 max-w-prose">
+        Your browser keeps it for this tab, so it is still there when you change pages. It also appears in the page address, so anyone you send that link to can
+        see the jobs on it.
+      </p>
+    </section>
+    <section>
+      <h2 class="heading-sm">The quote form</h2>
+      <p class="mt-2 max-w-prose">Your browser checks it and shows you the result. It goes no further, and it is gone when you leave the page.</p>
+    </section>
+    <section>
+      <h2 class="heading-sm">Where your visit started</h2>
+      <p class="mt-2 max-w-prose">
+        For this tab only, your browser remembers the first page you opened and the campaign name in its link, if there was one. It becomes part of the quote
+        form's result and is gone when you close the tab.
+      </p>
+    </section>
+    <section>
+      <h2 class="heading-sm">Cookies and tracking</h2>
+      <p class="mt-2 max-w-prose">
+        This demo sets no cookies and has no analytics, ads or live chat. The company that hosts the website may keep standard access logs.
+      </p>
+    </section>
+  </div>
+</Layout>

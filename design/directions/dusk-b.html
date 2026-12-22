@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dusk B: 365 Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--lilac:#d9dcf4;--pale:#eceefa;--ink:#20225c;--plum:#5a3f86;--warm:#ffb648;--pad:clamp(1.1rem,4.5vw,4.5rem)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--lilac);color:var(--ink);font:400 1.125rem/1.55 Gabarito,system-ui,sans-serif}
+h1,h2{font-weight:700;line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+p{margin:0;max-width:54ch}a{color:inherit}:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.demo{background:var(--ink);color:#fff;font-size:.9rem;padding:.45rem var(--pad)}
+header{display:flex;align-items:center;gap:2rem;padding:1.1rem var(--pad)}
+.brand{font-weight:800;font-size:1.7rem;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.7rem}nav a{text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.4rem 1.5rem;background:var(--ink);color:#fff;font:600 1.125rem Gabarito;border:0;border-radius:14px;text-decoration:none;cursor:pointer}.btn:hover{background:var(--plum)}
+.top{padding:1.5rem var(--pad) 0;display:grid;grid-template-columns:1.6fr 1fr;gap:1rem 5vw;align-items:end}
+h1{font-size:clamp(3rem,7.6vw,7.2rem)}.top p{font-size:1.25rem;padding-bottom:.6rem}
+.street{margin-top:1.8rem;position:relative}.street svg{display:block;width:100%;height:auto;min-height:21rem}
+.pick{display:flex;flex-wrap:wrap;gap:.6rem;padding:1.4rem var(--pad);background:var(--ink)}
+.pick button{min-height:2.9rem;padding:.3rem 1.1rem;border-radius:12px;border:2px solid #7f85c9;background:none;color:#fff;font:500 1.0625rem Gabarito;cursor:pointer}
+.pick button:hover{border-color:#fff}.pick button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}.pick :focus-visible{outline-color:var(--warm)}
+section{padding:clamp(4rem,9vw,8rem) var(--pad)}
+.year{background:var(--ink);color:#fff;padding-top:2.5rem}
+.yhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:2rem}.yhead output{font-size:1.25rem}
+.cal{display:grid;grid-template-columns:3.2rem 1fr;gap:.15rem 0;align-items:center}
+.cal b{font-weight:500}.cal div{display:grid;grid-template-columns:repeat(31,1fr)}
+.cal i{aspect-ratio:1;max-height:2.1rem;width:100%;display:grid;place-items:center;cursor:pointer}
+.cal i::before{content:"";width:52%;aspect-ratio:1;border-radius:50%;background:var(--c);transition:transform .15s}
+.cal i:hover::before,.cal i.on::before{transform:scale(1.5);box-shadow:0 0 14px var(--c)}
+.how{background:var(--pale);display:grid;grid-template-columns:1fr 1fr;gap:3rem 7vw;align-items:start}
+.how ul{list-style:none;margin:0;padding:0}.how li{padding:1.2rem 0;border-bottom:2px solid var(--lilac)}.how strong{display:block;font-size:1.35rem;font-weight:600}
+.how img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:22px;display:block;margin-top:2rem}.how small{font-size:.9rem}
+.cta{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:end;background:var(--warm)}
+footer{padding:2rem var(--pad);display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}.bar{display:none}
+@media(max-width:860px){nav,header .btn{display:none}body{padding-bottom:4.5rem}.top,.how{grid-template-columns:minmax(0,1fr)}.street{overflow:hidden}.street svg{width:170%;margin-left:-35%;min-height:0}
+.cal{grid-template-columns:2.4rem 1fr}.cal i{height:1.5rem;aspect-ratio:auto}.cal i::before{width:64%}
+.bar{display:grid;grid-template-columns:1fr 1.5fr;gap:.6rem;position:fixed;inset:auto 0 0;padding:.6rem;background:var(--lilac);z-index:5}.bar .btn:first-child{background:#fff;color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div class="demo">Demo website by MTK Codex. Dusk is not a real company.</div>
+<header><a class="brand" href="#">Dusk</a><nav aria-label="Main"><a href="#year">Your year in lights</a><a href="#how">How it works</a><a href="tel:+15555550164">555-0164</a></nav><a class="btn" href="#quote">Get a quote</a></header>
+<main>
+<div class="top"><h1>Hang the lights once. Use them 365 nights.</h1><p>Roofline lights that stay up all year and change with the date.</p></div>
+<div class="street"><svg viewBox="0 0 1400 470" role="img" aria-label="Drawing of a house at night with lights along its roofline"><defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9dcf4"/><stop offset=".3" stop-color="#8f8cc9"/><stop offset=".72" stop-color="#40408a"/><stop offset="1" stop-color="#2c2e70"/></linearGradient><filter id="g" x="-10%" y="-30%" width="120%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<rect width="1400" height="470" fill="url(#n)"/>
+<path d="M0 400q90-50 170-20 60-90 150-20l20 110H0zM1400 390q-100-70-180-10-70-60-140 10v80h320z" fill="#2a2c6b"/>
+<path d="M330 260H1070V430H330z" fill="#8f90cc"/><path d="M820 285H1070V430H820z" fill="#a3a3d9"/>
+<path d="M300 268L505 118 710 268zM660 268L760 176H1100V268z" fill="#34367c"/><path d="M352 262L505 150 658 262V430H352z" fill="#b4b3e2"/>
+<path d="M800 292L945 200 1090 292z" fill="#34367c"/>
+<g fill="#ffdf9e"><rect x="398" y="292" width="62" height="74" rx="4"/><rect x="552" y="292" width="62" height="74" rx="4"/><rect x="474" y="196" width="62" height="54" rx="4"/><rect x="694" y="300" width="80" height="62" rx="4"/></g><path d="M429 292v74M583 292v74M505 196v54M734 300v62M398 328h62M552 328h62M694 331h80" stroke="#34367c" stroke-width="4"/>
+<rect x="478" y="318" width="54" height="112" rx="4" fill="#5a3f86"/><circle cx="522" cy="378" r="4" fill="#ffdf9e"/>
+<rect x="850" y="326" width="190" height="104" rx="4" fill="#d9dcf4"/><path d="M850 352h190M850 378h190M850 404h190" stroke="#8f90cc" stroke-width="4"/>
+<g id="wash" filter="url(#g)" style="mix-blend-mode:screen"></g>
+<path d="M0 430h1400v40H0z" fill="#20225c"/><path d="M478 430h54l40 40H438z" fill="#5d5fae"/>
+<path id="r1" d="M306 272L505 128 704 272" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path id="r2" d="M716 274H802" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path id="r3" d="M806 294L945 206 1084 294" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><g id="bulbs"></g></svg></div>
+<div class="pick" role="group" aria-label="Choose an occasion"></div>
+<section class="year" id="year"><div class="yhead"><h2>Pick a night</h2><output id="day"></output></div><div class="cal" aria-hidden="true"></div></section>
+<section class="how" id="how"><div><h2>Up in a day, set for years</h2><img src="photos/cabin-lights-night.jpg" alt="House with warm roofline lights at night" loading="lazy"><small>Sample photo, not our installation</small></div>
+<ul><li><strong>We measure the roofline</strong>You get a drawing and a written price first.</li><li><strong>The track matches your trim</strong>In daylight, most people never notice it.</li><li><strong>You choose from your phone</strong>Pick a color, set a schedule, or let the calendar do it.</li><li><strong>We come back if one goes out</strong>Warranty terms are in writing before you sign.</li></ul></section>
+<section class="cta" id="quote"><div><h2>What would tonight look like?</h2><p style="margin-top:1rem">Send a photo of your house and we'll draw the lights on it.</p></div><a class="btn" href="#">Get a quote</a></section>
+</main>
+<footer><strong>Dusk</strong><span>Demo website by MTK Codex. Names and numbers are samples.</span></footer>
+<div class="bar"><a class="btn" href="tel:+15555550164">Call</a><a class="btn" href="#quote">Get a quote</a></div>
+<script>
+const O=[['Any night',null,['#ffc56b']],['New Year',[1,1,1],['#ffe08a','#ffffff']],["Valentine's Day",[2,14,14],['#ff4f7b','#ffc2d1']],["St. Patrick's Day",[3,17,17],['#2fd073','#d6ffe3']],['Fourth of July',[7,3,5],['#ff4343','#ffffff','#4a78ff']],['Halloween',[10,15,31],['#ff8420','#a052ff']],['Thanksgiving',[11,25,25],['#ff9d2e','#e0552b']],['Christmas',[12,1,31],['#ff3838','#25cf6c']]];
+const NS='http://www.w3.org/2000/svg',B=[],q=s=>document.querySelector(s),mk=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+for(const [id,c] of [['r1',23],['r2',4],['r3',16]]){const p=document.getElementById(id),L=p.getTotalLength();for(let i=0;i<c;i++){const t=p.getPointAtLength(L*(i+.5)/c);B.push([mk(q('#wash'),'ellipse',{cx:t.x,cy:t.y+26,rx:15,ry:36,opacity:.75}),mk(q('#bulbs'),'circle',{cx:t.x,cy:t.y+3,r:5.500})])}}
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],find=(m,d)=>O.find(o=>o[1]&&o[1][0]===m&&d>=o[1][1]&&d<=o[1][2])||O[0];
+const btns=O.map(o=>{const b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=()=>o[1]?show(o[1][0],o[0]==='Fourth of July'?4:o[0]==='Christmas'?25:o[1][2]):show(5,12);q('.pick').append(b);return b});
+const cells={};M.forEach((n,mi)=>{const b=document.createElement('b');b.textContent=n;const r=document.createElement('div');for(let d=1;d<=new Date(2027,mi+1,0).getDate();d++){const i=document.createElement('i'),c=find(mi+1,d)[2];i.style.setProperty('--c',c[d%c.length]);i.onclick=()=>show(mi+1,d);cells[mi+1+'-'+d]=i;r.append(i)}q('.cal').append(b,r)});
+let last;function show(m,d){const o=find(m,d),c=o[2];B.forEach(([w,b],i)=>{w.setAttribute('fill',c[i%c.length]);b.setAttribute('fill',c[i%c.length])});btns.forEach((b,i)=>b.setAttribute('aria-pressed',O[i]===o));last&&last.classList.remove('on');last=cells[m+'-'+d];last.classList.add('on');q('#day').textContent=new Date(2027,m-1,d).toLocaleDateString('en-US',{month:'long',day:'numeric'})+': '+(o===O[0]?'warm white':o[0])}
+show(7,4);
+</script>
+</body></html>

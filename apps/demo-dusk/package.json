@@ -1,0 +1,28 @@
+{
+  "name": "demo-dusk",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@mtk/site-schema": "workspace:*",
+    "@mtk/seo": "workspace:*",
+    "@mtk/connect": "workspace:*",
+    "@mtk/interactions": "workspace:*",
+    "@mtk/ui": "workspace:*",
+    "@fontsource-variable/jost": "5.3.1",
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

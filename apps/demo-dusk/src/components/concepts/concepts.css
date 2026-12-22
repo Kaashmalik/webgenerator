@@ -1,0 +1,58 @@
+.concepts {
+  --sky: #16204c;
+  --ground: #0e1534;
+  --wall: #35427f;
+  --roof: #222d63;
+  --trim: #46549a;
+  --window: #ffd08a;
+}
+/* The same drawings by day. The lights are off, which is what most people ask to see. */
+.concepts:has(#hour-day:checked) {
+  --sky: #b9cdea;
+  --ground: #8fa889;
+  --wall: #f1ede6;
+  --roof: #66708f;
+  --trim: #a9b1c6;
+  --window: #7f93bd;
+}
+.concept-lights {
+  mix-blend-mode: screen;
+}
+.concepts:has(#hour-day:checked) .concept-lights {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .concepts svg * {
+    transition:
+      fill 0.6s,
+      opacity 0.6s;
+  }
+}
+.hour {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 5rem;
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.hour input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.hour:has(input:checked) {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.hour:has(input:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

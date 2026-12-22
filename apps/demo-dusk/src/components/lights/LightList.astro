@@ -1,0 +1,21 @@
+---
+import { site } from '../../site.ts';
+---
+
+<fieldset class="bg-field text-on-field rounded-card p-5 sm:p-6" data-light-list data-jobs={JSON.stringify(site.jobs)}>
+  <legend class="sr-only">What should we light?</legend>
+  <ul class="sm:grid sm:grid-cols-2 sm:gap-x-8">
+    {site.jobs.map((job) => (
+      <li>
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 border-b border-[#c9cde0] has-checked:font-semibold" for={`light-${job.id}`}>
+          <input id={`light-${job.id}`} type="checkbox" name="jobIds" value={job.id} class="size-5 accent-[#10183a]" autocomplete="off" />
+          <span>{job.label}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</fieldset>
+
+<script>
+  import './light-list.client.ts';
+</script>

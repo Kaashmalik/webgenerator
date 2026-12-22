@@ -1,0 +1,98 @@
+---
+// A street at night under every page title. Each page further into the site lights one more house.
+interface Props {
+  lit: number;
+}
+const { lit } = Astro.props;
+type House = { roof: [number, number][]; windows: [number, number, number, number][] };
+const houses: House[] = [
+  {
+    roof: [
+      [20, 92],
+      [150, 34],
+      [280, 92],
+    ],
+    windows: [
+      [70, 112, 34, 30],
+      [190, 112, 34, 30],
+    ],
+  },
+  {
+    roof: [
+      [330, 104],
+      [560, 104],
+    ],
+    windows: [
+      [372, 122, 44, 26],
+      [470, 122, 44, 26],
+    ],
+  },
+  {
+    roof: [
+      [610, 86],
+      [715, 22],
+      [820, 86],
+    ],
+    windows: [
+      [650, 104, 28, 34],
+      [752, 104, 28, 34],
+    ],
+  },
+  {
+    roof: [
+      [880, 98],
+      [1010, 52],
+      [1140, 98],
+    ],
+    windows: [
+      [930, 116, 34, 28],
+      [1056, 116, 34, 28],
+    ],
+  },
+  {
+    roof: [
+      [1190, 80],
+      [1400, 80],
+    ],
+    windows: [
+      [1230, 100, 30, 40],
+      [1330, 100, 30, 40],
+    ],
+  },
+  {
+    roof: [
+      [1450, 96],
+      [1560, 38],
+      [1670, 96],
+    ],
+    windows: [
+      [1496, 114, 30, 28],
+      [1594, 114, 30, 28],
+    ],
+  },
+];
+const bulbs = (roof: [number, number][]) =>
+  roof.slice(1).flatMap(([x2, y2], i) => {
+    const [x1, y1] = roof[i]!;
+    const count = Math.round(Math.hypot(x2 - x1, y2 - y1) / 17);
+    return Array.from({ length: count + 1 }, (_, n) => ({ x: x1 + ((x2 - x1) * n) / count, y: y1 + ((y2 - y1) * n) / count + 7 }));
+  });
+---
+
+<svg viewBox="0 0 1700 160" preserveAspectRatio="xMidYMax slice" class="absolute inset-x-0 bottom-0 h-28 w-full lg:h-36" aria-hidden="true">
+  <g fill="var(--color-page)">
+    <path d="M0 150H1700V160H0Z"></path>
+    {houses.map(({ roof }) => {
+      const first = roof[0]!;
+      return <path d={`M${roof.map((point) => point.join(' ')).join('L')}V160H${first[0]}Z`} />;
+    })}
+  </g>
+  {houses.map((house, index) => (
+    <g opacity={index < lit ? 1 : 0.16}>
+      {house.windows.map(([x, y, width, height]) => (
+        <rect {x} {y} {width} {height} fill={index < lit ? '#e8a95c' : '#5a6bb8'} />
+      ))}
+      {index < lit && bulbs(house.roof).map(({ x, y }) => <circle cx={x} cy={y} r="3.4" fill="#ffd9a0" />)}
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@source '../../../../packages/ui/src';
+
+/* Punch List: porcelain, spruce and tape-measure yellow, with wide workwear lettering and square corners. */
+@theme {
+  --font-body: 'Archivo Variable', system-ui, sans-serif;
+  --color-page: #eef2f0;
+  --color-surface: #ffffff;
+  --color-sky: #c9dfe3;
+  --color-grass: #8fb59b;
+  --color-ink: #143d33;
+  --color-strong: #143d33;
+  --color-strong-hover: #2c5a4d;
+  --color-on-strong: #ffffff;
+  --color-accent: #ffc629;
+  --color-accent-hover: #ffd559;
+  --color-on-accent: #143d33;
+  --color-line: #c4d1cb;
+  --color-rule: #143d33;
+  --color-menu: #ffffff;
+  --color-on-menu: #143d33;
+  --color-bar: #ffffff;
+  --color-footer: #143d33;
+  --color-on-footer: #ffffff;
+  --color-field: #ffffff;
+  --color-on-field: #143d33;
+  --color-control: #143d33;
+  --color-error: #a12b16;
+  --color-focus: #b5482f;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  /* Never less than the page margin, and on wide screens whatever centers 80rem of content. */
+  --spacing-gutter: max(clamp(1.1rem, 4vw, 4rem), (100vw - 80rem) / 2);
+}
+@utility heading-xl {
+  font-size: clamp(2.6rem, 7.2vw, 6.4rem);
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility heading-page {
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility heading-lg {
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility heading-sm {
+  font-size: 1.35rem;
+  font-stretch: 115%;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@utility card-shade {
+  background: linear-gradient(transparent, #0c2a23e6 45%);
+}
+@layer base {
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  /* The rest of the page keeps its own focus color; on dark green it must be light. */
+  footer {
+    --color-focus: #ffc629;
+  }
+}

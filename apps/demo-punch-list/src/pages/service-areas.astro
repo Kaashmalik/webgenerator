@@ -1,0 +1,62 @@
+---
+import Button from '@mtk/ui/Button.astro';
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import arriving from '../assets/photos/technician-arriving.jpg';
+import CroppedPhoto from '../components/CroppedPhoto.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+
+const photo = { src: arriving, alt: 'Technician carrying a tool bag up the path to the front door of a home', at: '50% 15%' };
+/** Sample coverage. The ranges must not overlap. */
+const zones = [
+  { name: 'Close by', drive: 'Up to 15 minutes', text: 'Suitable for a single small repair or a longer punch list.', accent: 'bg-accent' },
+  { name: 'Across town', drive: 'More than 15, up to 30 minutes', text: 'Best for visits with two or more jobs.', accent: 'bg-grass' },
+  {
+    name: 'Further out',
+    drive: 'More than 30, up to 45 minutes',
+    text: 'Suitable for half-day lists. We’ll confirm availability before you book.',
+    accent: 'bg-strong',
+  },
+];
+---
+
+<Layout
+  title="Service areas"
+  description="A technician comes to your home and works through your repair list. See the sample travel zones by driving time. Demo website by MTK Codex."
+>
+  <section class="bg-sky px-gutter grid items-center gap-x-[5vw] gap-y-8 pt-6 pb-10 lg:grid-cols-2 lg:pt-8 lg:pb-14">
+    <div>
+      <h1 class="heading-page lg:text-[clamp(2.75rem,4.4vw,3.75rem)]">Handyman Repairs at Your Home</h1>
+      <p class="mt-5 max-w-xl text-lg lg:text-xl">
+        Our technician comes to your home and takes care of the repairs on your list. From a sticking door to a dripping faucet, tell us what needs fixing and
+        we’ll confirm what we can handle in one visit.
+      </p>
+      <Button href="/#punch-list" class="mt-6 w-full sm:w-auto">
+        Build My Repair List
+      </Button>
+    </div>
+    <div class="bg-line rounded-card relative aspect-3/2 overflow-hidden lg:aspect-4/3">
+      <CroppedPhoto {photo} sizes="(min-width: 80rem) 608px, (min-width: 64rem) 44vw, 92vw" priority />
+    </div>
+  </section>
+
+  <section class="px-gutter py-12 lg:py-16">
+    <h2 class="heading-lg">Where We Work</h2>
+    <p class="mt-3 max-w-prose text-lg">Sample coverage, shown by driving time to your home.</p>
+    <ul class="mt-8 grid gap-3.5 lg:grid-cols-3">
+      {zones.map((zone) => (
+        <li class="border-line rounded-card overflow-hidden border bg-white">
+          <div class:list={['h-2', zone.accent]} aria-hidden="true" />
+          <div class="p-5 lg:p-6">
+            <h3 class="heading-sm">{zone.name}</h3>
+            <p class="mt-1 text-lg font-semibold">{zone.drive}</p>
+            <p class="mt-3">{zone.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Not sure which zone you’re in?" action={site.primaryAction}>
+    <p>Send us your list and we’ll confirm the visit before you book.</p>
+  </CtaBand>
+</Layout>

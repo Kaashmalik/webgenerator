@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'id' | 'name'> {
+  form: string;
+  name: string;
+  label: string;
+  hint?: string;
+  multiline?: boolean;
+}
+const { form, name, label, hint, multiline = false, ...rest } = Astro.props;
+const id = `${form}-${name}`;
+const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+const control = 'border-control bg-field text-on-field rounded-control min-h-12 w-full border-2 px-3 py-2 text-lg aria-invalid:border-error';
+---
+
+<div class="grid content-start gap-1">
+  <label for={id} class="font-semibold">
+    {label}
+  </label>
+  {hint && (
+    <p id={`${id}-hint`} class="text-sm">
+      {hint}
+    </p>
+  )}
+  {multiline ? (
+    <textarea {id} {name} rows="3" class={control} aria-describedby={describedBy} maxlength={2000} />
+  ) : (
+    <input {id} {name} class={control} aria-describedby={describedBy} {...rest} />
+  )}
+  <p id={`${id}-error`} class="text-error bg-field rounded-control font-semibold not-empty:px-2 not-empty:py-1" data-error={name}></p>
+</div>

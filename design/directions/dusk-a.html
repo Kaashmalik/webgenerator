@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dusk A: After Sunset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10183a;--deep:#1c2654;--lamp:#ffd9a0;--rose:#e9a493;--dawn:#f3d5c6;--ice:#dfe5fb;--pad:clamp(1.1rem,5vw,5.5rem)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:var(--ice);font:400 1.125rem/1.6 Jost,Futura,system-ui,sans-serif}
+h1,h2{font-weight:350;line-height:1.02;letter-spacing:-.028em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5vw,4.4rem)}p{margin:0;max-width:56ch}a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.demo{background:var(--night);font-size:.9rem;padding:.45rem var(--pad)}
+.hero{position:relative;height:calc(100svh - 2.3rem);min-height:39rem;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(#10183a99,#10183a00 26%,#10183a00 62%,#10183ae6);pointer-events:none}
+header,.copy,.controls{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:2rem;padding:1.2rem var(--pad)}
+.brand{font-size:1.8rem;font-weight:400;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.8rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.4rem 1.7rem;background:var(--lamp);color:var(--night);font:500 1.125rem Jost,sans-serif;border:0;border-radius:99px;text-decoration:none;cursor:pointer}.btn:hover{background:#ffe7c4}
+.copy{padding:clamp(1rem,5vh,4rem) var(--pad)}
+h1{font-size:clamp(3.2rem,7.4vw,7rem);max-width:6.5em;text-shadow:0 2px 40px #10183a80}
+.controls{margin-top:auto;padding:0 var(--pad) 1.6rem;display:grid;grid-template-columns:minmax(0,1.5fr) auto auto;gap:1rem 3rem;align-items:end}
+.time{display:grid;gap:.1rem}.time output{font-size:1.9rem;font-weight:350;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:2.75rem;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--rose),#7d6aa6 45%,#3a4a94)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--rose),#7d6aa6 45%,#3a4a94)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 5px #ffd9a040,0 0 34px 8px #ffd9a099}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--lamp);box-shadow:0 0 34px 8px #ffd9a099}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:.5rem}legend{padding:0 0 .3rem}
+.sw{position:relative;cursor:pointer}.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{display:block;width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid #ffffff80;background:var(--c)}
+.sw input:checked+span{outline:2px solid #fff;outline-offset:3px;border-color:#fff}.sw input:focus-visible+span{outline:3px solid var(--lamp);outline-offset:5px}
+section{padding:clamp(4.5rem,11vw,10rem) var(--pad)}
+.nine{display:grid;grid-template-columns:1fr 1.35fr;gap:3rem 7vw;align-items:center}
+.nine p,.mid p{margin-top:1.4rem}
+figure{margin:0}img{display:block;width:100%;object-fit:cover}figcaption{font-size:.9rem;padding-top:.5rem}
+.nine img{aspect-ratio:4/3}
+.places{background:var(--deep)}.places dl{margin:3rem 0 0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem 4vw}
+.places dt{font-size:1.7rem;font-weight:400;line-height:1.2;margin-bottom:.5rem}.places dd{margin:0}
+.places svg{width:100%;height:auto;display:block;margin-bottom:1.3rem}
+.mid{min-height:44rem;display:flex;align-items:end;background:linear-gradient(#1c2654 0,#1c265400 40%),linear-gradient(90deg,#10183ad0,#10183a00 70%),url(photos/bulbs-blue-hour.jpg) center 30%/cover}
+.dawn{background:linear-gradient(#27346d,#8d7fae 28%,var(--rose) 62%,var(--dawn));color:var(--night);padding-top:clamp(12rem,24vw,22rem);display:grid;grid-template-columns:1.2fr 1fr;gap:3rem 7vw;align-items:end}
+.dawn form{display:grid;gap:.9rem}.dawn label{display:grid;gap:.25rem;font-weight:500}
+.dawn input{min-height:3.1rem;border:1.5px solid var(--night);border-radius:8px;background:#fff;color:var(--night);font:400 1.125rem Jost;padding:0 .9rem}
+.dawn .btn{background:var(--night);color:#fff}.dawn .btn:hover{background:var(--deep)}.dawn :focus-visible{outline-color:var(--night)}
+footer{background:var(--dawn);color:var(--night);padding:2rem var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;border-top:1.5px solid #10183a40}
+.bar{display:none}
+@media(max-width:860px){nav,header .btn{display:none}body{padding-bottom:4.4rem;background:var(--dawn)}.demo{color:var(--ice)}
+.hero{height:calc(100svh - 6.7rem);min-height:36rem}.controls{grid-template-columns:minmax(0,1fr);gap:.7rem}.controls .btn{display:none}.nine,.dawn,.places dl{grid-template-columns:minmax(0,1fr)}.mid{min-height:36rem}
+main section:not(.dawn):not(.places):not(.mid){background:var(--night)}
+.bar{display:grid;grid-template-columns:1fr 1.5fr;gap:.6rem;position:fixed;inset:auto 0 0;padding:.6rem;background:var(--night);z-index:5}.bar .btn:first-child{background:var(--deep);color:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div class="demo">Demo website by MTK Codex. Dusk is not a real company.</div>
+<main>
+<div class="hero">
+<svg class="scene" viewBox="0 0 2200 1466" preserveAspectRatio="xMidYMid slice" role="img" aria-label="White two-storey house at sunset with light effects drawn along the roofline and path">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1538"/><stop offset=".45" stop-color="#2a3674"/><stop offset="1" stop-color="#1b2550"/></linearGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><filter id="edge"><feGaussianBlur stdDeviation="14"/></filter>
+<mask id="glow"><g fill="#fff" filter="url(#edge)"><path d="M890 860H1345V1130H890Z"/><rect x="848" y="650" width="46" height="100"/><rect x="1092" y="648" width="66" height="106"/><rect x="1354" y="650" width="64" height="106"/><rect x="830" y="892" width="66" height="104"/><rect x="1350" y="890" width="66" height="104"/><rect x="434" y="876" width="60" height="90"/><path d="M1040 1130H1200L1230 1300H1010Z" opacity=".35"/></g></mask>
+</defs>
+<image href="photos/white-house-sunset.jpg" width="2200" height="1466"/>
+<rect id="dark" width="2200" height="1466" fill="url(#sky)" style="mix-blend-mode:multiply" opacity="0"/>
+<image href="photos/white-house-sunset.jpg" width="2200" height="1466" mask="url(#glow)" id="win" opacity="0"/>
+<g id="grads"></g><g id="lights" style="mix-blend-mode:screen" opacity="0"><g id="wash" filter="url(#soft)"></g><g id="path" filter="url(#soft)"></g><g id="bulbs"></g></g>
+</svg><div class="shade"></div>
+<header><a class="brand" href="#">Dusk</a><nav aria-label="Main"><a href="#light">The lights</a><a href="#places">Where they go</a><a href="tel:+15555550164">555-0164</a></nav><a class="btn" href="#quote">Get a quote</a></header>
+<div class="copy"><h1>Your house, after sunset</h1></div>
+<div class="controls"><div class="time"><label for="t">Drag to nightfall</label><output for="t" id="clock">7:40 PM</output><input id="t" type="range" min="0" max="100" value="58"></div>
+<fieldset><legend id="sname">Warm white</legend>
+<label class="sw"><input type="radio" name="s" value="warm" aria-label="Warm white" checked><span style="--c:#ffd9a0"></span></label>
+<label class="sw"><input type="radio" name="s" value="july" aria-label="Fourth of July"><span style="--c:conic-gradient(#ff4b4b 33%,#fff 0 66%,#4b7bff 0)"></span></label>
+<label class="sw"><input type="radio" name="s" value="hallo" aria-label="Halloween"><span style="--c:conic-gradient(#ff8a1f 50%,#9a4dff 0)"></span></label>
+<label class="sw"><input type="radio" name="s" value="xmas" aria-label="Christmas"><span style="--c:conic-gradient(#ff4040 50%,#33d17a 0)"></span></label>
+<label class="sw"><input type="radio" name="s" value="game" aria-label="Game day"><span style="--c:conic-gradient(#3f86ff 50%,#ffc83d 0)"></span></label></fieldset>
+<a class="btn" href="#quote">See it on my house</a></div></div>
+<section class="nine" id="light"><div><h2>By nine, the lights are the architecture</h2><p>Small LEDs sit in a slim track under your roof edge. By day you see the house. At night you see its shape.</p></div>
+<figure><img src="photos/house-snow-night-lights.jpg" alt="House at night in snow with lit windows and string lights" loading="lazy"><figcaption>Sample photo, not our installation</figcaption></figure></section>
+<section class="places" id="places"><h2>Three places light belongs</h2><dl>
+<div><svg viewBox="0 0 420 170" aria-hidden="true"><path d="M20 130L210 30 400 130" fill="none" stroke="#7384cf" stroke-width="5"/><g fill="#ffd9a0"><circle cx="48" cy="122" r="6"/><circle cx="88" cy="101" r="6"/><circle cx="128" cy="80" r="6"/><circle cx="168" cy="59" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="252" cy="59" r="6"/><circle cx="292" cy="80" r="6"/><circle cx="332" cy="101" r="6"/><circle cx="372" cy="122" r="6"/></g></svg><dt>Along the roofline</dt><dd>Permanent track lighting for every night, and every holiday, without a ladder.</dd></div>
+<div><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M110 165L140 40H160L190 165" fill="#2d3a78"/><g fill="#ffd9a0"><circle cx="86" cy="145" r="7"/><circle cx="214" cy="145" r="7"/><circle cx="106" cy="100" r="6"/><circle cx="194" cy="100" r="6"/><circle cx="122" cy="62" r="5"/><circle cx="178" cy="62" r="5"/></g></svg><dt>Beside the path</dt><dd>Low lights that show the step, not the bulb.</dd></div>
+<div><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M150 165L70 20H230Z" fill="#ffd9a030"/><path d="M147 165V90l-24-26M150 100l26-32M150 92V40" stroke="#7384cf" stroke-width="6" fill="none"/><circle cx="150" cy="162" r="8" fill="#ffd9a0"/></svg><dt>Under the trees</dt><dd>One uplight turns the oak you already own into the view.</dd></div></dl></section>
+<section class="mid"><div><h2>Around midnight, they dim themselves</h2><p>Set a schedule once. Lights come on at sunset, soften late, and your neighbors sleep well too.</p></div></section>
+<section class="dawn" id="quote"><div><h2>At sunrise, it's just your house again</h2><p style="margin-top:1.4rem">Send a photo of the front of your home. We draw the lights on it, so you can see the idea before you pay for anything.</p></div>
+<form onsubmit="return false"><label>Your name<input autocomplete="name"></label><label>Phone or email<input></label><label>ZIP code<input inputmode="numeric" autocomplete="postal-code"></label><button class="btn">Get a quote</button></form></section>
+</main>
+<footer><strong>Dusk</strong><span>Demo website by MTK Codex. Light effects are drawn on a stock photo.</span></footer>
+<div class="bar"><a class="btn" href="tel:+15555550164">Call</a><a class="btn" href="#quote">Get a quote</a></div>
+<script>
+const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+const S={warm:['Warm white','#ffc27a'],july:['Fourth of July','#ff3b3b','#ffffff','#3d6bff'],hallo:['Halloween','#ff7a10','#8b3dff'],xmas:['Christmas','#ff2f2f','#1fd06a'],game:['Game day','#2f78ff','#ffbe26']};
+const el=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const runs=[[925,1578,631,27,250],[278,660,840,27,190],[888,1346,862,26,0]],leds=[];
+for(const [x1,x2,y,gap,drop] of runs)for(let x=x1,i=0;x<=x2;x+=gap,i++){const w=drop?el($('wash'),'path',{d:`M${x-5} ${y}L${x-20} ${y+drop}H${x+20}L${x+5} ${y}Z`,opacity:.62}):null;const h=el($('wash'),'circle',{cx:x,cy:y,r:15,opacity:.9});const b=el($('bulbs'),'circle',{cx:x,cy:y,r:4.500});leds.push([i,w,h,b])}
+for(const [x,y,r] of [[1030,1185,46],[1218,1185,46],[1012,1265,58],[1238,1262,58],[985,1362,74],[1268,1366,74]]){el($('path'),'ellipse',{cx:x,cy:y,rx:r*1.500,ry:r*.55,fill:'#ffb866',opacity:.34});el($('bulbs'),'circle',{cx:x,cy:y-8,r:5,fill:'#ffe9c9'})}
+function scene(k){const c=S[k].slice(1);$('grads').innerHTML=c.map((q,i)=>`<linearGradient id="w${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${q}" stop-opacity=".95"/><stop offset=".45" stop-color="${q}" stop-opacity=".34"/><stop offset="1" stop-color="${q}" stop-opacity="0"/></linearGradient>`).join('');$('sname').textContent=S[k][0];for(const [i,w,h,b] of leds){const q=c[i%c.length];w&&w.setAttribute('fill',`url(#w${i%c.length})`);h.setAttribute('fill',q);b.setAttribute('fill',k==='warm'?'#fff1da':q)}}
+function time(){const v=$('t').value/100,m=Math.round((19*60+40+v*190)/5)*5,h=Math.floor(m/60);$('clock').textContent=`${h-12}:${String(m%60).padStart(2,'0')} PM`;$('t').setAttribute('aria-valuetext',$('clock').textContent);
+$('dark').setAttribute('opacity',Math.min(.93,v*1.25));$('win').setAttribute('opacity',Math.min(1,v*1.400));$('lights').setAttribute('opacity',Math.max(0,Math.min(1,(v-.16)*2.600)))}
+$('t').addEventListener('input',time);document.querySelectorAll('[name=s]').forEach(r=>r.addEventListener('change',()=>{scene(r.value);if($('t').value<45){$('t').value=62;time()}}));scene('warm');time();
+</script>
+</body></html>

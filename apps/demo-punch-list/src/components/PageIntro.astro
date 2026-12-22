@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+  back?: { label: string; href: string };
+}
+const { title, lead, back } = Astro.props;
+---
+
+<section class="bg-sky px-gutter pt-6 pb-14 lg:pb-20">
+  {back && (
+    <a class="inline-flex min-h-11 items-center font-medium underline underline-offset-4" href={back.href}>
+      {back.label}
+    </a>
+  )}
+  <h1 class="heading-page max-w-[16em]">{title}</h1>
+  <p class="mt-5 max-w-2xl text-xl">{lead}</p>
+  <slot />
+</section>

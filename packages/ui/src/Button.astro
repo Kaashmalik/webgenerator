@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'>, Pick<HTMLAttributes<'button'>, 'type' | 'disabled'> {
+  tone?: 'accent' | 'strong';
+}
+const { href, tone = 'accent', type = 'button', disabled, class: className, ...rest } = Astro.props;
+const classes = [
+  'rounded-control inline-flex min-h-12 cursor-pointer items-center justify-center px-6 py-2 text-lg font-semibold no-underline disabled:cursor-not-allowed disabled:opacity-60',
+  tone === 'accent' ? 'bg-accent text-on-accent hover:bg-accent-hover' : 'bg-strong text-on-strong hover:bg-strong-hover',
+  className,
+];
+---
+
+{href ? (
+  <a {href} class:list={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button {type} {disabled} class:list={classes} {...rest}>
+    <slot />
+  </button>
+)}

@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+dist/
+.astro/
+design/
+docs/
+media/
+**/font-license.txt
+test-results/
+playwright-report/
+.lab-dist/

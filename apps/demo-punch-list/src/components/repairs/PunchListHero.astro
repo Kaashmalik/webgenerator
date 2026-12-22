@@ -1,0 +1,55 @@
+---
+import { jobTime } from '@mtk/interactions';
+import type { Site } from '@mtk/site-schema';
+import Button from '@mtk/ui/Button.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import { focusStyle, repairs } from '../../content/repairs.ts';
+import JobList from '../jobs/JobList.astro';
+import './repairs.css';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+const shown = site.jobs.filter((job) => repairs[job.id]);
+---
+
+{/* Reading order is title, photo, list. On wide screens the list sits beside the other two. */}
+<section class="punch-list px-gutter bg-sky" data-punch-list>
+  <div class="punch-title">
+    <h1 class="heading-xl">What needs fixing?</h1>
+    <p>Tick what you see. We put it on one list and fix it in one visit.</p>
+  </div>
+  <div class="punch-photo" id="repair-photo" role="region" aria-label="Example photo" aria-live="polite">
+    {shown.map((job, index) => {
+      const repair = repairs[job.id]!;
+      return (
+        <figure data-repair={job.id} hidden={index !== 0}>
+          <div class="punch-print" style={focusStyle(repair)}>
+            <Photo src={repair.src} alt={repair.alt} sizes="(min-width: 64rem) 349px, 200px" widths={[200, 349]} quality={80} priority={index === 0} />
+          </div>
+          <figcaption>
+            <p class="punch-name">{job.label}</p>
+            <p>{repair.note}</p>
+            <p class="punch-time">{job.minutes === undefined ? jobTime(job) : `About ${jobTime(job)}`}</p>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+  {/* Other pages link here. The tabindex lets the link move keyboard focus to the list as well as the view. */}
+  <div class="punch-jobs" id="punch-list" tabindex="-1" role="group" aria-label="Repair list">
+    <JobList title="Your punch list" jobs={shown} examples={repairs}>
+      <Button href={`tel:${site.phone.e164}`} tone="strong" class="punch-call" aria-label={`Call ${site.phone.display}`}>
+        Call
+      </Button>
+      <Button href={site.primaryAction.href} class="punch-quote" data-list-action>
+        Get a quote for this list
+      </Button>
+    </JobList>
+  </div>
+</section>
+
+<script>
+  import './repair-photo.client.ts';
+</script>

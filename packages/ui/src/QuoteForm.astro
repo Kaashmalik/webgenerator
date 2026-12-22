@@ -1,0 +1,63 @@
+---
+import { consentTextFor, type Site } from '@mtk/site-schema';
+import Button from './Button.astro';
+import Field from './Field.astro';
+import SalesLink from './SalesLink.astro';
+
+interface Props {
+  site: Site;
+  /** Headings for a longer page, where the form is split into steps. */
+  headings?: { contact: string; details: string };
+}
+const { site, headings } = Astro.props;
+const id = 'quote-form';
+const consentText = consentTextFor(site);
+const callUs = `Reload the page and try again, or call ${site.phone.display}.`;
+const isPreview = site.leads.destination === 'preview';
+---
+
+{/* Controls elsewhere on the page can join this form with form="quote-form", so picked jobs belong to it natively. */}
+<form
+  {id}
+  method="post"
+  class="grid gap-4"
+  data-quote-form
+  data-destination={site.leads.destination}
+  data-consent={consentText}
+  data-call-us={callUs}
+  data-jobs={JSON.stringify(Object.fromEntries(site.jobs.map((job) => [job.id, job.label])))}
+>
+  {/* Announced when a form cannot be sent, including for problems no field can show. */}
+  <div role="alert" tabindex="-1" class="bg-field text-on-field border-error rounded-card not-empty:border-3 not-empty:p-4" data-error-summary></div>
+  <slot />
+  {headings && <h2 class="heading-sm mt-6">{headings.contact}</h2>}
+  <Field form={id} name="name" label="Your name" autocomplete="name" required maxlength={100} />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field form={id} name="phone" label="Phone" type="tel" autocomplete="tel" maxlength={30} />
+    <Field form={id} name="email" label="Or email" type="email" autocomplete="email" maxlength={200} />
+  </div>
+  <Field form={id} name="zip" label="ZIP code" inputmode="numeric" autocomplete="postal-code" required maxlength={10} />
+  {headings && <h2 class="heading-sm mt-6">{headings.details}</h2>}
+  <Field form={id} name="message" label="Anything else? (optional)" multiline />
+  <p class="text-sm">{isPreview ? 'This is a preview. Your details stay in your browser and are not sent.' : consentText}</p>
+  {/* Shown until the script takes over, so it also covers a script that failed to load. */}
+  <p class="font-semibold" data-needs-script>
+    This form needs JavaScript. You can call {site.phone.display} instead.
+  </p>
+  {/* Enabled by script, so a visitor without JavaScript never presses a button that does nothing. */}
+  <Button type="submit" tone="strong" disabled>
+    {site.primaryAction.label}
+  </Button>
+  <p role="status" class="font-semibold" data-status></p>
+  {isPreview && (
+    <section class="bg-field text-on-field rounded-card p-5" aria-label="Request preview" data-preview hidden>
+      <h2 class="heading-sm">What the business would receive</h2>
+      <dl class="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]" data-preview-list />
+      {site.kind === 'demo' && <SalesLink />}
+    </section>
+  )}
+</form>
+
+<script>
+  import './quote-form.client.ts';
+</script>

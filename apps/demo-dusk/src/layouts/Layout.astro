@@ -1,0 +1,35 @@
+---
+import fontUrl from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import BaseLayout from '@mtk/ui/BaseLayout.astro';
+import SiteHeader from '@mtk/ui/SiteHeader.astro';
+import { site } from '../site.ts';
+import '../styles/theme.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Lets the header sit on top of the first section. */
+  overHero?: boolean;
+}
+const { overHero = false, ...page } = Astro.props;
+---
+
+<BaseLayout {site} themeColor="#10183a" {...page}>
+  <link slot="head" rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  <div slot="header" class:list={['text-white', overHero && 'relative z-10 h-0']}>
+    <SiteHeader {site} tone="accent">
+      <span class="text-3xl tracking-tight">{site.brand}</span>
+    </SiteHeader>
+  </div>
+  <slot />
+  <p slot="footer">On the home page, the light effects are drawn on a stock photo.</p>
+  <nav slot="footer" aria-label="More" class="flex flex-wrap gap-x-6">
+    <a class="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4" href="/privacy/">
+      Privacy
+    </a>
+    <a class="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4" href="/terms/">
+      Terms
+    </a>
+  </nav>
+</BaseLayout>

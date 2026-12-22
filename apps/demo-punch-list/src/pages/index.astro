@@ -1,0 +1,80 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import ServiceCard from '@mtk/ui/ServiceCard.astro';
+import PunchListHero from '../components/repairs/PunchListHero.astro';
+import Layout from '../layouts/Layout.astro';
+import { carpenters, hammer, servicePhotos } from '../photos.ts';
+import { site } from '../site.ts';
+
+const featured = [
+  { id: 'mounting-and-shelves', class: 'md:row-span-2' },
+  { id: 'furniture-assembly', class: '' },
+  { id: 'general-repairs', class: '' },
+  { id: 'drywall-and-painting', class: 'md:col-span-2' },
+].map((card) => ({
+  ...card,
+  service: site.services.find((service) => service.id === card.id)!,
+  photo: card.id === 'mounting-and-shelves' ? hammer : servicePhotos[card.id]!.card,
+}));
+const steps = [
+  { title: 'Send the list', text: 'Tick what you see and add the rest in your own words. No job is too small.' },
+  { title: 'Get one price', text: 'We quote the whole list in writing before anyone picks up a drill.' },
+  { title: 'Walk it together', text: 'We check off every item with you before we leave.' },
+];
+---
+
+<Layout>
+  <PunchListHero {site} />
+
+  <section id="visit" class="px-gutter grid items-center gap-x-[6vw] gap-y-12 bg-white py-20 lg:grid-cols-[1fr_1.25fr] lg:py-28">
+    <div>
+      <h2 class="heading-lg">One visit beats eight phone calls</h2>
+      <ol class="mt-8">
+        {steps.map((step, index) => (
+          <li class="border-rule grid grid-cols-[3rem_1fr] border-t-2 py-4">
+            <span class="text-2xl leading-tight font-black [font-stretch:122%]" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3 class="text-xl font-bold">{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <figure>
+      <div class="aspect-5/4">
+        <Photo {...carpenters} sizes="(min-width: 64rem) 50vw, 92vw" />
+      </div>
+    </figure>
+  </section>
+
+  <section id="services" class="px-gutter py-20 lg:py-28">
+    <h2 class="heading-lg mb-9">What we fix</h2>
+    <ul class="grid auto-rows-[15rem] gap-3.5 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr] md:auto-rows-[16rem]">
+      {featured.map((card) => (
+        <ServiceCard service={card.service} class={card.class}>
+          <Photo src={card.photo.src} alt={card.photo.alt} sizes="(min-width: 48rem) 45vw, 92vw" />
+        </ServiceCard>
+      ))}
+    </ul>
+    <p class="pt-6">
+      <a href="/services/" class="inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">
+        See all six services
+      </a>
+    </p>
+  </section>
+
+  <section id="faq" class="px-gutter grid gap-x-[6vw] gap-y-8 bg-white py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28">
+    <h2 class="heading-lg">Before you book</h2>
+    <Faq items={site.faqs} />
+  </section>
+
+  <CtaBand title="Send your list" action={site.primaryAction}>
+    <p>Tell us what, where and when. We reply with one written price.</p>
+    <p class="font-bold empty:hidden" data-picked-jobs></p>
+  </CtaBand>
+</Layout>

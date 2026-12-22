@@ -1,0 +1,22 @@
+---
+// Every page ends the way the night does. The text sits only on the light part of the sky.
+import type { LinkItem } from '@mtk/site-schema';
+import Button from '@mtk/ui/Button.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  action: LinkItem;
+}
+const { title, text, action } = Astro.props;
+---
+
+<section class="dawn px-gutter text-on-accent flex flex-wrap items-end justify-between gap-8 bg-[linear-gradient(var(--color-page),#8d7fae_7rem,var(--color-rose)_13rem,var(--color-dawn)_24rem)] pt-60 pb-16 lg:pb-24">
+  <div class="grid gap-4">
+    <h2 class="heading-lg max-w-[14em]">{title}</h2>
+    <p class="max-w-prose">{text}</p>
+  </div>
+  <Button href={action.href} tone="strong">
+    {action.label}
+  </Button>
+</section>

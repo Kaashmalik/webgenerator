@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Punch List B: The Tape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--tape:#ffcb05;--ink:#17242e;--blue:#1f62d0;--white:#fff;--mist:#e8edf1;--pad:clamp(1.1rem,4vw,4rem)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.5 "Sofia Sans",system-ui,sans-serif}
+h1,h2,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:850;line-height:.86;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font-size:clamp(3rem,7vw,6rem)}p{margin:0;max-width:58ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.demo{background:var(--ink);color:#fff;font-size:.9rem;padding:.45rem var(--pad)}
+.hero{position:relative;min-height:min(47rem,calc(100svh - 2.2rem));display:flex;flex-direction:column;background:var(--mist)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#17242ed0,#17242e00 9rem),linear-gradient(90deg,#17242ee0 0,#17242eb0 34%,#17242e10 62%)}
+header,.hero-copy,.measure{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:2rem;padding:1.1rem var(--pad);color:#fff}
+.brand{font:850 2rem/1 "Sofia Sans Extra Condensed";text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.6rem}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.5rem 1.5rem;background:var(--blue);color:#fff;font:700 1.125rem "Sofia Sans";text-decoration:none;border:0;border-radius:99px;cursor:pointer}.btn:hover{background:#184fae}
+.hero-copy{padding:2rem var(--pad);margin:auto 0;color:#fff}
+h1{font-size:clamp(4.2rem,9.6vw,9rem);max-width:7em}
+.hero-copy p{font-size:1.3rem;margin-top:1.2rem;max-width:27rem}
+.measure{background:var(--tape);padding:0 var(--pad)}
+.tape{position:relative;height:6.4rem;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);
+background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px calc((100% - 2px)/56)) calc(var(--pad) + 1.7rem) 0/calc(100% - var(--pad)*2 - 3.4rem) 1rem no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px calc((100% - 3px)/7)) calc(var(--pad) + 1.7rem) 0/calc(100% - var(--pad)*2 - 3.4rem) 2.1rem no-repeat;border-bottom:3px solid var(--ink)}
+.tape input{appearance:none;position:absolute;inset:0 var(--pad);width:calc(100% - var(--pad)*2);height:100%;margin:0;background:none;cursor:grab;z-index:2}
+.tape input::-webkit-slider-thumb{appearance:none;width:3.4rem;height:4.2rem;background:var(--ink);border:4px solid #fff;border-radius:8px;box-shadow:0 4px 14px #17242e55;margin-top:1.4rem}
+.tape input::-moz-range-thumb{width:3.4rem;height:4.2rem;background:var(--ink);border:4px solid #fff;border-radius:8px}
+.marks{position:absolute;inset:2.3rem var(--pad) 0;pointer-events:none}
+.marks{z-index:3}.marks .on{color:var(--tape)}
+.marks span{position:absolute;top:.35rem;transform:translateX(-50%);font:850 2.2rem/1 "Sofia Sans Extra Condensed"}
+.fits{display:grid;grid-template-columns:auto 1fr auto;gap:1rem 2.5rem;align-items:center;padding:1.1rem 0 1.3rem;min-height:6.2rem}
+.fits output{font:850 2.6rem/.9 "Sofia Sans Extra Condensed"}
+.fits ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;list-style:none;margin:0;padding:0;font-weight:650}
+.fits li::before{content:"✓";margin-right:.35rem;color:var(--blue);font-weight:900}
+section{padding:clamp(4rem,9vw,8rem) var(--pad)}
+.work{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem 6vw}
+.work h2{grid-column:1/-1}
+.work ul{list-style:none;margin:0;padding:0}
+.work li a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:3px solid var(--ink);text-decoration:none}
+.work li .big{font-size:clamp(2.2rem,4vw,3.4rem)}.work li a:hover{background:var(--tape);box-shadow:-1rem 0 var(--tape),1rem 0 var(--tape)}
+.shots{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr;gap:.8rem;min-height:26rem}
+.shots img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.shots div{position:relative}.shots div:first-child{grid-column:1/3}
+.price{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:3rem 6vw;align-items:end}
+.price table{width:100%;border-collapse:collapse;font-size:1.25rem}.price td,.price th{text-align:left;padding:.9rem 0;border-top:1px solid #ffffff45;font-weight:500}.price td:last-child{text-align:right;font:850 2.2rem/1 "Sofia Sans Extra Condensed";color:var(--tape)}
+.price caption{text-align:left;padding-bottom:1rem;font-size:1rem}
+.cta{background:var(--tape);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:2rem}
+footer{padding:2rem var(--pad);display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
+.bar{display:none}
+@media(max-width:860px){nav,header .btn{display:none}body{padding-bottom:4.6rem}.hero>img{object-position:76% 0;height:calc(100% - 13rem);top:auto;bottom:0}.hero-copy{margin:0 0 15rem;padding-top:1rem}.hero::after{background:linear-gradient(#17242e 36%,#17242e00 64%)}
+.fits{grid-template-columns:1fr;gap:.6rem}.fits .btn{display:none}.fits ul{min-height:6.5rem;align-content:start}.marks span{font-size:1.5rem}.work,.price{grid-template-columns:minmax(0,1fr)}
+.bar{display:grid;grid-template-columns:1fr 1.5fr;gap:.6rem;position:fixed;inset:auto 0 0;padding:.6rem;background:#fff;border-top:2px solid var(--ink);z-index:5}.bar .btn:first-child{background:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div class="demo">Demo website by MTK Codex. Punch List is not a real company.</div>
+<main>
+<div class="hero"><img src="photos/handyman-drilling-exterior-door.jpg" alt="Handyman in a yellow work vest drilling beside a door" fetchpriority="high">
+<header><a class="brand" href="#">Punch List</a><nav aria-label="Main"><a href="#work">What we fix</a><a href="#price">Rates</a><a href="tel:+15555550118">555-0118</a></nav><a class="btn" href="#book">Book a visit</a></header>
+<div class="hero-copy"><h1>How much can we fix by lunch?</h1><p>Book a handyman by the hour. Pull the tape to see what fits.</p></div>
+<div class="measure"><div class="tape"><div class="marks" aria-hidden="true"></div><input id="h" type="range" min="1" max="8" value="4" aria-label="Hours you want to book"></div>
+<div class="fits"><output for="h" id="o"></output><ul id="f" aria-live="polite"></ul><a class="btn" href="#book" id="b"></a></div></div></div>
+<section class="work" id="work"><h2>Small jobs are the job</h2>
+<ul><li><a href="#book"><span class="big">Drywall and paint</span><span>holes, cracks, touch-ups</span></a></li><li><a href="#book"><span class="big">Doors and trim</span><span>sliding doors, hinges, cabinets</span></a></li><li><a href="#book"><span class="big">Mounting</span><span>TVs, shelves, mirrors</span></a></li><li><a href="#book"><span class="big">Assembly</span><span>furniture, closets, cribs</span></a></li><li><a href="#book"><span class="big">Outside</span><span>gutters, gates, pressure washing</span></a></li></ul>
+<div class="shots"><div><img src="photos/carpenters-miter-saw.jpg" alt="Carpenters cutting trim in a bright room" loading="lazy"></div><div><img src="photos/fixing-wall-bracket.jpg" alt="Fixing a wall bracket with a screwdriver" loading="lazy"></div><div><img src="photos/exterior-wall-ladder.jpg" alt="Worker on a ladder at an outside wall" loading="lazy"></div></div></section>
+<section class="price" id="price"><div><h2>You buy time, not surprises</h2><p style="margin-top:1.5rem">Every booking has a start time and an end time. If the list is longer than the visit, you choose what gets done first.</p></div>
+<table><caption>Sample rates for this demo</caption><tr><th scope="row">Two hours</th><td>$180</td></tr><tr><th scope="row">Morning, four hours</th><td>$340</td></tr><tr><th scope="row">Full day, eight hours</th><td>$640</td></tr></table></section>
+<section class="cta" id="book"><h2>Pick a morning</h2><a class="btn" href="#">Book a visit</a></section>
+</main>
+<footer><strong>Punch List</strong><span>Demo website by MTK Codex. Names, numbers, times and rates are samples.</span></footer>
+<div class="bar"><a class="btn" href="tel:+15555550118">Call</a><a class="btn" href="#book">Book a visit</a></div>
+<script>
+const jobs=[['Hang two shelves',1],['Unstick a door',1],['Mount a TV',1],['Swap a faucet',1],['Patch and prime drywall',2],['Rehang the gate',1],['Assemble a bed',1]];
+const h=document.getElementById('h'),marks=document.querySelector('.marks');
+for(let i=1;i<=8;i++){const s=document.createElement('span');s.textContent=i;s.style.left=`calc(${(i-1)/7*100}% + ${1.7-(i-1)/7*3.4}rem)`;marks.append(s)}
+function pull(){let left=+h.value,used=[];for(const [n,c] of jobs)if(c<=left){used.push(n);left-=c}
+[...marks.children].forEach((s,i)=>s.classList.toggle('on',i+1===+h.value));o.textContent='In '+h.value+(h.value==='1'?' hour':' hours');f.innerHTML=used.map(x=>`<li>${x}</li>`).join('');b.textContent=`Book ${h.value} ${h.value==='1'?'hour':'hours'}`}
+h.addEventListener('input',pull);pull();
+</script>
+</body></html>

@@ -1,0 +1,49 @@
+/* Behavior every site shares. Looks come from each app's theme.css. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block: 1.5rem 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    /* Room for the fixed action bar on phones. */
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+  main:focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  @media (width >= 64rem) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+}
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 0.5rem;
+    z-index: 50;
+    padding: 0.75rem 1rem;
+    background: var(--color-strong);
+    color: var(--color-on-strong);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+}
+/* Unlayered on purpose: no theme or component may bring motion back. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

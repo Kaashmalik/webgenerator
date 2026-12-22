@@ -1,0 +1,25 @@
+---
+import Faq from '@mtk/ui/Faq.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Sunrise from '../components/Sunrise.astro';
+import { faqGroups } from '../content/faqs.ts';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+---
+
+<Layout
+  overHero
+  title="Questions"
+  description="Answers about permanent lights, the evening visit, price and power. Sample questions page from a lighting website demo by MTK Codex."
+>
+  <PageIntro title="What people ask from the driveway" lead="If yours isn't here, put it in the quote form or call." sky="dusk" lit={5} />
+  <div class="px-gutter grid gap-20 py-20 lg:py-28">
+    {faqGroups.map((group) => (
+      <section class="grid gap-x-[7vw] gap-y-6 lg:grid-cols-[1fr_1.6fr]">
+        <h2 class="heading-lg">{group.title}</h2>
+        <Faq items={group.items} />
+      </section>
+    ))}
+  </div>
+  <Sunrise title="Ask us at the house" text="The evening visit is the best place for questions." action={site.primaryAction} />
+</Layout>

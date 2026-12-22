@@ -1,0 +1,179 @@
+---
+import type { Service } from '@mtk/site-schema';
+import Button from '@mtk/ui/Button.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import JobList from '../../components/jobs/JobList.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import BeforeAfter from '../../components/repairs/BeforeAfter.astro';
+import { projects } from '../../content/projects.ts';
+import { serviceDetails, topics, type Topic } from '../../content/services.ts';
+import Layout from '../../layouts/Layout.astro';
+import { servicePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return [...site.services, ...topics].map((service) => ({ params: { service: service.id }, props: { service } }));
+}
+interface Props {
+  service: Service | Topic;
+}
+const { service } = Astro.props;
+const detail = serviceDetails[service.id];
+if (!detail) throw new Error(`No page content for service "${service.id}"`);
+const jobs = detail.jobs.map((id) => {
+  const job = site.jobs.find((item) => item.id === id);
+  if (!job) throw new Error(`Service "${service.id}" names an unknown job "${id}"`);
+  return job;
+});
+const pairs = (detail.pairs ?? []).map((id) => {
+  const pair = projects.find((item) => item.id === id);
+  if (!pair) throw new Error(`Service "${service.id}" names an unknown project "${id}"`);
+  return pair;
+});
+const lead = detail.pairFirst ? pairs[0] : undefined;
+const examples = lead ? pairs.slice(1) : pairs;
+const photos = servicePhotos[service.id];
+const main = photos?.main ?? photos?.card;
+if (!lead && !main) throw new Error(`No photo for service "${service.id}"`);
+
+const parent = 'parent' in service ? site.services.find((item) => item.id === service.parent) : undefined;
+const closer = topics.filter((item) => item.id !== service.id && item.parent === (parent?.id ?? service.id));
+const others = site.services.filter((item) => item.id !== service.id);
+const link = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-4';
+---
+
+<Layout
+  title={service.title}
+  description={`${service.title}: what the technician can handle, what we confirm before a visit and how to ask for an estimate. Handyman demo by MTK Codex.`}
+>
+  <PageIntro
+    title={detail.heading}
+    lead={detail.lead}
+    back={parent ? { label: parent.title, href: parent.href } : { label: 'All services', href: '/services/' }}
+  />
+
+  <section class="px-gutter grid items-start gap-x-[5vw] gap-y-12 bg-white py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+    {lead ? (
+      <div class="w-full max-w-xl">
+        <h2 class="sr-only">Example</h2>
+        <BeforeAfter id={lead.id} title={lead.title} at={lead.at} {...lead.photos} sizes="(min-width: 40rem) 576px, 92vw" />
+      </div>
+    ) : (
+      <div class="bg-sky relative aspect-3/2 overflow-hidden">
+        <CroppedPhoto photo={main!} sizes="(min-width: 80rem) 676px, (min-width: 64rem) 52vw, 92vw" priority />
+      </div>
+    )}
+    <div class="mt-4">
+      <JobList title="Add to your punch list" {jobs}>
+        <Button href={site.primaryAction.href} class="mt-4 w-full" data-list-action>
+          Get a quote for this list
+        </Button>
+      </JobList>
+    </div>
+  </section>
+
+  <section class="px-gutter grid gap-x-[5vw] gap-y-12 py-16 md:grid-cols-2 lg:py-24">
+    <div>
+      <h2 class="heading-lg">What the technician can handle</h2>
+      <ul class="mt-6">
+        {detail.included.map((item) => (
+          <li class="border-rule border-t-2 py-3 text-lg">{item}</li>
+        ))}
+      </ul>
+      {photos?.more && (
+        <ul class="mt-6 grid max-w-[44rem] grid-cols-2 gap-3.5">
+          {photos.more.map((item) => (
+            <li class="max-w-[349px]">
+              <div class="bg-sky relative aspect-4/3 overflow-hidden rounded">
+                <CroppedPhoto photo={item} sizes="(min-width: 48rem) 300px, 45vw" />
+              </div>
+              <p class="pt-2 font-semibold">{item.label}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {closer.length > 0 && (
+        <div class="mt-8">
+          <h3 class="heading-sm">{parent ? 'Also in this service' : 'More about'}</h3>
+          <ul>
+            {closer.map((item) => (
+              <li>
+                <a class={link} href={item.href}>
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+    <div class="grid content-start gap-8">
+      <div>
+        <h2 class="heading-sm">What we confirm before the visit</h2>
+        <ul class="mt-2 max-w-prose list-disc pl-5">
+          {detail.confirm.map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="heading-sm">What we leave to others</h2>
+        <p class="mt-2 max-w-prose">{detail.notThis}</p>
+      </div>
+      <div>
+        <h2 class="heading-sm">Before we come</h2>
+        <p class="mt-2 max-w-prose">{detail.prepare}</p>
+      </div>
+    </div>
+  </section>
+
+  {examples.length > 0 && (
+    <section class="px-gutter bg-white py-16 lg:py-24">
+      <h2 class="heading-lg">Before and after</h2>
+      <ul class="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {examples.map((pair) => (
+          <li>
+            <BeforeAfter id={pair.id} title={pair.title} at={pair.at} {...pair.photos} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class:list={['px-gutter grid gap-x-[5vw] gap-y-12 py-16 md:grid-cols-2 lg:py-24', examples.length === 0 && 'bg-white']}>
+    <div>
+      <h2 class="heading-lg">How to request an estimate</h2>
+      <ol class="mt-6 list-decimal space-y-3 pl-6 text-lg">
+        <li>Tick the jobs you need above. Add others from any page.</li>
+        <li>Open the quote form, then add your ZIP code and the details listed under “What we confirm before the visit”.</li>
+        <li>We confirm what fits in one visit and what needs a look first.</li>
+      </ol>
+      <p class="mt-5 flex flex-wrap gap-x-6">
+        <a class={link} href="/projects/">
+          See all repair results
+        </a>
+        <a class={link} href="/service-areas/">
+          Check where we work
+        </a>
+      </p>
+    </div>
+    <div>
+      <h2 class="heading-sm mb-4">Questions</h2>
+      <Faq items={detail.faqs} />
+    </div>
+  </section>
+
+  <nav aria-label="Other services" class="bg-strong text-on-strong px-gutter py-14">
+    <h2 class="heading-sm">Add something else while we are there</h2>
+    <ul class="mt-4 flex flex-wrap gap-x-8">
+      {others.map((item) => (
+        <li>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={item.href}>
+            {item.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</Layout>

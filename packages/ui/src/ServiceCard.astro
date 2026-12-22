@@ -1,0 +1,23 @@
+---
+import type { Service } from '@mtk/site-schema';
+
+interface Props {
+  service: Service;
+  /** `overlay` puts text on a photo. `stacked` puts text under a drawing. */
+  layout?: 'overlay' | 'stacked';
+  class?: string;
+}
+const { service, layout = 'overlay', class: className } = Astro.props;
+---
+
+<li class:list={['group rounded-card relative list-none overflow-hidden', layout === 'overlay' && 'bg-strong text-on-strong', className]}>
+  <slot />
+  <div class:list={[layout === 'overlay' && 'card-shade absolute inset-x-0 bottom-0 px-5 pt-16 pb-4']}>
+    <h3 class="heading-sm">
+      <a href={service.href} class="no-underline underline-offset-4 group-hover:underline after:absolute after:inset-0">
+        {service.title}
+      </a>
+    </h3>
+    <p>{service.summary}</p>
+  </div>
+</li>

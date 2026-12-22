@@ -1,0 +1,71 @@
+---
+import Photo from '@mtk/ui/Photo.astro';
+import ConceptDrawing from '../components/concepts/ConceptDrawing.astro';
+import '../components/concepts/concepts.css';
+import ScenePicker from '../components/evening/ScenePicker.astro';
+import { sceneRules } from '../components/evening/scenes.ts';
+import PageIntro from '../components/PageIntro.astro';
+import Sunrise from '../components/Sunrise.astro';
+import { concepts } from '../content/concepts.ts';
+import Layout from '../layouts/Layout.astro';
+import { more } from '../photos.ts';
+import { site } from '../site.ts';
+
+const css = sceneRules('.concepts', 'gallery');
+---
+
+<Layout
+  overHero
+  title="Lighting gallery"
+  description="Six drawn homes to try light colors on, by day and by night. Illustrative gallery from an outdoor lighting website demo by MTK Codex."
+>
+  <PageIntro title="Six houses, any color" lead="Pick a color and see it on all six, by night or by day." sky="night" lit={3} />
+
+  <section class="concepts px-gutter py-16 lg:py-24">
+    <style is:inline set:html={css}></style>
+    <h2 class="sr-only">Houses</h2>
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+      <ScenePicker name="gallery" legend="Light color for all six houses" />
+      <fieldset class="border-line flex rounded-full border p-1">
+        <legend class="sr-only">Time of day</legend>
+        <label class="hour">
+          <input id="hour-night" type="radio" name="hour" value="night" checked autocomplete="off" />
+          Night
+        </label>
+        <label class="hour">
+          <input id="hour-day" type="radio" name="hour" value="day" autocomplete="off" />
+          Day
+        </label>
+      </fieldset>
+    </div>
+    <ul class="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
+      {concepts.map((concept) => (
+        <li data-concept={concept.id}>
+          <div class="rounded-card aspect-[400/260] overflow-hidden">
+            <ConceptDrawing {concept} />
+          </div>
+          <p class="mt-4 text-sm">{concept.place}</p>
+          <h3 class="heading-sm">{concept.title}</h3>
+          <p class="mt-1">
+            {concept.idea} {concept.why}
+          </p>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`/services/${concept.service}/`}>
+            {site.services.find((service) => service.id === concept.service)!.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bg-surface px-gutter py-20 lg:py-28">
+    <h2 class="heading-lg">Light we admire</h2>
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+      {more.map((photo) => (
+        <li class="rounded-card aspect-3/2 overflow-hidden">
+          <Photo {...photo} sizes="(min-width: 40rem) 46vw, 92vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Sunrise title="Which one looks like yours?" text="Tell us, and we start from that plan." action={site.primaryAction} />
+</Layout>

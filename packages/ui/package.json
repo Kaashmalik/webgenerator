@@ -1,0 +1,16 @@
+{
+  "name": "@mtk/ui",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {},
+  "dependencies": {
+    "@mtk/site-schema": "workspace:*",
+    "@mtk/seo": "workspace:*",
+    "@mtk/connect": "workspace:*",
+    "astro": "7.5.3"
+  }
+}

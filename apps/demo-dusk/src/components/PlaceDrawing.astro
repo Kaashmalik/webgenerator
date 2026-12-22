@@ -1,0 +1,41 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const roof = [48, 88, 128, 168, 210, 252, 292, 332, 372].map((x) => ({ x, y: 42 + (Math.abs(210 - x) / 162) * 80 }));
+const path = [
+  [86, 145, 7],
+  [214, 145, 7],
+  [106, 100, 6],
+  [194, 100, 6],
+  [122, 62, 5],
+  [178, 62, 5],
+];
+---
+
+<svg viewBox={id === 'roofline' ? '0 0 420 170' : '0 0 300 170'} aria-hidden="true" class="mb-5 block h-40 w-full" preserveAspectRatio="xMinYMid meet">
+  {id === 'roofline' && (
+    <>
+      <path d="M20 130L210 30 400 130" fill="none" stroke="#7384cf" stroke-width="5" />
+      {roof.map(({ x, y }) => (
+        <circle cx={x} cy={y} r="6" fill="#ffd9a0" />
+      ))}
+    </>
+  )}
+  {id === 'path' && (
+    <>
+      <path d="M110 165L140 40H160L190 165" fill="#2d3a78" />
+      {path.map(([x, y, r]) => (
+        <circle cx={x} cy={y} r={r} fill="#ffd9a0" />
+      ))}
+    </>
+  )}
+  {id === 'trees' && (
+    <>
+      <path d="M150 165L70 20H230Z" fill="#ffd9a030" />
+      <path d="M147 165V90l-24-26M150 100l26-32M150 92V40" stroke="#7384cf" stroke-width="6" fill="none" />
+      <circle cx="150" cy="162" r="8" fill="#ffd9a0" />
+    </>
+  )}
+</svg>

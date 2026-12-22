@@ -1,0 +1,32 @@
+---
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import BaseLayout from '@mtk/ui/BaseLayout.astro';
+import SiteHeader from '@mtk/ui/SiteHeader.astro';
+import { site } from '../site.ts';
+import '../styles/theme.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+---
+
+<BaseLayout {site} themeColor="#143d33" {...Astro.props}>
+  <link slot="head" rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  <div slot="header" class="bg-sky">
+    <SiteHeader {site}>
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <span class="text-xl font-black [font-stretch:122%]">{site.brand}</span>
+    </SiteHeader>
+  </div>
+  <slot />
+  <nav slot="footer" aria-label="More" class="flex flex-wrap gap-x-6">
+    <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/privacy/">
+      Privacy
+    </a>
+    <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/terms/">
+      Terms
+    </a>
+  </nav>
+</BaseLayout>

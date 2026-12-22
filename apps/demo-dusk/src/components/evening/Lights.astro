@@ -1,0 +1,40 @@
+---
+// Artwork only. Colors come from --slot-0 to --slot-5 and brightness from --lights, both set outside this file.
+import { SLOTS, layoutLeds } from '@mtk/interactions';
+import { PHOTO, pathLights, runs } from './drawing.ts';
+
+const leds = layoutLeds(runs);
+const slots = Array.from({ length: SLOTS }, (_, slot) => slot);
+---
+
+<svg class="lights" viewBox={`0 0 ${PHOTO.width} ${PHOTO.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+    {slots.map((slot) => (
+      <linearGradient id={`wash-${slot}`} x1="0" y1="0" x2="0" y2="1">
+        <stop style={`stop-color:var(--slot-${slot})`} stop-opacity=".95" />
+        <stop offset=".45" style={`stop-color:var(--slot-${slot})`} stop-opacity=".34" />
+        <stop offset="1" style={`stop-color:var(--slot-${slot})`} stop-opacity="0" />
+      </linearGradient>
+    ))}
+  </defs>
+  <g filter="url(#soft)">
+    {leds.map(({ x, y, slot, drop }) => (
+      <>
+        {drop > 0 && <path d={`M${x - 5} ${y}L${x - 20} ${y + drop}H${x + 20}L${x + 5} ${y}Z`} fill={`url(#wash-${slot})`} opacity=".62" />}
+        <circle cx={x} cy={y} r="15" style={`fill:var(--slot-${slot})`} opacity=".9" />
+      </>
+    ))}
+    {pathLights.map(({ x, y, r }) => (
+      <ellipse cx={x} cy={y} rx={r * 1.5} ry={r * 0.55} fill="#ffb866" opacity=".34" />
+    ))}
+  </g>
+  {leds.map(({ x, y, slot }) => (
+    <circle data-led cx={x} cy={y} r="4.5" style={`fill:var(--bulb, var(--slot-${slot}))`} />
+  ))}
+  {pathLights.map(({ x, y }) => (
+    <circle cx={x} cy={y - 8} r="5" fill="#ffe9c9" />
+  ))}
+</svg>

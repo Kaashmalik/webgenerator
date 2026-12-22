@@ -1,0 +1,114 @@
+---
+import type { Service } from '@mtk/site-schema';
+import Faq from '@mtk/ui/Faq.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Sunrise from '../../components/Sunrise.astro';
+import { serviceDetails } from '../../content/services.ts';
+import Layout from '../../layouts/Layout.astro';
+import { photos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return site.services.map((service) => ({ params: { service: service.id }, props: { service } }));
+}
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const detail = serviceDetails[service.id];
+const photo = photos[service.id];
+if (!detail || !photo) throw new Error(`Service "${service.id}" needs page content and a photo`);
+if (!site.jobs.some((job) => job.id === service.id)) throw new Error(`Service "${service.id}" is missing from the estimate`);
+const others = site.services.filter((item) => item.id !== service.id);
+const quote = { label: site.primaryAction.label, href: site.primaryAction.href };
+---
+
+<Layout
+  overHero
+  title={service.title}
+  description={`${service.title}: what we install, what we confirm before a visit and how to ask for a quote. Lighting website demo by MTK Codex.`}
+>
+  <PageIntro title={detail.heading} lead={detail.lead} back={{ label: 'All services', href: '/services/' }} sky="dusk" lit={2} />
+
+  <section class="px-gutter grid items-center gap-x-[6vw] gap-y-12 py-20 lg:grid-cols-[1.35fr_1fr] lg:py-28">
+    <figure>
+      <div class="aspect-3/2 overflow-hidden rounded-card">
+        <Photo {...photo} sizes="(min-width: 64rem) 54vw, 92vw" priority />
+      </div>
+    </figure>
+    <div>
+      <h2 class="heading-lg">What we do</h2>
+      <ul class="mt-8">
+        {detail.included.map((item) => (
+          <li class="border-line grid grid-cols-[auto_1fr] items-baseline gap-4 border-t py-3.5 text-lg">
+            <span class="bg-accent size-2.5 rounded-full shadow-[0_0_14px_4px_#ffd9a066]" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+      {/* A plain address, so the choice survives without script. */}
+      <a
+        class="bg-accent text-on-accent hover:bg-accent-hover rounded-control mt-8 inline-flex min-h-12 items-center justify-center px-6 font-semibold no-underline"
+        href={`${quote.href}?jobs=${service.id}`}
+        data-service-quote
+      >
+        Get a quote for this
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-surface px-gutter grid gap-x-[6vw] gap-y-12 py-20 md:grid-cols-2 lg:py-28">
+    <div class="grid content-start gap-10">
+      <div>
+        <h2 class="heading-sm">What we confirm before the visit</h2>
+        <ul class="mt-2 max-w-prose list-disc pl-5">
+          {detail.confirm.map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="heading-sm">Before we come</h2>
+        <p class="mt-2 max-w-prose">{detail.prepare}</p>
+      </div>
+      <div>
+        <h2 class="heading-sm">What we leave to others</h2>
+        <p class="mt-2 max-w-prose">{detail.notThis}</p>
+      </div>
+    </div>
+    <div class="grid content-start gap-10">
+      <div>
+        <h2 class="heading-sm">How to request a quote</h2>
+        <ol class="mt-2 max-w-prose list-decimal space-y-2 pl-5">
+          <li>Press “Get a quote for this”. The quote page opens with this light chosen, and you can add others.</li>
+          <li>Add your ZIP code and the details listed under “What we confirm before the visit”.</li>
+          <li>We confirm what is possible before we agree a visit.</li>
+        </ol>
+        <p class="mt-3 flex flex-wrap gap-x-6">
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/projects/">
+            See the gallery
+          </a>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/service-areas/">
+            See where we work
+          </a>
+        </p>
+      </div>
+      <Faq items={detail.faqs} />
+    </div>
+  </section>
+
+  <nav aria-label="Other services" class="px-gutter py-16">
+    <h2 class="heading-sm">Goes well with</h2>
+    <ul class="mt-3 flex flex-wrap gap-x-8">
+      {others.map((item) => (
+        <li>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={item.href}>
+            {item.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <Sunrise title="See it on your house first" text="We draw the lights on a photo of your home before you pay for anything." action={quote} />
+</Layout>

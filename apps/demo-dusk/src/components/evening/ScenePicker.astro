@@ -1,0 +1,31 @@
+---
+import { SCENES } from '@mtk/interactions';
+import { swatch } from './scenes.ts';
+import './swatches.css';
+
+interface Props {
+  /** Radio group name, also the start of each button's id. */
+  name: string;
+  legend: string;
+}
+const { name, legend } = Astro.props;
+---
+
+<fieldset>
+  <legend class="pb-1">
+    <span class="sr-only">{legend}</span>
+    {SCENES.map((scene) => (
+      <span class="scene-name" data-scene-name={scene.id} aria-hidden="true">
+        {scene.label}
+      </span>
+    ))}
+  </legend>
+  <div class="flex gap-2">
+    {SCENES.map((scene, index) => (
+      <label class="swatch">
+        <input id={`${name}-${scene.id}`} type="radio" {name} value={scene.id} aria-label={scene.label} checked={index === 0} autocomplete="off" />
+        <span style={`--swatch:${swatch(scene.colors)}`} />
+      </label>
+    ))}
+  </div>
+</fieldset>

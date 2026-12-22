@@ -1,0 +1,61 @@
+# Asset register
+
+**`media/manifest.json` is the record the build uses.** A photo can only appear on a site when it is approved there. Originals in `design/directions/photos` stay unedited; `corepack pnpm images` makes the retouched copies.
+
+| Phase 3 review | Photos |
+| --- | --- |
+| Retouched and approved | carpenters-miter-saw (tool badge blurred), white-house-sunset (number 67 removed), house-snow-night-lights (number 218 removed) |
+| Approved as they are | workshop-measuring-board, hanging-picture-hammer, armchair-and-side-table, exterior-wall-ladder, bulbs-blue-hour |
+| Rejected | handyman-drilling-exterior-door (brands, open wiring), painting-siding-porch-roof (no visible fall protection), worker-on-shingle-roof (shirt print, wrong job) |
+| Not reviewed, not used | fixing-wall-bracket, black-kitchen-faucet, white-kitchen-appliances, roof-eave-string-lights, cabin-lights-night |
+
+**Added for the full Dusk demo, 22 December 2026**
+
+| File | Maker | Source | Note |
+| --- | --- | --- | --- |
+| gabled-house-night | Adam Davis | Unsplash ym1FrvYZJN0 | |
+| garden-path-hydrangeas | DOKYUNG KIM | Unsplash fj5Xg6-jVIE | |
+| leaves-lit-at-night | Erdem Aydin | Unsplash I5WKue2V5Vc | |
+| pergola-string-lights | Randy Fath | Unsplash csK5XPO87lI | |
+| garden-lamps-dusk | Débora Silva | Unsplash mTgfBsDObuk | |
+| timber-house-blue-hour | vu anh | Unsplash TiVPTYCG_3E | |
+| modern-house-lawn-night | Lissete Laverde | Unsplash TnJYodl9Grg | |
+| porch-blue-holiday-lights | James Wheeler | Unsplash faMVPE56PnU | Cropped. The full photo shows a trademarked cartoon figure and must not be used |
+| craftsman-warm-holiday-lights | ChatGPT | Supplied by the owner | AI-made. No caption on the page, by owner decision; the Terms page says so |
+| roofline-blue-hour-home | ChatGPT | Supplied by the owner | AI-made. No caption on the page, by owner decision; the Terms page says so |
+| under-sink-trap-repair | ChatGPT | Supplied by the owner | AI-made, Punch List general repairs. No caption on the page, by owner decision; the Terms page says so |
+| repair-gutter, -fan, -faucet, -drywall, -shelf, -cabinet, -door, -gate, -sliding-window, -garage-door | ChatGPT | Supplied by the owner, one sheet (`home-repair-sheet.png`) | AI-made. Ten tiles of 349 x 436. Never shown wider than 349. No caption on the page, by owner decision; the Terms page says they are AI-made |
+| gallery-gate, -gutter, -drywall, -interior-door, -shelf, -cabinet-hinge, -faucet, -ceiling-fan, -pressure-washing, each `-before` and `-after` | AI-generated | Supplied by the owner, 18 WebP files | Punch List project gallery. No label on the page, by owner decision; the Terms page says they are AI-made. 883 x 887, gutter 1082 x 724 |
+| technician-arriving | AI-generated (OpenAI, per its file data) | Supplied by the owner, 1448 × 1086 PNG | Punch List service areas hero. No label on the page; the Terms page says it is AI-made |
+
+**Not used:** iStock video 2181802535. The copies supplied are the unpaid preview, one with its watermark covered. It needs a paid licence and a clean download.
+
+The table below is the original Phase 2 list.
+
+All photos: Unsplash License (free commercial use, credit not required), downloaded 22 December 2026 to `design/directions/photos`. Page address: `https://unsplash.com/photos/<ID>`.
+
+| File | Photographer | ID | Service it can show | Before release |
+| --- | --- | --- | --- | --- |
+| handyman-drilling-exterior-door | Jimmy Nilsson Masth | UovTD1dG-lA | General handyman | Tool and glove brands visible; retouch or replace. Wiring visible, so do not use for general repairs |
+| carpenters-miter-saw | Annie Gray | WEWTGkPUVT0 | Carpentry, trim | Tool brand visible |
+| workshop-measuring-board | Ryno Marais | EJHhkiVt45g | Carpentry | |
+| hanging-picture-hammer | Barney Goodman | eG-zUR9Zkv8 | Mounting, drywall | |
+| fixing-wall-bracket | Sleepline | nvY2UmZI_Vg | Mounting, assembly | |
+| exterior-wall-ladder | Jesus Loves Austin | l0U0nrep1NM | Exterior painting | |
+| painting-siding-porch-roof | Matt Adams | nUXYMHQ9sWI | Exterior painting | No fall protection visible; check suitability |
+| worker-on-shingle-roof | Raze Solar | Q2IyhjRmtXU | Gutter and roof work | Shirt print; check |
+| armchair-and-side-table | Di_An_h | g_8MrEZAvyE | Furniture assembly | |
+| black-kitchen-faucet | Kelly Sikkema | BK3h3qXspQU | Plumbing | |
+| white-kitchen-appliances | roam in color | z3QZ6gjGRt4 | Appliance repair | |
+| garage-doors-modern-house | GoodLifeConstruction | 3qRx6B4cT6g | Garage doors | Punch List garage doors page |
+| roof-eave-string-lights | Knopka Ivy | i9aPNxsRPTo | Holiday lighting | |
+| white-house-sunset | Clay Banks | yqozBsi5ioc | Dusk main scene | House number visible; retouch. Lights are drawn, and the page says so |
+| house-snow-night-lights | Allen Boguslavsky | XZIxdIJaiRo | Holiday lighting | House number visible |
+| bulbs-blue-hour | Alexander Lunyov | KJoTary0_Fs | Evening mood | |
+| cabin-lights-night | Lance Reis | sB9HTRDpzD8 | Roofline lighting | |
+
+**Still to find:** gutter cleaning close-up, sliding door repair, interior painting, landscape path lights, pressure washing at a house.
+
+**Drawn in code, owned by MTK Codex:** Punch List house, tape measure, Dusk roofline house, roofline light effects, icons in the drafts.
+
+**Fonts:** Archivo and Jost, both SIL Open Font License 1.1, self-hosted from Fontsource 5.3.1. Sofia Sans and Gabarito are used only in the B references.

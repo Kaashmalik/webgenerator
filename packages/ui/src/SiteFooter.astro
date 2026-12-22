@@ -1,0 +1,29 @@
+---
+import type { Site } from '@mtk/site-schema';
+import SalesLink from './SalesLink.astro';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+---
+
+<footer class="bg-footer text-on-footer px-gutter flex flex-wrap justify-between gap-x-12 gap-y-4 py-10">
+  <div>
+    <strong class="text-lg">{site.brand}</strong>
+    <p>
+      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`tel:${site.phone.e164}`}>
+        {site.phone.display}
+      </a>
+    </p>
+  </div>
+  <div class="max-w-prose">
+    <slot />
+    {site.kind === 'demo' && (
+      <>
+        <p>Demo website by MTK Codex. Names, numbers and times are samples.</p>
+        <SalesLink />
+      </>
+    )}
+  </div>
+</footer>

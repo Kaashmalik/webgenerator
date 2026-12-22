@@ -1,0 +1,21 @@
+---
+import type { LinkItem, Site } from '@mtk/site-schema';
+import Button from './Button.astro';
+
+interface Props {
+  phone: Site['phone'];
+  action: LinkItem;
+}
+const { phone, action } = Astro.props;
+const actionHref = Astro.url.pathname === action.href ? '#quote-form' : action.href;
+---
+
+<div
+  class="border-line bg-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-[1fr_1.4fr] gap-2 border-t p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden"
+  data-mobile-bar
+>
+  <Button href={`tel:${phone.e164}`} tone="strong" aria-label={`Call ${phone.display}`}>
+    Call
+  </Button>
+  <Button href={actionHref}>{action.label}</Button>
+</div>

@@ -1,0 +1,28 @@
+---
+import QuoteForm from '@mtk/ui/QuoteForm.astro';
+import LightList from '../components/lights/LightList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+---
+
+<Layout
+  overHero
+  title="Get a quote"
+  description="Choose what to light, say how to reach you and ask for a plan. Sample estimate page from an outdoor lighting website demo by MTK Codex."
+>
+  <PageIntro
+    title="Tell us about the front of your home"
+    lead="Choose what to light and how to reach you. A real installer would reply with a plan drawn on your photo."
+    sky="night"
+    lit={6}
+  />
+  <section class="dawn px-gutter text-on-accent bg-[linear-gradient(var(--color-page),#8d7fae_7rem,var(--color-rose)_14rem,var(--color-dawn)_26rem)] pt-60 pb-20 lg:pb-28">
+    <div class="mx-auto max-w-3xl">
+      <QuoteForm {site} headings={{ contact: '2. How do we reach you?', details: '3. What should we know?' }}>
+        <h2 class="heading-sm">1. What should we light?</h2>
+        <LightList />
+      </QuoteForm>
+    </div>
+  </section>
+</Layout>

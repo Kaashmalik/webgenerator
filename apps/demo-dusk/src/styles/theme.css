@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jost/wght.css';
+@source '../../../../packages/ui/src';
+
+/* Dusk: night blue, lamplight and a page that runs from sunset to sunrise. Light lettering, round controls. */
+@theme {
+  --font-body: 'Jost Variable', Futura, system-ui, sans-serif;
+  --color-page: #10183a;
+  --color-surface: #1c2654;
+  --color-ink: #dfe5fb;
+  --color-strong: #10183a;
+  --color-strong-hover: #1c2654;
+  --color-on-strong: #ffffff;
+  --color-accent: #ffd9a0;
+  --color-accent-hover: #ffe7c4;
+  --color-on-accent: #10183a;
+  --color-rose: #e9a493;
+  --color-dawn: #f3d5c6;
+  --color-line: #3a4a94;
+  --color-rule: #7384cf;
+  --color-menu: #1c2654;
+  --color-on-menu: #ffffff;
+  --color-bar: #1c2654;
+  --color-footer: #f3d5c6;
+  --color-on-footer: #10183a;
+  --color-field: #ffffff;
+  --color-on-field: #10183a;
+  --color-control: #10183a;
+  --color-error: #a11d2c;
+  --color-focus: #ffffff;
+  --radius-control: 999px;
+  --radius-card: 20px;
+  --spacing-gutter: clamp(1.1rem, 5vw, 5.5rem);
+}
+@utility heading-xl {
+  font-size: clamp(3.2rem, 7.4vw, 7rem);
+  font-weight: 350;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+@utility heading-page {
+  font-size: clamp(2.7rem, 6vw, 5.4rem);
+  font-weight: 350;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+@utility heading-lg {
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  font-weight: 350;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+@utility heading-sm {
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+@utility card-shade {
+  background: linear-gradient(transparent, #10183ae6 45%);
+}
+@layer base {
+  body {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  footer,
+  .dawn {
+    --color-focus: #10183a;
+  }
+  /* Round corners suit buttons, not text boxes. */
+  input:not([type='range'], [type='radio'], [type='checkbox']),
+  textarea {
+    border-radius: 8px !important;
+  }
+}

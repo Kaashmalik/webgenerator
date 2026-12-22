@@ -1,0 +1,43 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import ServiceCard from '@mtk/ui/ServiceCard.astro';
+import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Layout from '../../layouts/Layout.astro';
+import { topics } from '../../content/services.ts';
+import { servicePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+---
+
+<Layout
+  title="Handyman services"
+  description="Six kinds of handyman work in one visit: drywall, doors, mounting, furniture, gutters and general repairs. Demo website by MTK Codex."
+>
+  <PageIntro title="Six kinds of work, one visit" lead="Mix them freely. A shelf, a sticking door and a gutter can all go on the same list." />
+  <section class="px-gutter py-16 lg:py-24">
+    <h2 class="sr-only">Services</h2>
+    <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+      {site.services.map((service) => (
+        <ServiceCard {service} class="aspect-4/3">
+          <CroppedPhoto photo={servicePhotos[service.id]!.card} sizes="(min-width: 80rem) 418px, (min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" />
+        </ServiceCard>
+      ))}
+    </ul>
+    <h2 class="heading-lg mt-16">A closer look</h2>
+    <ul class="mt-6 grid gap-x-8 lg:grid-cols-3">
+      {topics.map((topic) => (
+        <li class="border-rule border-t-2 py-4">
+          <h3 class="heading-sm">
+            <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={topic.href}>
+              {topic.title}
+            </a>
+          </h3>
+          <p>{topic.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Not sure where it fits?" action={site.primaryAction}>
+    <p>Describe it in your own words and we sort out the rest.</p>
+  </CtaBand>
+</Layout>
