@@ -121,12 +121,6 @@
 @utility card-shade {
   background: linear-gradient(transparent, #0c2a23e6 45%);
 }
-/* A soft fade between pages. Browsers without it, and visitors who ask for less motion, get a normal page change. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
 @layer base {
   body {
     font-size: 1.0625rem;

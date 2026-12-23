@@ -88,7 +88,8 @@ const parts = ['Morning', 'Afternoon', 'Either'];
       note.value = `Best day: ${when}, ${part === 'Either' ? 'morning or afternoon' : part.toLowerCase()}`;
     }
   };
-  box.addEventListener('change', update);
+  // Safari reports a new date with "input" at once, and with "change" only when the field is left.
+  for (const type of ['input', 'change']) box.addEventListener(type, update);
   // Reload and Back can bring the old answers back.
   addEventListener('pageshow', update);
 
