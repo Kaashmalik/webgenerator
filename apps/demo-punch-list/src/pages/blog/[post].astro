@@ -1,0 +1,50 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Article from '../../components/Article.astro';
+import LinkList from '../../components/LinkList.astro';
+import { guides, readingMinutes } from '../../content/guides.ts';
+import { posts, type Post } from '../../content/posts.ts';
+import { team } from '../../content/team.ts';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { post: post.id }, props: { post } }));
+}
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const crumbs = [
+  { name: 'Blog', path: '/blog/' },
+  { name: post.title, path: `/blog/${post.id}/` },
+];
+const author = team.find((person) => person.id === post.author);
+if (!author) throw new Error(`Post "${post.id}" names an unknown author "${post.author}"`);
+const deeper = post.guides.map((id) => {
+  const guide = guides.find((item) => item.id === id);
+  if (!guide) throw new Error(`Post "${post.id}" names an unknown guide "${id}"`);
+  return { title: guide.title, href: `/guides/${id}/` };
+});
+const at = posts.indexOf(post);
+const next = [1, 2].map((step) => posts[(at + step) % posts.length]!).map(({ id, title }) => ({ title, href: `/blog/${id}/` }));
+const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.date));
+---
+
+<Layout {...post.seo} {crumbs} about={{ type: 'article', headline: post.title, description: post.seo.description, published: post.date, author: author.name }}>
+  <Article article={post} {crumbs}>
+    <p slot="byline" class="mt-5" data-byline>
+      By{' '}
+      <a href={`/team/${author.id}/`} class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+        {author.name}
+      </a>
+      {'. '}
+      <time datetime={post.date}>{day}</time>. {readingMinutes(post)} min read.
+    </p>
+    <LinkList title="Guides that go deeper" links={deeper} />
+    <LinkList title="More from the blog" links={next} />
+  </Article>
+  <CtaBand title="Rather have it done?" action={site.primaryAction}>
+    <p>Add it to your list. We reply with one written price.</p>
+  </CtaBand>
+</Layout>

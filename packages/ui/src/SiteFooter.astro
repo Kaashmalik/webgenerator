@@ -6,24 +6,24 @@ interface Props {
   site: Site;
 }
 const { site } = Astro.props;
+// A site can put its logo in the `brand` slot. Rendered here because a forwarded slot counts as filled even when it is empty.
+const brand = (await Astro.slots.render('brand'))?.trim();
 ---
 
-<footer class="bg-footer text-on-footer px-gutter flex flex-wrap justify-between gap-x-12 gap-y-4 py-10">
-  <div>
-    <strong class="text-lg">{site.brand}</strong>
-    <p>
-      <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`tel:${site.phone.e164}`}>
-        {site.phone.display}
-      </a>
-    </p>
+<footer class="bg-footer text-on-footer px-gutter pt-16 pb-8 lg:pt-24">
+  <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 pb-10 lg:pb-14">
+    {brand ? <Fragment set:html={brand} /> : <p class="heading-lg max-w-[12em]">{site.brand}</p>}
+    <a class="heading-lg inline-flex min-h-11 items-center underline decoration-2 underline-offset-8" href={`tel:${site.phone.e164}`}>
+      {site.phone.display}
+    </a>
   </div>
-  <div class="max-w-prose">
+  <div class="grid gap-8 border-t border-current/25 pt-10">
     <slot />
     {site.kind === 'demo' && (
-      <>
-        <p>Designed and built by MTK Codex. Names, numbers and times are samples.</p>
+      <div class="flex flex-wrap items-center justify-between gap-x-8 border-t border-current/25 pt-4">
+        <p>Designed and built by MTK Codex.</p>
         <SalesLink />
-      </>
+      </div>
     )}
   </div>
 </footer>

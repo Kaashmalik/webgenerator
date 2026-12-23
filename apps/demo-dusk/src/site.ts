@@ -6,8 +6,8 @@ export const site = defineSite({
   brand: 'Dusk',
   trade: 'outdoor-lighting',
   origin: 'https://lighting-demo.mtkcodex.tech',
-  title: 'Dusk: permanent outdoor lighting website demo',
-  description: 'A demo outdoor lighting website by MTK Codex. Drag from sunset to nightfall and try light colors on a real house photo.',
+  title: 'Dusk: permanent outdoor lighting',
+  description: 'Permanent outdoor lighting for rooflines, paths, trees and patios. Drag from sunset to nightfall and try light colors on a house photo.',
   phone: { display: '555-0164', e164: '+15555550164' },
   navigation: [
     { label: 'Services', href: '/services/' },

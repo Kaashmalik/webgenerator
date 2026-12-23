@@ -111,18 +111,27 @@ function setUp(form: HTMLFormElement) {
     if (preview) preview.hidden = true;
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '');
+    // Extra answers a site asks for, such as a preferred day, travel in the note, so every receiver can read them.
+    const extras = [...form.querySelectorAll<HTMLInputElement>('[data-note]')].map((el) => el.value);
+    const message = [...extras, value('message')].filter((text) => text.trim()).join('\n');
     const landing = firstLanding(window, location);
     // A retry of the same request keeps its id. If the visitor changed something, it is a new request, so the edit is not ignored as a copy.
     const proof = value(PROOF_FIELD);
     data.delete(PROOF_FIELD);
-    const content = JSON.stringify([...data.entries()].map(([name, entry]) => [name, String(entry)]));
+    const content = JSON.stringify([message, ...[...data.entries()].map(([name, entry]) => [name, String(entry)])]);
     if (lastTry && lastTry !== content) submissionId = newId();
     lastTry = content;
+    // Fields a site adds itself, such as a preferred day, say what is wrong with setCustomValidity. They stop the request too.
+    const own: FieldErrors = {};
+    for (const field of form.elements)
+      if (field instanceof HTMLInputElement && field.name && (field.validity.customError || field.validity.badInput))
+        own[field.name] = field.validity.customError ? field.validationMessage : 'Finish this answer, or clear it';
+    const blocked = Object.keys(own).length > 0;
     let result: SubmitResult;
     try {
       // Loaded on first use, so validation code never slows the page down.
       const { submitterFor } = await import('@mtk/connect');
-      result = await submitterFor(form.dataset.destination as Site['leads']['destination']).submit(
+      result = await submitterFor(blocked ? 'preview' : (form.dataset.destination as Site['leads']['destination'])).submit(
         {
           submissionId,
           name: value('name'),
@@ -130,7 +139,7 @@ function setUp(form: HTMLFormElement) {
           email: value('email').trim(),
           zip: value('zip'),
           jobIds: data.getAll('jobIds').map(String),
-          message: value('message'),
+          message,
           landingPage: landing.path,
           utm: landing.utm,
           consentText: form.dataset.consent,
@@ -138,6 +147,8 @@ function setUp(form: HTMLFormElement) {
         },
         proof,
       );
+      // The preview submitter only checks, so nothing was sent and every problem can be shown at once.
+      if (blocked) result = { status: 'invalid', errors: { ...(result.status === 'invalid' ? result.errors : {}), ...own } };
     } catch (error) {
       console.error('Quote form:', error);
       result = { status: 'failed', retryable: true };

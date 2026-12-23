@@ -1,0 +1,46 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Filter from '../../components/Filter.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ServiceTile from '../../components/ServiceTile.astro';
+import { guides, guideTopics, readingMinutes } from '../../content/guides.ts';
+import Layout from '../../layouts/Layout.astro';
+import { pagePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+const crumbs = [{ name: 'Guides', path: '/guides/' }];
+---
+
+<Layout
+  title="Home Repair Guides"
+  description="Plain guides to small home repairs: what a handyman costs, sticking doors, wall anchors, TV height, clogged gutters and more."
+  {crumbs}
+>
+  <PageIntro
+    title="Fix it, or know who to call"
+    lead="Short guides for the jobs that come up in every house. Read one before you book, or instead of booking."
+    {crumbs}
+  />
+  <section class="px-gutter py-12 lg:py-20">
+    <h2 class="sr-only">All guides</h2>
+    <Filter topics={guideTopics} noun="guide" placeholder="Try door, drywall or TV" />
+    <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-filtered>
+      {guides.map((guide) => (
+        <ServiceTile
+          title={guide.title}
+          text={guide.summary}
+          note={`${guide.topic}, ${readingMinutes(guide)} min read`}
+          href={`/guides/${guide.id}/`}
+          photo={pagePhotos[guide.photo]}
+          data-topic={guide.topic}
+          data-words={[guide.title, guide.summary, guide.lead, guide.short, ...guide.sections.map((section) => section.title), ...guide.services]
+            .join(' ')
+            .toLowerCase()}
+        />
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Rather have it done?" action={site.primaryAction}>
+    <p>Send the list and we reply with one written price.</p>
+  </CtaBand>
+</Layout>

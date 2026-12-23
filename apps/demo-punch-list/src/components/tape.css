@@ -1,0 +1,87 @@
+.tape {
+  --length: calc(var(--hours) * 60);
+}
+.tape-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.tape-note {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+.tape-measure {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  margin-top: 1.25rem;
+  height: calc(var(--hours) * 6rem);
+}
+/* On phones the tape hangs down, so every label has room. */
+.tape-band {
+  --tick: linear-gradient(var(--color-ink), var(--color-ink));
+  position: relative;
+  order: -1;
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 calc(100% / var(--hours) / 4 - 2px), var(--color-ink) 0 calc(100% / var(--hours) / 4)) right / 0.7rem 100% no-repeat,
+    repeating-linear-gradient(transparent 0 calc(100% / var(--hours) - 3px), var(--color-ink) 0 calc(100% / var(--hours))) right / 100% 100% no-repeat,
+    var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-wide);
+  font-stretch: 122%;
+  font-weight: 800;
+}
+.tape-band span {
+  position: absolute;
+  top: calc(var(--hour) / var(--hours) * 100% - 2.1rem);
+  left: 0.6rem;
+  font-size: 1.25rem;
+}
+.tape-jobs {
+  position: relative;
+}
+.tape-jobs li {
+  display: flex;
+  height: calc(var(--minutes) / var(--length) * 100%);
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 1rem;
+  border-bottom: 1px solid currentcolor;
+  line-height: 1.25;
+}
+@media (width >= 64rem) {
+  .tape-measure {
+    display: block;
+    height: auto;
+  }
+  .tape-jobs {
+    display: flex;
+    min-height: 6.5rem;
+  }
+  .tape-jobs li {
+    width: calc(var(--minutes) / var(--length) * 100%);
+    height: auto;
+    justify-content: flex-end;
+    padding: 0 0.5rem 0.9rem 0.9rem;
+    border-bottom: 0;
+    border-left: 1px solid currentcolor;
+  }
+  .tape-jobs li:last-child {
+    border-right: 1px solid currentcolor;
+  }
+  .tape-band {
+    height: 5rem;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--hours) / 4 - 2px), var(--color-ink) 0 calc(100% / var(--hours) / 4)) top / 100% 1.4rem
+        no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--hours) - 3px), var(--color-ink) 0 calc(100% / var(--hours))) top / 100% 100% no-repeat,
+      var(--color-accent);
+  }
+  .tape-band span {
+    top: auto;
+    right: calc((1 - var(--hour) / var(--hours)) * 100% + 0.7rem);
+    bottom: 0.4rem;
+    left: auto;
+    font-size: 1.75rem;
+  }
+}

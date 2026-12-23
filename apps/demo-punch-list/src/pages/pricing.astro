@@ -1,0 +1,129 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import { FULL_DAY, HALF_DAY, jobTime } from '@mtk/interactions';
+import Icon from '../components/Icon.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+
+const crumbs = [{ name: 'Pricing', path: '/pricing/' }];
+const parts = [
+  { title: 'Time on the list', text: 'Every job has a usual length. We add them up, so ten small jobs share one trip.' },
+  { title: 'Parts and materials', text: 'Listed line by line. Buy them yourself if you prefer, and that line goes away.' },
+  { title: 'Travel, if you are further out', text: 'Shown on the quote before you agree to anything.' },
+];
+const changes = [
+  'A wall that turns out to be damp or soft behind the paint',
+  'A part that is no longer made and needs a different one',
+  'Work higher than a normal ladder reaches safely',
+  'Jobs you add on the day',
+];
+const visits = [
+  {
+    icon: 'half',
+    title: 'Half-day visit',
+    time: `Up to ${HALF_DAY / 60} hours of work`,
+    text: 'Four to six small repairs in nearby rooms. The usual first booking.',
+  },
+  {
+    icon: 'full',
+    title: 'Full-day visit',
+    time: `Up to ${FULL_DAY / 60} hours of work`,
+    text: 'A longer list, or jobs where paint and compound need time to dry.',
+  },
+  { icon: 'look', title: 'A look first', time: 'Assessment required', text: 'Garage doors and sliding windows can hide several causes. We look, then price.' },
+] as const;
+const faqs = [
+  {
+    question: 'Why are there no prices on this page?',
+    answer: 'Two jobs with the same name can take very different time. We look at your list and photos first, then send one written price.',
+  },
+  {
+    question: 'Is the price fixed?',
+    answer: 'The quote covers what is written on it. If something changes, we stop and ask, and nothing extra starts without your yes.',
+  },
+  { question: 'When do I pay?', answer: 'After we have walked through the finished list with you.' },
+];
+---
+
+<Layout
+  title="Handyman Pricing: How We Quote"
+  description="How a handyman list is priced: time, parts and travel on one written quote, what can change it, and how long common jobs take."
+  {crumbs}
+>
+  <PageIntro title="One list, one written price" lead="You see what each part of the price is for before you say yes. Here is how we work it out." {crumbs} />
+  <section class="px-gutter grid gap-x-[6vw] gap-y-14 bg-white py-20 lg:grid-cols-2 lg:py-28">
+    <div>
+      <h2 class="heading-lg">What is in the price</h2>
+      <dl class="border-line mt-6 border-b">
+        {parts.map((part) => (
+          <div class="border-line border-t py-5">
+            <dt class="text-xl font-bold">{part.title}</dt>
+            <dd class="mt-1">{part.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div>
+      <h2 class="heading-lg">What can change it</h2>
+      <ul class="border-line mt-6 border-b text-lg">
+        {changes.map((item) => (
+          <li class="border-line border-t py-3.5">{item}</li>
+        ))}
+      </ul>
+      <p class="mt-5 text-lg font-semibold">In each case we stop, show you and write the new price down first.</p>
+    </div>
+  </section>
+  <section class="px-gutter py-20 lg:py-28">
+    <h2 class="heading-lg">Three ways to book</h2>
+    <ul class="mt-10 grid gap-4 lg:grid-cols-3">
+      {visits.map((visit) => (
+        <li class="rounded-card bg-white p-6 lg:p-8">
+          <Icon name={visit.icon} size={44} />
+          <h3 class="heading-sm mt-5">{visit.title}</h3>
+          <p class="mt-2 text-lg font-semibold">{visit.time}</p>
+          <p class="mt-4">{visit.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="px-gutter grid gap-x-[6vw] gap-y-14 bg-white py-20 lg:grid-cols-2 lg:py-28">
+    <div>
+      <h2 class="heading-lg">How long jobs take</h2>
+      <p class="mt-4 max-w-prose text-lg">Usual times, to help you plan. Your home, the parts and the access can change them.</p>
+      <table class="mt-6 w-full border-collapse text-left">
+        <caption class="sr-only">Usual time for each job</caption>
+        <thead>
+          <tr class="border-rule border-b-2">
+            <th scope="col" class="py-3 pr-4">
+              Job
+            </th>
+            <th scope="col" class="py-3 text-right">
+              Usual time
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {site.jobs.map((job) => (
+            <tr class="border-line border-b">
+              <th scope="row" class="py-3 pr-4 font-medium">
+                {job.label}
+              </th>
+              <td class="py-3 text-right tabular-nums">{jobTime(job)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2 class="heading-lg">Money questions</h2>
+      <div class="mt-6">
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Get your own number" action={site.primaryAction}>
+    <p>Send the list. We reply with one written price.</p>
+  </CtaBand>
+</Layout>

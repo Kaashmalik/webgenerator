@@ -1,0 +1,34 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Article from '../../components/Article.astro';
+import LinkList from '../../components/LinkList.astro';
+import { guides, type Guide } from '../../content/guides.ts';
+import { posts } from '../../content/posts.ts';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { guide: guide.id }, props: { guide } }));
+}
+interface Props {
+  guide: Guide;
+}
+const { guide } = Astro.props;
+const crumbs = [
+  { name: 'Guides', path: '/guides/' },
+  { name: guide.title, path: `/guides/${guide.id}/` },
+];
+const at = guides.indexOf(guide);
+const next = [1, 2].map((step) => guides[(at + step) % guides.length]!).map(({ id, title }) => ({ title, href: `/guides/${id}/` }));
+const related = posts.filter((post) => post.guides.includes(guide.id)).map(({ id, title }) => ({ title, href: `/blog/${id}/` }));
+---
+
+<Layout {...guide.seo} {crumbs} about={{ type: 'article', headline: guide.title, description: guide.seo.description }}>
+  <Article article={guide} {crumbs}>
+    {related.length > 0 && <LinkList title="From the blog" links={related} />}
+    <LinkList title="Read next" links={next} />
+  </Article>
+  <CtaBand title="Rather have it done?" action={site.primaryAction}>
+    <p>Add it to your list. We reply with one written price.</p>
+  </CtaBand>
+</Layout>

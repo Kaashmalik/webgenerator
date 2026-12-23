@@ -1,6 +1,6 @@
 ---
 import type { Site } from '@mtk/site-schema';
-import { jsonLdText, pageSeo, type Crumb } from '@mtk/seo';
+import { jsonLdText, pageSeo, type About, type Crumb } from '@mtk/seo';
 
 interface Props {
   site: Site;
@@ -8,14 +8,16 @@ interface Props {
   description?: string | undefined;
   noindex?: boolean | undefined;
   crumbs?: Crumb[] | undefined;
+  about?: About | undefined;
 }
-const { site, title, description, noindex, crumbs } = Astro.props;
+const { site, title, description, noindex, crumbs, about } = Astro.props;
 const seo = pageSeo(site, {
   path: Astro.url.pathname,
   ...(title && { title }),
   ...(description && { description }),
   ...(noindex && { noindex }),
   ...(crumbs && { crumbs }),
+  ...(about && { about }),
 });
 ---
 

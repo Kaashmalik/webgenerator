@@ -1,0 +1,13 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import type { Clip } from '../clips.ts';
+
+const { src, poster, alt } = Astro.props as Clip & { poster: ImageMetadata };
+const still = await getImage({ src: poster, width: Math.min(poster.width, 1200), format: 'webp', quality: 70 });
+---
+
+{/* Never plays by itself, downloads nothing until asked, and has the browser's own pause button. The clips have no sound. */}
+<video class="rounded-card bg-line aspect-16/9 w-full max-w-5xl object-cover" controls muted playsinline preload="none" poster={still.src} aria-label={alt}>
+  <source {src} type="video/mp4" />
+</video>

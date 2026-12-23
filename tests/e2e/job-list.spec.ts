@@ -34,11 +34,11 @@ for (const storage of ['available', 'blocked'] as const)
 
     test('shared link, edit, reload: the edited list stays', async ({ page }) => {
       await page.goto(`${origin}/?jobs=faucet,shelf&utm_source=text`);
-      expect(await ticked(page)).toEqual(['faucet', 'shelf']);
+      await expect.poll(() => ticked(page)).toEqual(['faucet', 'shelf']);
       await box(page, 'Crooked shelf').uncheck();
       await box(page, 'Leaning gate').check();
       await page.reload();
-      expect(await ticked(page)).toEqual(['faucet', 'gate']);
+      await expect.poll(() => ticked(page)).toEqual(['faucet', 'gate']);
       expect(new URL(page.url()).searchParams.get('utm_source')).toBe('text');
     });
 
@@ -57,11 +57,11 @@ for (const storage of ['available', 'blocked'] as const)
       await page.locator('[data-list-action]').click();
       await expect(page).toHaveURL(/\/estimate\//);
       await listReady(page);
-      expect(await ticked(page)).toEqual(['faucet', 'shelf', 'gate']);
+      await expect.poll(() => ticked(page)).toEqual(['faucet', 'shelf', 'gate']);
       await page.goBack();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('What needs fixing?');
       await listReady(page);
-      expect(await ticked(page)).toEqual(['faucet', 'shelf', 'gate']);
+      await expect.poll(() => ticked(page)).toEqual(['faucet', 'shelf', 'gate']);
       await page.goForward();
       await box(page, 'Dripping faucet').uncheck();
       await page.goBack();
@@ -108,7 +108,7 @@ for (const storage of ['available', 'blocked'] as const)
       await page.locator('[data-list-action]').click();
       await expect(page).toHaveURL(/jobs=sliding-window,garage-door/);
       await listReady(page);
-      expect(await ticked(page)).toEqual(['sliding-window', 'garage-door']);
+      await expect.poll(() => ticked(page)).toEqual(['sliding-window', 'garage-door']);
       await expect(page.locator('[data-time]')).toHaveText('Assessment required');
       expect((await submitEstimate(page)).jobIds).toEqual(['sliding-window', 'garage-door']);
       await expect(page.locator('[data-preview-list] dd').first()).toHaveText('Sliding window repair, Garage door repair');
@@ -124,7 +124,7 @@ for (const storage of ['available', 'blocked'] as const)
       await page.goto(`${origin}/?jobs=faucet`);
       await box(page, 'Leaning gate').check();
       await page.goto(`${origin}/estimate/?jobs=door`);
-      expect(await ticked(page)).toEqual(['door']);
+      await expect.poll(() => ticked(page)).toEqual(['door']);
     });
   });
 
@@ -137,7 +137,7 @@ test('a service page adds to the list and keeps the rest', async ({ page }) => {
   await page.locator('[data-list-action]').click();
   await expect(page).toHaveURL(/\/estimate\/\?jobs=faucet,tv-mount$/);
   await listReady(page);
-  expect(await ticked(page)).toEqual(['faucet', 'tv-mount']);
+  await expect.poll(() => ticked(page)).toEqual(['faucet', 'tv-mount']);
 });
 
 test('the estimate link carries the list into a new tab', async ({ page, context }) => {
@@ -146,11 +146,11 @@ test('the estimate link carries the list into a new tab', async ({ page, context
   const href = await page.locator('header a[href^="/estimate/"]').first().getAttribute('href');
   const other = await context.newPage();
   await other.goto(origin + href);
-  expect(await ticked(other)).toEqual(['gate']);
+  await expect.poll(() => ticked(other)).toEqual(['gate']);
 });
 
 const choices: Record<string, (index: number) => boolean> = {
-  'all 16 jobs': () => true,
+  'all 18 jobs': () => true,
   'every even job': (index) => index % 2 === 0,
   'every odd job': (index) => index % 2 === 1,
   'one job': (index) => index === 5,
@@ -161,7 +161,7 @@ for (const [name, wants] of Object.entries(choices))
     const all = await page
       .locator('input[name=jobIds]')
       .evaluateAll((boxes) => boxes.map((b) => ({ id: (b as HTMLInputElement).value, label: b.nextElementSibling!.textContent!.trim() })));
-    expect(all).toHaveLength(16);
+    expect(all).toHaveLength(18);
     const wanted = all.filter((_, index) => wants(index));
     for (const job of wanted) await page.locator(`#job-${job.id}`).check();
     const shown = await ticked(page);
@@ -255,9 +255,9 @@ for (const [name, start, pick, unpick, wanted] of [
     await expect(page.locator('[data-total]')).toBeHidden();
     release();
     await listReady(page);
-    expect(await ticked(page)).toEqual(wanted);
+    await expect.poll(() => ticked(page)).toEqual(wanted);
     expect(new URL(page.url()).searchParams.get('jobs')).toBe(wanted.join(','));
     await page.unrouteAll({ behavior: 'wait' });
     await page.reload();
-    expect(await ticked(page)).toEqual(wanted);
+    await expect.poll(() => ticked(page)).toEqual(wanted);
   });

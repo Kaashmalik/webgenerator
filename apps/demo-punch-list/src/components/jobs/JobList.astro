@@ -14,58 +14,68 @@ interface Props {
   columns?: boolean;
   /** Example photos by job id. Each becomes a separate button beside its checkbox. */
   examples?: Record<string, Repair>;
+  /** Headings that split a long list. Every job in `jobs` belongs to one of them. */
+  groups?: { title: string; jobs: string[] }[] | undefined;
 }
-const { title, jobs, form, columns = false, examples } = Astro.props;
+const { title, jobs, form, columns = false, examples, groups } = Astro.props;
+const sections = groups?.map((group) => ({ title: group.title, jobs: jobs.filter((job) => group.jobs.includes(job.id)) })) ?? [{ title: '', jobs }];
 const empty = summarize([], site.jobs);
 ---
 
-<div class:list={['ring-ink relative rounded bg-white ring-2', examples ? 'p-4' : 'p-6']} data-job-list data-jobs={JSON.stringify(site.jobs)}>
+<div
+  class:list={['rounded-card text-ink relative bg-white', examples ? 'p-4' : 'border-line border p-6 lg:p-8']}
+  data-job-list
+  data-jobs={JSON.stringify(site.jobs)}
+>
   {/* Runs at once, before the list script. It notes ticks made while a slow page is still loading, so they are not lost. */}
   <script is:inline>
     document.currentScript.parentElement.addEventListener('click', function (event) {
       if (event.target.name === 'jobIds') event.target.dataset.early = event.target.checked;
     });
   </script>
-  <span class="bg-ink absolute -top-3.5 left-1/2 h-6 w-28 -translate-x-1/2 rounded" aria-hidden="true"></span>
   <fieldset>
     <legend class="heading-sm mb-1">{title}</legend>
-    <ul class:list={[columns && 'sm:grid sm:grid-cols-2 sm:gap-x-8']}>
-      {jobs.map((job, index) => (
-        <li class:list={[examples && 'job-row']}>
-          <label
-            class:list={[!examples && 'border-line grid min-h-11 cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b has-checked:font-bold']}
-            for={`job-${job.id}`}
-          >
-            <input id={`job-${job.id}`} type="checkbox" name="jobIds" value={job.id} form={form} class:list={[!examples && 'accent-ink size-5']} />
-            <span class="job-name">{job.label}</span>
-            <span class:list={[examples ? 'job-time' : 'text-[0.9375rem] font-normal tabular-nums']}>{jobTime(job)}</span>
-          </label>
-          {examples?.[job.id] && (
-            <button
-              type="button"
-              class="view"
-              data-view={job.id}
-              aria-pressed={index === 0 ? 'true' : 'false'}
-              aria-controls="repair-photo"
-              aria-label={`View example: ${job.label}`}
-              disabled
-            >
-              <span class="view-photo" style={focusStyle(examples[job.id]!)}>
-                <Photo src={examples[job.id]!.src} alt="" sizes="64px" widths={[64, 128, 192]} quality={70} />
-              </span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </button>
-          )}
-        </li>
-      ))}
-    </ul>
+    {sections.map((section) => (
+      <>
+        {section.title && <h3 class="mt-4 text-[0.9375rem] font-bold">{section.title}</h3>}
+        <ul class:list={[columns && 'sm:grid sm:grid-cols-2 sm:gap-x-8']} aria-label={section.title || undefined}>
+          {section.jobs.map((job, index) => (
+            <li class:list={[examples && 'job-row']}>
+              <label
+                class:list={[
+                  !examples && 'border-line grid min-h-11 cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b has-checked:font-bold',
+                ]}
+                for={`job-${job.id}`}
+              >
+                <input id={`job-${job.id}`} type="checkbox" name="jobIds" value={job.id} form={form} class:list={[!examples && 'accent-ink size-5']} />
+                <span class="job-name">{job.label}</span>
+                <span class:list={[examples ? 'job-time' : 'text-[0.9375rem] font-normal tabular-nums']}>{jobTime(job)}</span>
+              </label>
+              {examples?.[job.id] && (
+                <button
+                  type="button"
+                  class="view"
+                  data-view={job.id}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                  aria-controls="repair-photo"
+                  aria-label={`View example: ${job.label}`}
+                  disabled
+                >
+                  <span class="view-photo" style={focusStyle(examples[job.id]!)}>
+                    <Photo src={examples[job.id]!.src} alt="" sizes="48px" widths={[64, 128, 192]} quality={70} />
+                  </span>
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
   </fieldset>
   <p class="pt-3 empty:hidden" data-other-jobs></p>
   <div class={examples ? 'punch-summary' : 'contents'}>
-    <p class:list={[!examples && 'flex justify-between gap-4 pt-4 text-lg font-bold']} role="status" data-total hidden>
+    {/* Invisible until the script runs, but its space is kept, so the button under it never jumps. */}
+    <p class:list={['invisible', !examples && 'flex flex-wrap justify-between gap-x-4 pt-4 text-lg font-bold']} role="status" data-total>
       <span class="shrink-0" data-count>
         {empty.count}
       </span>

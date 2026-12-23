@@ -1,5 +1,5 @@
 ---
-import type { Crumb } from '@mtk/seo';
+import type { About, Crumb } from '@mtk/seo';
 import type { Site } from '@mtk/site-schema';
 import DemoNotice from './DemoNotice.astro';
 import MobileBar from './MobileBar.astro';
@@ -15,8 +15,10 @@ interface Props {
   noindex?: boolean;
   /** Pages between home and this one, for breadcrumb structured data on indexable client sites. */
   crumbs?: Crumb[];
+  /** The service or article on this page, for the same purpose. */
+  about?: About;
 }
-const { site, themeColor, title, description, noindex, crumbs } = Astro.props;
+const { site, themeColor, title, description, noindex, crumbs, about } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,7 +28,7 @@ const { site, themeColor, title, description, noindex, crumbs } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content={themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Seo {site} {title} {description} {noindex} {crumbs} />
+    <Seo {site} {title} {description} {noindex} {crumbs} {about} />
     <slot name="head" />
   </head>
   <body class="bg-page text-ink font-body">
@@ -39,6 +41,7 @@ const { site, themeColor, title, description, noindex, crumbs } = Astro.props;
       <slot />
     </main>
     <SiteFooter {site}>
+      <slot name="footer-brand" slot="brand" />
       <slot name="footer" />
     </SiteFooter>
     <MobileBar phone={site.phone} action={site.primaryAction} />

@@ -94,7 +94,16 @@ describe('quote submission', () => {
     expect(quoteSubmissionSchema.safeParse({ ...quote, siteId: 'other-site' }).success).toBe(false);
     expect(quoteSubmissionSchema.safeParse({ ...quote, isDemo: false }).success).toBe(false);
   });
-  it.each([{ zip: '7870' }, { phone: '12345' }, { email: 'nope' }, { landingPage: '//evil.example' }, { message: 'x'.repeat(2001) }])('refuses %o', (bad) => {
+  it.each([
+    { zip: '7870' },
+    { zip: '00000' },
+    { zip: '00500' },
+    { zip: '99999' },
+    { phone: '12345' },
+    { email: 'nope' },
+    { landingPage: '//evil.example' },
+    { message: 'x'.repeat(2001) },
+  ])('refuses %o', (bad) => {
     expect(quoteSubmissionSchema.safeParse({ ...quote, ...bad }).success).toBe(false);
   });
 });

@@ -1,19 +1,23 @@
 ---
+import type { Crumb } from '@mtk/seo';
+import Breadcrumb from './Breadcrumb.astro';
+
 interface Props {
   title: string;
   lead: string;
-  back?: { label: string; href: string };
+  /** Pages between home and this one. The last one is this page. */
+  crumbs?: Crumb[] | undefined;
+  /** Leaves room for the next section to rise over the dark ground. */
+  overlap?: boolean;
 }
-const { title, lead, back } = Astro.props;
+const { title, lead, crumbs, overlap = false } = Astro.props;
+/** One very long word would not fit the smallest phones at full size. */
+const long = title.split(' ').some((word) => word.length > 14);
 ---
 
-<section class="bg-sky px-gutter pt-6 pb-14 lg:pb-20">
-  {back && (
-    <a class="inline-flex min-h-11 items-center font-medium underline underline-offset-4" href={back.href}>
-      {back.label}
-    </a>
-  )}
-  <h1 class="heading-page max-w-[16em]">{title}</h1>
-  <p class="mt-5 max-w-2xl text-xl">{lead}</p>
+<section class:list={['ground bg-ground px-gutter pt-6 text-white lg:pt-10', overlap ? 'pb-40 lg:pb-48' : 'pb-16 lg:pb-24']}>
+  {crumbs && <Breadcrumb {crumbs} />}
+  <h1 class:list={['heading-page mt-2 max-w-[14em]', long && 'max-sm:text-[8.2vw]']}>{title}</h1>
+  <p class="mt-5 max-w-2xl text-xl lg:text-2xl">{lead}</p>
   <slot />
 </section>

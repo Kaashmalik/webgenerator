@@ -40,10 +40,7 @@
     "license": "Unsplash License",
     "downloaded": "2026-12-22",
     "status": "approved",
-    "review": "No brand, number or wiring.",
-    "usedBy": [
-      "demo-punch-list"
-    ]
+    "review": "No brand, number or wiring."
   },
   {
     "id": "armchair-and-side-table",
@@ -52,10 +49,7 @@
     "license": "Unsplash License",
     "downloaded": "2026-12-22",
     "status": "approved",
-    "review": "No brand, number or wiring.",
-    "usedBy": [
-      "demo-punch-list"
-    ]
+    "review": "No brand, number or wiring."
   },
   {
     "id": "exterior-wall-ladder",
@@ -64,10 +58,7 @@
     "license": "Unsplash License",
     "downloaded": "2026-12-22",
     "status": "approved",
-    "review": "No readable brand. Person shown at work, no endorsement implied.",
-    "usedBy": [
-      "demo-punch-list"
-    ]
+    "review": "No readable brand. Person shown at work, no endorsement implied."
   },
   {
     "id": "white-house-sunset",
@@ -188,10 +179,7 @@
     "license": "Unsplash License",
     "downloaded": "2026-12-22",
     "status": "approved",
-    "review": "Checked at full size: no brand, lettering or house number.",
-    "usedBy": [
-      "demo-punch-list"
-    ]
+    "review": "Checked at full size: no brand, lettering or house number."
   },
   {
     "id": "roof-eave-string-lights",
@@ -507,9 +495,6 @@
     "downloaded": "2026-12-22",
     "status": "approved",
     "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
-    "usedBy": [
-      "demo-punch-list"
-    ],
     "crop": {
       "left": 1067,
       "top": 447,
@@ -526,9 +511,6 @@
     "downloaded": "2026-12-22",
     "status": "approved",
     "review": "One tile of a sheet whose file data (C2PA) says ChatGPT made it. True size 349 x 436. Show at 349 CSS pixels wide or less; never enlarge. No caption on the page, by owner decision; the Terms page says they are AI-made. Never present as finished work.",
-    "usedBy": [
-      "demo-punch-list"
-    ],
     "crop": {
       "left": 1421,
       "top": 447,
@@ -781,6 +763,1205 @@
     "review": "File data names OpenAI as the maker. The person is not real. No brands, lettering or house number. The Terms page says it is AI-made. Never present as a real technician of a client.",
     "usedBy": [
       "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          649,
+          292
+        ],
+        "width": 52,
+        "turn": 6,
+        "squeeze": 0.9,
+        "stitch": 0
+      },
+      {
+        "finish": "patch",
+        "at": [
+          340,
+          793
+        ],
+        "width": 37,
+        "turn": 8,
+        "light": 0.72,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "caulking",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "door-hinge",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          815,
+          378
+        ],
+        "width": 50,
+        "turn": 0,
+        "stitch": 0
+      },
+      {
+        "finish": "patch",
+        "at": [
+          990,
+          955
+        ],
+        "width": 44,
+        "turn": 8,
+        "light": 0.72,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "drywall-patch",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "furniture-assembly",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-garage-door-after",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked by overlaying the two. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-garage-door-before",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked by overlaying the two. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "grab-bar",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          693,
+          398
+        ],
+        "width": 50,
+        "turn": -10,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "gutter-work",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          638,
+          219
+        ],
+        "width": 40,
+        "turn": 10,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "interior-painting",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          635,
+          339
+        ],
+        "width": 96,
+        "turn": -6
+      }
+    ]
+  },
+  {
+    "id": "mounting-shelf",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          1325,
+          650
+        ],
+        "width": 75,
+        "turn": -12,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "pressure-washing",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "room-bathroom",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "room-bedroom",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "room-garage",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "room-kitchen",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "room-living-room",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "room-outside",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-sliding-window-after",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked by overlaying the two. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "gallery-sliding-window-before",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Half of a matched before and after pair, checked by overlaying the two. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "gain": 0.98
+  },
+  {
+    "id": "tools-on-canvas",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "ink",
+        "at": [
+          1290,
+          640
+        ],
+        "width": 215,
+        "turn": -1
+      }
+    ]
+  },
+  {
+    "id": "tv-mounting",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          435,
+          523
+        ],
+        "width": 62,
+        "turn": 8,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "visit-walkthrough",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The people are not real. Never present as a real technician or customer of a client. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          684,
+          261
+        ],
+        "width": 44,
+        "turn": -3,
+        "stitch": 0
+      },
+      {
+        "finish": "patch",
+        "at": [
+          341,
+          919
+        ],
+        "width": 34,
+        "turn": 5,
+        "light": 0.72,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "house-autumn",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "The room-outside picture with its leaves recolored to autumn copper by Claude, 23 December 2026. House, gutter and gate unchanged. Checked close up: no brands or readable text. Stored at its true size, not the enlarged export. The Terms page says it is AI-made. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "team-daniel-portrait",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Cropped and evened out so all six team portraits match. Checked close up: no brands or readable text.",
+    "crop": {
+      "left": 175,
+      "top": 148,
+      "width": 1174,
+      "height": 1468
+    },
+    "gain": [
+      1.009,
+      1.039,
+      1.088
+    ],
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          1103,
+          1500
+        ],
+        "width": 185,
+        "turn": 6
+      }
+    ]
+  },
+  {
+    "id": "team-elena-portrait",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Cropped and evened out so all six team portraits match. Checked close up: no brands or readable text.",
+    "crop": {
+      "left": 128,
+      "top": 185,
+      "width": 1250,
+      "height": 1562
+    },
+    "gain": [
+      1.009,
+      1,
+      0.99
+    ],
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          1180,
+          1633
+        ],
+        "width": 190,
+        "turn": 9
+      }
+    ]
+  },
+  {
+    "id": "team-marcus-portrait",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Cropped and evened out so all six team portraits match. Checked close up: no brands or readable text.",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 1440,
+      "height": 1800
+    },
+    "gain": [
+      1.004,
+      1,
+      0.995
+    ],
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          1223,
+          1685
+        ],
+        "width": 195,
+        "turn": 8
+      }
+    ]
+  },
+  {
+    "id": "team-maya-portrait",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Cropped and evened out so all six team portraits match. Checked close up: no brands or readable text.",
+    "crop": {
+      "left": 180,
+      "top": 146,
+      "width": 1218,
+      "height": 1523
+    },
+    "gain": [
+      1.046,
+      1.058,
+      1.094
+    ],
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          1168,
+          1569
+        ],
+        "width": 200,
+        "turn": 11,
+        "lean": -3,
+        "squeeze": 0.95
+      }
+    ]
+  },
+  {
+    "id": "team-owen-portrait",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Cropped and evened out so all six team portraits match. Checked close up: no brands or readable text.",
+    "crop": {
+      "left": 48,
+      "top": 175,
+      "width": 1245,
+      "height": 1556
+    },
+    "gain": [
+      0.983,
+      0.988,
+      0.981
+    ],
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          935,
+          1600
+        ],
+        "width": 195,
+        "turn": 10
+      }
+    ]
+  },
+  {
+    "id": "team-priya-portrait",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Cropped and evened out so all six team portraits match. Checked close up: no brands or readable text.",
+    "crop": {
+      "left": 86,
+      "top": 111,
+      "width": 1262,
+      "height": 1578
+    },
+    "gain": [
+      0.956,
+      0.943,
+      0.95
+    ],
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          1154,
+          1595
+        ],
+        "width": 190,
+        "turn": 3
+      }
+    ]
+  },
+  {
+    "id": "team-elena-work",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          695,
+          509
+        ],
+        "width": 62,
+        "turn": 2,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "team-marcus-work",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          958,
+          235
+        ],
+        "width": 44,
+        "turn": 5,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "team-maya-work",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          607,
+          507
+        ],
+        "width": 66,
+        "turn": 18,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "team-owen-work",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          558,
+          511
+        ],
+        "width": 72,
+        "turn": 5,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "team-priya-work",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          793,
+          400
+        ],
+        "width": 56,
+        "turn": -10,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "blog-handrail",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "blog-sticking-door",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Shows the trim pulled away from the wall and a crack, not an uneven gap around the door: describe it that way. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "blog-stud-finder",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "blog-toilet-tank",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Second version, with the tank parts shown correctly: float on the fill valve, hose clipped to the overflow tube, chain from flapper to handle arm. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "blog-door-seal",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          744,
+          398
+        ],
+        "width": 58,
+        "turn": -26,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "blog-freeze-faucet",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "for-landlords",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          785,
+          438
+        ],
+        "width": 52,
+        "turn": -8,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "for-small-business",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          981,
+          444
+        ],
+        "width": 54,
+        "turn": 27,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "guide-before-visit",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "guide-cost",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "guide-downspout",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          797,
+          284
+        ],
+        "width": 48,
+        "turn": -3,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "guide-licensed-trade",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          651,
+          444
+        ],
+        "width": 56,
+        "turn": 6,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "guide-tv-height",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          199,
+          537
+        ],
+        "width": 46,
+        "turn": 5,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "guide-wall-anchors",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ]
+  },
+  {
+    "id": "guide-water-shutoff",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          777,
+          474
+        ],
+        "width": 72,
+        "turn": -12,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-childproofing",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          694,
+          376
+        ],
+        "width": 50,
+        "turn": -28,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-floor",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          609,
+          315
+        ],
+        "width": 66,
+        "turn": -28,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-pet-door",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          603,
+          365
+        ],
+        "width": 72,
+        "turn": 18,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-screen",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          781,
+          446
+        ],
+        "width": 62,
+        "turn": -4,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-stairs",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          659,
+          463
+        ],
+        "width": 60,
+        "turn": 2,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-storage",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          635,
+          538
+        ],
+        "width": 56,
+        "turn": -25,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-tile",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          688,
+          414
+        ],
+        "width": 58,
+        "turn": -14,
+        "stitch": 0
+      }
+    ]
+  },
+  {
+    "id": "job-trim",
+    "photographer": "None. AI-generated, supplied by Kashif",
+    "source": "Supplied by the owner",
+    "license": "AI-generated image, owner supplied",
+    "downloaded": "2026-12-23",
+    "status": "approved",
+    "review": "An invented person, not real. Never present as a real technician of a client. Checked close up: no brands or readable text. Never present as finished work.",
+    "usedBy": [
+      "demo-punch-list"
+    ],
+    "brand": [
+      {
+        "finish": "sewn",
+        "at": [
+          508,
+          551
+        ],
+        "width": 64,
+        "turn": 22,
+        "stitch": 0
+      }
     ]
   }
 ]

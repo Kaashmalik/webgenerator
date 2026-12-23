@@ -1,7 +1,9 @@
 ---
 import { jobTime } from '@mtk/interactions';
 import CtaBand from '@mtk/ui/CtaBand.astro';
-import Photo from '@mtk/ui/Photo.astro';
+import { clips } from '../clips.ts';
+import Clip from '../components/Clip.astro';
+import CroppedPhoto from '../components/CroppedPhoto.astro';
 import PageIntro from '../components/PageIntro.astro';
 import BeforeAfter from '../components/repairs/BeforeAfter.astro';
 import { projects } from '../content/projects.ts';
@@ -10,13 +12,15 @@ import { onTheJob } from '../photos.ts';
 import { site } from '../site.ts';
 
 const time = (id: string) => jobTime(site.jobs.find((job) => job.id === id)!);
+const crumbs = [{ name: 'Projects', path: '/projects/' }];
 ---
 
 <Layout
   title="Project gallery"
-  description="Nine home repairs before and after, from a leaning gate to a stained driveway. Sample gallery from a handyman demo website by MTK Codex."
+  {crumbs}
+  description="Eleven home repairs before and after, from a leaning gate to a stained driveway. Drag each photo to compare."
 >
-  <PageIntro title="Repair Results, Before & After" lead="Choose Before or After to see what changed." />
+  <PageIntro title="Repair Results, Before & After" lead="Choose Before or After to see what changed." {crumbs} />
 
   <section class="px-gutter py-16 lg:py-24">
     <h2 class="sr-only">Repairs</h2>
@@ -41,12 +45,19 @@ const time = (id: string) => jobTime(site.jobs.find((job) => job.id === id)!);
     </ul>
   </section>
 
+  {clips['reel'] && (
+    <section class="ground bg-ground px-gutter grid items-center gap-x-[5vw] gap-y-8 py-16 text-white lg:grid-cols-[1fr_1.8fr] lg:py-28">
+      <h2 class="heading-lg">{clips['reel'].title}</h2>
+      <Clip {...clips['reel']} />
+    </section>
+  )}
+
   <section class="px-gutter bg-white py-16 lg:py-24">
     <h2 class="heading-lg">On the job</h2>
-    <ul class="mt-8 grid gap-3.5 sm:grid-cols-2">
+    <ul class="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
       {onTheJob.map((photo) => (
-        <li class="aspect-3/2 overflow-hidden rounded">
-          <Photo {...photo} sizes="(min-width: 40rem) 46vw, 92vw" />
+        <li class="bg-line relative aspect-3/2 overflow-hidden rounded">
+          <CroppedPhoto {photo} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw" />
         </li>
       ))}
     </ul>

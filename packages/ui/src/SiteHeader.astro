@@ -6,6 +6,7 @@ interface Props {
   site: Site;
   tone?: 'accent' | 'strong';
 }
+// The optional `panel` slot opens under the first link on wide screens, for a site with many pages behind it.
 const { site, tone = 'strong' } = Astro.props;
 const { navigation, phone, primaryAction } = site;
 // On the page that holds the form, jump to it. A normal link would reload and lose what was typed.
@@ -14,25 +15,53 @@ const current = (href: string) =>
   href.includes('#') ? undefined : Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'true' : undefined;
 ---
 
-<header class="px-gutter relative z-10 flex items-center gap-8 py-4">
+<header class="px-gutter relative z-10 flex items-center gap-8 py-4 lg:gap-5 xl:gap-8">
   <a href="/" class="mr-auto inline-flex min-h-11 items-center gap-2 no-underline" aria-label={`${site.brand}, home`}>
     <slot>{site.brand}</slot>
   </a>
-  <nav aria-label="Main" class="hidden items-center gap-6 lg:flex">
-    {navigation.map((item) => (
-      <a
-        href={item.href}
-        aria-current={current(item.href)}
-        class="inline-flex min-h-11 items-center font-medium underline-offset-8 hover:underline aria-[current]:underline"
-      >
-        {item.label}
-      </a>
+  <nav aria-label="Main" class="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6">
+    {navigation.map((item, index) => (
+      <>
+        <a
+          href={item.href}
+          aria-current={current(item.href)}
+          class="inline-flex min-h-11 items-center font-medium underline-offset-8 hover:underline aria-[current]:underline"
+        >
+          {item.label}
+        </a>
+        {index === 0 && Astro.slots.has('panel') && (
+          <details class="group/panel -mr-3 -ml-6 xl:-ml-8" data-menu-panel>
+            <summary
+              class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden"
+              aria-label={`${item.label} menu`}
+            >
+              <svg
+                viewBox="0 0 32 32"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="transition-transform group-open/panel:rotate-180"
+              >
+                <path d="M6 11l10 10 10-10"></path>
+              </svg>
+            </summary>
+            <div class="rounded-card bg-menu text-on-menu inset-x-gutter absolute top-full z-20 p-8 shadow-xl">
+              <slot name="panel" />
+            </div>
+          </details>
+        )}
+      </>
     ))}
     <a href={`tel:${phone.e164}`} class="inline-flex min-h-11 items-center font-medium underline-offset-8 hover:underline">
       {phone.display}
     </a>
   </nav>
-  <div class="hidden lg:block">
+  <div class="hidden whitespace-nowrap lg:block">
     <Button href={actionHref} {tone}>
       {primaryAction.label}
     </Button>

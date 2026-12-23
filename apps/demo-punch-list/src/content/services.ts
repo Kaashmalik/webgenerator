@@ -1,10 +1,13 @@
 import type { Faq, Service } from '@mtk/site-schema';
+import { jobPages } from './topics.ts';
 
 export type ServiceDetail = {
   heading: string;
   lead: string;
   /** Job ids offered on the page. */
   jobs: string[];
+  /** For work with no job of its own to tick: how to ask for it in the quote form. The jobs offered are then extras for the same visit. */
+  write?: string;
   /** What the technician can handle. */
   included: string[];
   /** What must be settled before a visit is agreed. */
@@ -43,6 +46,7 @@ export const topics: Topic[] = [
     summary: 'Driveways, patios and paths washed back to clean',
     href: '/services/pressure-washing/',
   },
+  ...jobPages.map((page) => page.topic),
 ];
 
 /** Sample copy, pending client confirmation. What a technician does and does not do must be confirmed by the client before any real use. */
@@ -89,7 +93,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       'Width and height, if a part may need replacing',
       'For a garage door: what it does, and whether it is safely closed',
     ],
-    pairs: ['interior-door'],
+    pairs: ['interior-door', 'sliding-window'],
     notThis: 'Broken glass and garage door springs need a specialist. We say so before you book.',
     prepare: 'Tell us whether the door sticks at the top, the side or the bottom, and when it started.',
     faqs: [
@@ -175,7 +179,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     lead: 'A drip, a loose door, a fan that stopped. Put them all on one list and we clear it in one visit.',
     jobs: ['faucet', 'fan', 'cabinet', 'shelf'],
     included: [
-      'Dripping faucets, running toilets and leaking sink traps',
+      'Dripping faucets and running toilets checked, and the cause found',
       'Like-for-like ceiling fan swaps where local rules allow',
       'Cabinet doors, drawers and handles',
       'Caulk, weatherstrips and door stops',
@@ -194,7 +198,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       {
         question: 'Do you do plumbing and electrical work?',
         answer:
-          'Only small like-for-like jobs, such as a faucet cartridge or a fan swap where local rules allow. Anything more goes to a licensed plumber or electrician.',
+          'Only small like-for-like jobs, where local rules allow. In Texas, paid faucet and toilet repairs count as plumbing, so a licensed plumber does them. We confirm who does what before you book.',
       },
     ],
   },
@@ -252,6 +256,8 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     notThis:
       'Springs, cables, openers and a door that has come off its track are work for a qualified garage door technician. Springs and cables are under high tension and can cause serious injury.',
     prepare: 'If the door is crooked or a cable hangs loose, stop using it and keep people and cars clear. Do not pull on springs or cables.',
+    pairs: ['garage-door'],
+    pairFirst: true,
     faqs: [
       {
         question: 'Why is there no time or price for this job?',
@@ -300,6 +306,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { question: 'Where does the dirty water go?', answer: 'We check the drainage with you first. Local rules differ on what may run into a street drain.' },
     ],
   },
+  ...Object.fromEntries(jobPages.map(({ topic, detail }) => [topic.id, detail])),
 };
 
 /**
@@ -343,25 +350,26 @@ export const serviceSeo: Record<string, { title: string; description: string }> 
     title: 'Pressure Washing: Driveways and Patios',
     description: 'Driveways, patios and paths pressure washed back to clean, at the right pressure for each surface. Add it to a handyman visit.',
   },
+  ...Object.fromEntries(jobPages.map(({ topic, seo }) => [topic.id, seo])),
 };
 
 export type Reference = { title: string; intro: string; columns: string[]; rows: string[][]; note: string };
 
-/** Plain rule-of-thumb tables that answer a question people search for. General guidance, not a claim about the business. */
-export const serviceReferences: Record<string, Reference> = {
-  'mounting-and-shelves': {
-    title: 'TV size and viewing distance',
-    intro:
-      'For a 4K TV, sit about 1 to 1.5 times the screen size away. Mount it so the middle of the screen is near eye level when you sit, about 42 inches from the floor.',
-    columns: ['Screen size', 'Sit this far away'],
-    rows: [
-      ['43 inches', '3.6 to 5.4 feet'],
-      ['50 inches', '4.2 to 6.3 feet'],
-      ['55 inches', '4.6 to 6.9 feet'],
-      ['65 inches', '5.4 to 8.1 feet'],
-      ['75 inches', '6.3 to 9.4 feet'],
-      ['85 inches', '7.1 to 10.6 feet'],
-    ],
-    note: 'A rule of thumb. Above a fireplace the screen sits higher, so a tilting mount helps. We confirm the wall and the height with you before drilling.',
-  },
+const tvDistance: Reference = {
+  title: 'TV size and viewing distance',
+  intro:
+    'For a 4K TV, sit about 1 to 1.5 times the screen size away. Mount it so the middle of the screen is near eye level when you sit, about 42 inches from the floor.',
+  columns: ['Screen size', 'Sit this far away'],
+  rows: [
+    ['43 inches', '3.6 to 5.4 feet'],
+    ['50 inches', '4.2 to 6.3 feet'],
+    ['55 inches', '4.6 to 6.9 feet'],
+    ['65 inches', '5.4 to 8.1 feet'],
+    ['75 inches', '6.3 to 9.4 feet'],
+    ['85 inches', '7.1 to 10.6 feet'],
+  ],
+  note: 'A rule of thumb. Above a fireplace the screen sits higher, so a tilting mount helps. We confirm the wall and the height with you before drilling.',
 };
+
+/** Plain rule-of-thumb tables that answer a question people search for. General guidance, not a claim about the business. */
+export const serviceReferences: Record<string, Reference> = { 'mounting-and-shelves': tvDistance, 'tv-mounting': tvDistance };

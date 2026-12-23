@@ -1,0 +1,74 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import CroppedPhoto from '../components/CroppedPhoto.astro';
+import PageIntro from '../components/PageIntro.astro';
+import RelatedServices from '../components/RelatedServices.astro';
+import Tape from '../components/Tape.astro';
+import Layout from '../layouts/Layout.astro';
+import { pagePhotos } from '../photos.ts';
+import { site } from '../site.ts';
+
+const crumbs = [{ name: 'How it works', path: '/how-it-works/' }];
+const stages = [
+  {
+    title: 'You send the list',
+    when: 'About two minutes',
+    text: 'Tick jobs on any page or write them in your own words. Add your ZIP code and the best way to reach you.',
+  },
+  { title: 'We ask what we need', when: 'Before the price', text: 'A wall type, a TV size, how many floors. A few answers now save a second trip later.' },
+  {
+    title: 'You get one written price',
+    when: 'Before you book',
+    text: 'Time, parts and travel on separate lines. If a job belongs to a licensed trade, we say so here.',
+  },
+  {
+    title: 'We come and work through it',
+    when: 'On the day',
+    text: 'You get a text with the technician’s name. We walk the list with you, cover the floors and start with what matters most.',
+  },
+  {
+    title: 'You check every item',
+    when: 'Before we leave',
+    text: 'Open the door, run the faucet, lean on the shelf. Then the list is signed off and the mess goes with us.',
+  },
+];
+---
+
+<Layout
+  title="How a Handyman Visit Works"
+  description="From a ticked list to a finished home: what happens before, during and after a handyman visit, step by step, with one written price."
+  {crumbs}
+>
+  <PageIntro title="From a list to a finished house" lead="Five steps, and you know the price before the third one is over." {crumbs} overlap />
+  <div class="px-gutter -mt-28 grid items-start gap-x-[6vw] gap-y-12 pb-20 lg:-mt-32 lg:grid-cols-2 lg:pb-32">
+    <div class="rounded-card bg-line relative aspect-4/3 overflow-hidden lg:sticky lg:top-8 lg:aspect-4/5">
+      <CroppedPhoto photo={pagePhotos.arriving} sizes="(min-width: 80rem) 600px, (min-width: 64rem) 45vw, 92vw" priority />
+    </div>
+    <ol class="lg:pt-48">
+      {stages.map((stage, index) => (
+        <li class="border-line grid grid-cols-[3rem_1fr] border-t py-7">
+          <span class="text-3xl leading-none font-black [font-stretch:122%]" aria-hidden="true">
+            {index + 1}
+          </span>
+          <div>
+            <h2 class="heading-sm">{stage.title}</h2>
+            <p class="mt-1 font-semibold">{stage.when}</p>
+            <p class="mt-2 text-lg">{stage.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <section class="px-gutter bg-white py-20 lg:py-28">
+    <h2 class="heading-lg max-w-[14em]">How much fits in a morning</h2>
+    <div class="mt-10">
+      <Tape />
+    </div>
+    <div class="mt-16 max-w-2xl">
+      <RelatedServices ids={['general-repairs', 'mounting-and-shelves', 'doors']} title="Popular places to start" />
+    </div>
+  </section>
+  <CtaBand title="Start with one job" action={site.primaryAction}>
+    <p>You can add the others while you walk around the house.</p>
+  </CtaBand>
+</Layout>

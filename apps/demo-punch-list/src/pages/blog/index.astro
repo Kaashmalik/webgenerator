@@ -1,0 +1,55 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Filter from '../../components/Filter.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ServiceTile from '../../components/ServiceTile.astro';
+import { readingMinutes } from '../../content/guides.ts';
+import { posts, postTopics } from '../../content/posts.ts';
+import Layout from '../../layouts/Layout.astro';
+import { pagePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+const crumbs = [{ name: 'Blog', path: '/blog/' }];
+---
+
+<Layout
+  title="Home Repair Blog"
+  description="Home repair posts for North Texas: clay soil and sticking doors, freezes, storms, running toilets, and what to ask before you hire."
+  {crumbs}
+>
+  <PageIntro
+    title="Weather, wear and what to do about it"
+    lead="Short posts about homes in North Texas, the choices that cost money and small jobs you can do."
+    {crumbs}
+  />
+  <section class="px-gutter py-12 lg:py-20">
+    <h2 class="sr-only">All posts</h2>
+    <Filter topics={postTopics} noun="post" placeholder="Try freeze, door or toilet" />
+    <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-filtered>
+      {posts.map((post) => (
+        <ServiceTile
+          title={post.title}
+          text={post.summary}
+          note={`${post.topic}, ${readingMinutes(post)} min read`}
+          href={`/blog/${post.id}/`}
+          photo={pagePhotos[post.photo]}
+          data-topic={post.topic}
+          data-words={[post.title, post.summary, post.lead, post.short, ...post.sections.map((section) => section.title), ...post.services]
+            .join(' ')
+            .toLowerCase()}
+        />
+      ))}
+    </ul>
+    <p class="mt-12 flex flex-wrap gap-x-8">
+      <a href="/guides/" class="inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">
+        Looking for a how-to by room or job? See the guides
+      </a>
+      <a href="/blog/rss.xml" class="inline-flex min-h-11 items-center underline underline-offset-4">
+        RSS feed
+      </a>
+    </p>
+  </section>
+  <CtaBand title="Rather have it done?" action={site.primaryAction}>
+    <p>Send the list and we reply with one written price.</p>
+  </CtaBand>
+</Layout>

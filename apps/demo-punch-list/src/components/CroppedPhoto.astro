@@ -12,5 +12,5 @@ const { photo, sizes, priority = false } = Astro.props;
 
 {/* Fills the frame around it, which sets the shape, so the space is there before the photo loads. */}
 <div class="absolute inset-0" style={photo.at && `--at:${photo.at}`}>
-  <Photo src={photo.src} alt={photo.alt} {sizes} {priority} widths={[349, 480, 883, 1200]} class="object-[var(--at,center)]" />
+  <Photo src={photo.src} alt={photo.alt} {sizes} {priority} widths={[349, 480, 883, 1200, 1536]} class="object-[var(--at,center)]" />
 </div>

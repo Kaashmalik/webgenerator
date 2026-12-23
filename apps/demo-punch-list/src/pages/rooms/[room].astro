@@ -1,0 +1,104 @@
+---
+import Button from '@mtk/ui/Button.astro';
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import Icon from '../../components/Icon.astro';
+import JobList from '../../components/jobs/JobList.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import { guides } from '../../content/guides.ts';
+import { jobsById } from '../../content/index.ts';
+import { rooms, type Room } from '../../content/rooms.ts';
+import Layout from '../../layouts/Layout.astro';
+import { pagePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return rooms.map((room) => ({ params: { room: room.id }, props: { room } }));
+}
+interface Props {
+  room: Room;
+}
+const { room } = Astro.props;
+const photo = pagePhotos[room.photo];
+const reading = room.guides.map((id) => {
+  const guide = guides.find((item) => item.id === id);
+  if (!guide) throw new Error(`Room "${room.id}" names an unknown guide "${id}"`);
+  return guide;
+});
+const crumbs = [
+  { name: 'Room by room', path: '/rooms/' },
+  { name: room.title, path: `/rooms/${room.id}/` },
+];
+---
+
+<Layout {...room.seo} {crumbs}>
+  <PageIntro title={room.heading} lead={room.lead} {crumbs} overlap />
+  <section class="px-gutter -mt-28 grid grid-cols-[minmax(0,1fr)] items-start gap-x-[5vw] gap-y-8 pb-16 lg:-mt-32 lg:grid-cols-[1.25fr_1fr] lg:pb-24">
+    <div class="rounded-card bg-line relative aspect-3/2 overflow-hidden">
+      <CroppedPhoto {photo} sizes="(min-width: 80rem) 676px, (min-width: 64rem) 52vw, 92vw" priority />
+    </div>
+    <JobList title={`${room.title}: tick what applies`} jobs={jobsById(room.jobs)}>
+      <Button href={site.primaryAction.href} class="mt-4 w-full" data-list-action>
+        Get a quote for this list
+      </Button>
+    </JobList>
+  </section>
+
+  <section class="px-gutter bg-white py-16 lg:py-28">
+    <h2 class="heading-lg">What you see, and what it means</h2>
+    <dl class="border-line mt-8 border-b">
+      {room.signs.map(([sign, meaning]) => (
+        <div class="border-line grid gap-x-[5vw] gap-y-1 border-t py-5 lg:grid-cols-2">
+          <dt class="text-xl font-bold">{sign}</dt>
+          <dd class="text-lg">{meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="px-gutter grid gap-x-[6vw] gap-y-14 py-16 lg:grid-cols-2 lg:py-28">
+    <RelatedServices ids={room.services} title={`Services for the ${room.id === 'outside' ? 'outside' : room.title.toLowerCase()}`} />
+    <div>
+      <h2 class="heading-sm">Questions</h2>
+      <div class="mt-3">
+        <Faq items={room.faqs} />
+      </div>
+      <h2 class="heading-sm mt-10">What we leave to others</h2>
+      <p class="mt-2 max-w-prose">{room.notUs}</p>
+      <h2 class="heading-sm mt-10">Read before you book</h2>
+      <ul>
+        {reading.map((guide) => (
+          <li>
+            <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={`/guides/${guide.id}/`}>
+              {guide.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <nav aria-label="Other rooms" class="bg-sky px-gutter py-14">
+    <h2 class="heading-sm">Walk into another room</h2>
+    <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {rooms
+        .filter((item) => item !== room)
+        .map((item) => (
+          <li>
+            <a
+              href={`/rooms/${item.id}/`}
+              class="rounded-card hover:bg-accent flex min-h-16 items-center gap-3 bg-white px-4 py-3 font-semibold hover:[--icon-fill:#fff]"
+            >
+              <Icon name={item.id} size={30} />
+              {item.title}
+            </a>
+          </li>
+        ))}
+    </ul>
+  </nav>
+  <CtaBand title="Finished walking around?" action={site.primaryAction}>
+    <p>Send the list. We reply with one written price.</p>
+  </CtaBand>
+</Layout>

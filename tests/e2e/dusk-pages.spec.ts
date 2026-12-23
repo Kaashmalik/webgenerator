@@ -90,7 +90,7 @@ test('photos have no captions, and the demo bar and Terms page say what the site
     await expect(page.getByText('Dusk is a made-up business').first()).toBeVisible();
   }
   await page.goto(`${origin}/terms/`);
-  await expect(page.getByText('Two pictures, the roofline and holiday houses, were made with AI.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dusk is not a real company' })).toBeVisible();
 });
 
 test('every new page keeps 44px targets on a phone', async ({ page }) => {

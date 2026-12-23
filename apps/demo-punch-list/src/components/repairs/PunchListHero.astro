@@ -2,9 +2,10 @@
 import { jobTime } from '@mtk/interactions';
 import type { Site } from '@mtk/site-schema';
 import Button from '@mtk/ui/Button.astro';
-import Photo from '@mtk/ui/Photo.astro';
-import { focusStyle, repairs } from '../../content/repairs.ts';
+import { projects } from '../../content/projects.ts';
+import { repairs } from '../../content/repairs.ts';
 import JobList from '../jobs/JobList.astro';
+import Compare from './Compare.astro';
 import './repairs.css';
 
 interface Props {
@@ -12,44 +13,38 @@ interface Props {
 }
 const { site } = Astro.props;
 const shown = site.jobs.filter((job) => repairs[job.id]);
+const pairOf = (id: string) => projects.find((project) => project.id === id)!.photos;
 ---
 
 {/* Reading order is title, photo, list. On wide screens the list sits beside the other two. */}
-<section class="punch-list px-gutter bg-sky" data-punch-list>
+<section class="punch-list ground bg-ground px-gutter text-white" data-punch-list>
   <div class="punch-title">
     <h1 class="heading-xl">What needs fixing?</h1>
-    <p>Tick what you see. We put it on one list and fix it in one visit.</p>
+    <p>Tick what you see and watch it get fixed. One list, one visit, one written price.</p>
   </div>
   <div class="punch-photo" id="repair-photo" role="region" aria-label="Example photo" aria-live="polite">
     {shown.map((job, index) => {
       const repair = repairs[job.id]!;
       return (
         <figure data-repair={job.id} hidden={index !== 0}>
-          <div class="punch-print" style={focusStyle(repair)}>
-            <Photo
-              src={repair.src}
-              alt={repair.alt}
-              sizes="(min-width: 64rem) 349px, (min-width: 40rem) 10rem, 7rem"
-              widths={[200, 349]}
-              quality={80}
+          <div class="punch-print">
+            <Compare
+              {...pairOf(repair.pair)}
+              label={job.label}
+              at={repair.pairAt}
+              sizes="(min-width: 80rem) 700px, (min-width: 64rem) 54vw, 92vw"
               priority={index === 0}
             />
           </div>
           <figcaption>
             <p class="punch-name">{job.label}</p>
-            <p>{repair.note}</p>
+            <p class="punch-note">{repair.note}</p>
             <p class="punch-time">{job.minutes === undefined ? jobTime(job) : `About ${jobTime(job)}`}</p>
           </figcaption>
         </figure>
       );
     })}
   </div>
-  {/* Wide screens only: on a phone the same promises are in the next section, and the list comes first. */}
-  <ul class="punch-promise" aria-label="How a visit works">
-    <li>One written price for the whole list</li>
-    <li>Nothing extra without your yes</li>
-    <li>Every item checked off with you before we leave</li>
-  </ul>
   {/* Other pages link here. The tabindex lets the link move keyboard focus to the list as well as the view. */}
   <div class="punch-jobs" id="punch-list" tabindex="-1" role="group" aria-label="Repair list">
     <JobList title="Your punch list" jobs={shown} examples={repairs}>

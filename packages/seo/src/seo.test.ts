@@ -37,6 +37,26 @@ describe('page SEO', () => {
     expect(pageSeo(demo, { path: '/services/gutters/', crumbs }).jsonLd).toEqual([]);
     expect(pageSeo(client, { path: '/thanks/', noindex: true, crumbs }).jsonLd).toEqual([]);
   });
+  it('describes a service or an article, tied to the business, only where business data is allowed', () => {
+    const service = { type: 'service', name: 'Gutters', description: 'Cleared and fixed' } as const;
+    expect(pageSeo(client, { path: '/services/gutters/', about: service }).jsonLd[1]).toMatchObject({
+      '@type': 'Service',
+      name: 'Gutters',
+      url: 'https://example.com/services/gutters/',
+      provider: { '@id': 'https://example.com/#business' },
+    });
+    const article = { type: 'article', headline: 'Stop a drip', description: 'How', published: '2026-12-23', author: 'A Person' } as const;
+    expect(pageSeo(client, { path: '/blog/drip/', about: article }).jsonLd[1]).toMatchObject({
+      '@type': 'Article',
+      headline: 'Stop a drip',
+      datePublished: '2026-12-23',
+      author: { '@type': 'Person', name: 'A Person' },
+    });
+    expect(pageSeo(client, { path: '/guides/drip/', about: { type: 'article', headline: 'Drip', description: 'How' } }).jsonLd[1]).toMatchObject({
+      author: { '@id': 'https://example.com/#business' },
+    });
+    expect(pageSeo(demo, { path: '/services/gutters/', about: service }).jsonLd).toEqual([]);
+  });
   it('lets crawlers read the noindex rule and lists no demo sitemap', () => {
     expect(robotsTxt(demo)).not.toMatch(/Disallow|Sitemap/);
     expect(robotsTxt(client)).toContain('https://example.com/sitemap.xml');

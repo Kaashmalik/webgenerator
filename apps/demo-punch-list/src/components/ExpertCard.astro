@@ -1,0 +1,27 @@
+---
+import { expertFor, firstName } from '../content/team.ts';
+import { pagePhotos } from '../photos.ts';
+import CroppedPhoto from './CroppedPhoto.astro';
+
+interface Props {
+  /** A service or job page id. */
+  service: string;
+}
+const person = expertFor(Astro.props.service);
+---
+
+<div data-expert>
+  <h2 class="heading-sm">Your expert for this</h2>
+  <div class="mt-4 flex items-center gap-4">
+    <div class="rounded-card bg-line relative size-24 shrink-0 overflow-hidden">
+      <CroppedPhoto photo={pagePhotos[person.portrait]} sizes="96px" />
+    </div>
+    <div>
+      <p class="font-semibold">{person.name}</p>
+      <p>{person.role}</p>
+      <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={`/team/${person.id}/`}>
+        See how {firstName(person)} works
+      </a>
+    </div>
+  </div>
+</div>

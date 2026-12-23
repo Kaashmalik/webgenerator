@@ -1,4 +1,6 @@
-/** Swaps the example photo. It never reads or changes the checkboxes, so looking at a repair cannot add it to the list. */
+import { sweep } from './compare.client.ts';
+
+/** Shows the example photo for a repair. Looking never changes the checkboxes. Ticking one shows its photo and repairs it. */
 const section = document.querySelector<HTMLElement>('[data-punch-list]');
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
 const figures = [...document.querySelectorAll<HTMLElement>('[data-repair]')];
@@ -6,13 +8,29 @@ const figures = [...document.querySelectorAll<HTMLElement>('[data-repair]')];
 const loadAll = () => {
   for (const photo of document.querySelectorAll<HTMLImageElement>('[data-repair] img')) photo.loading = 'eager';
 };
+const show = (id: string | undefined) => {
+  for (const other of buttons) other.setAttribute('aria-pressed', String(other.dataset.view === id));
+  for (const figure of figures) figure.hidden = figure.dataset.repair !== id;
+  return figures.find((figure) => figure.dataset.repair === id)?.querySelector<HTMLElement>('[data-compare]');
+};
+section?.addEventListener('change', (event) => {
+  const box = event.target as HTMLInputElement;
+  if (box.name !== 'jobIds' || !box.checked) return;
+  loadAll();
+  const compare = show(box.value);
+  if (!compare) return;
+  // Start on the damage, give the browser one frame to draw it, then let the repair sweep across.
+  compare.dataset.drag = '';
+  compare.style.setProperty('--split', '100%');
+  requestAnimationFrame(() => requestAnimationFrame(() => sweep(compare, 6)));
+});
 for (const button of buttons) {
   button.disabled = false;
   button.addEventListener('pointerenter', loadAll, { once: true });
   button.addEventListener('focus', loadAll, { once: true });
   button.addEventListener('click', () => {
-    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-    for (const figure of figures) figure.hidden = figure.dataset.repair !== button.dataset.view;
+    const compare = show(button.dataset.view);
+    if (compare) sweep(compare, 50);
   });
 }
 

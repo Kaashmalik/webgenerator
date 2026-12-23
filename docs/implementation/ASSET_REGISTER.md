@@ -27,6 +27,11 @@
 | repair-gutter, -fan, -faucet, -drywall, -shelf, -cabinet, -door, -gate, -sliding-window, -garage-door | ChatGPT | Supplied by the owner, one sheet (`home-repair-sheet.png`) | AI-made. Ten tiles of 349 x 436. Never shown wider than 349. No caption on the page, by owner decision; the Terms page says they are AI-made |
 | gallery-gate, -gutter, -drywall, -interior-door, -shelf, -cabinet-hinge, -faucet, -ceiling-fan, -pressure-washing, each `-before` and `-after` | AI-generated | Supplied by the owner, 18 WebP files | Punch List project gallery. No label on the page, by owner decision; the Terms page says they are AI-made. 883 x 887, gutter 1082 x 724 |
 | technician-arriving | AI-generated (OpenAI, per its file data) | Supplied by the owner, 1448 × 1086 PNG | Punch List service areas hero. No label on the page; the Terms page says it is AI-made |
+| visit-walkthrough, door-hinge, drywall-patch, furniture-assembly, gutter-work, interior-painting, mounting-shelf, tv-mounting, grab-bar, caulking, pressure-washing, tools-on-canvas, room-kitchen, -bathroom, -living-room, -bedroom, -garage, -outside | AI-generated | Supplied by the owner, 23 December 2026 | Tally services, rooms, guides, home, about. Checked close up. Stored at true size (1536 wide), not the enlarged 3840 export. The Terms page says they are AI-made |
+| house-autumn | AI-generated, then recolored here | room-outside with autumn leaves | Tally before-winter list. Only the leaves were changed |
+| team-daniel, -elena, -marcus, -maya, -owen, -priya (`-portrait`, and `-work` for all but Daniel), blog-handrail, blog-sticking-door, blog-stud-finder, blog-toilet-tank | AI-generated | Supplied by the owner, 23 December 2026 | Tally team, service, city and blog pages. The six people are invented. Portraits cropped and evened out to match |
+| job- (8), guide- (7), for- (2), blog-door-seal, blog-freeze-faucet | AI-generated | Supplied by the owner, 23 December 2026 | Tally job, guide, customer and blog pages. The people are invented |
+| gallery-sliding-window, gallery-garage-door, each `-before` and `-after` | AI-generated | Supplied by the owner, 23 December 2026 | Tally home, gallery and service pages. 1254 x 1254. The window's before photo is darkened 2% to match its after |
 
 **Not used:** iStock video 2181802535. The copies supplied are the unpaid preview, one with its watermark covered. It needs a paid licence and a clean download.
 
@@ -56,7 +61,7 @@ All photos: Unsplash License (free commercial use, credit not required), downloa
 
 **Still to find:** gutter cleaning close-up, sliding door repair, interior painting, landscape path lights, pressure washing at a house.
 
-**Drawn in code, owned by MTK Codex:** Punch List house, tape measure, Dusk roofline house, roofline light effects, icons in the drafts, all Goodhum appliances.
+**Drawn in code, owned by MTK Codex:** Tally roof-and-check logo and favicon, Punch List house, tape measure, Dusk roofline house, roofline light effects, icons in the drafts, all Goodhum appliances.
 
 **Fonts:** Archivo, Jost and Gabarito (Goodhum), all SIL Open Font License 1.1, self-hosted from Fontsource 5.3.1. Sofia Sans is used only in the B references.
 
@@ -66,3 +71,22 @@ All photos: Unsplash License (free commercial use, credit not required), downloa
 | --- | --- | --- |
 | `sites/demo-appliance/public/og.jpg` | Screenshot of Goodhum's own home page, all drawn in code | Without the sample bar |
 | `apps/demo-punch-list/public/og.jpg`, `apps/demo-dusk/public/og.jpg` | Screenshots of each site's own home page at 1200 x 630, made from the approved photos above | Shown when a link is shared. They include the "Sample website by MTK Codex" bar. Retake them when the home page changes |
+
+## Video
+
+| File | Source | Used on | Notes |
+| --- | --- | --- | --- |
+| `apps/demo-punch-list/src/assets/video/repair-reel.mp4` and `.jpg` | Made here by `tools/make-repair-reel.mjs` from the 22 approved gallery photos, which were made with AI | Tally Projects | 30 seconds, no sound, no outside footage. Named on the Terms page |
+
+## Tally logo
+
+One set of shapes: `apps/demo-punch-list/src/brand/mark.json` (the house) and the site's own Archivo font (the name). `node tools/brand-tally.mjs` draws the files in `design/brand/tally/` and the favicon from them.
+
+| Version | File | Used for |
+| --- | --- | --- |
+| Full | `full-dark.svg`, `full-light.svg` | Header and footer (drawn by `TallyBrand.astro` with live text) |
+| Compact | `compact-dark.svg`, `compact-light.svg` | Phone header, shirts and the bag patch |
+| Icon | `icon.svg` | Favicon |
+| One color | `full-print.svg`, `compact-print.svg` | Stamps and print |
+
+**In photos:** `brand` in `media/manifest.json` says where a mark goes and how it is finished: `sewn`, `patch` or `ink`. `corepack pnpm images` adds it. The plain photos in `design/directions/photos/` never change. Every picture of the Tally team has one: on the left chest, on the sleeve where an arm hides the chest, or across the back. Two marks at most in one picture. Stock photos of other people, homeowners and close-ups of hands stay plain.

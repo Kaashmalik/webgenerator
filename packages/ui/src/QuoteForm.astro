@@ -38,6 +38,8 @@ const isPreview = site.leads.destination === 'preview';
   </div>
   <Field form={id} name="zip" label="ZIP code" inputmode="numeric" autocomplete="postal-code" required maxlength={10} />
   {headings && <h2 class="heading-sm mt-6">{headings.details}</h2>}
+  {/* Help with the note, for a site that knows what is worth writing. */}
+  <slot name="details" />
   <Field form={id} name="message" label="Anything else? (optional)" multiline />
   <p class="text-sm">{isPreview ? 'This is a preview. Your details stay in your browser and are not sent.' : consentText}</p>
   {!isPreview && site.leads.turnstileSiteKey && (

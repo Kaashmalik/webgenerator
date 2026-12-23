@@ -1,0 +1,25 @@
+---
+import type { Crumb } from '@mtk/seo';
+
+interface Props {
+  /** Pages between home and this one. The last one is this page. */
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class="flex flex-wrap gap-x-2">
+    {[{ name: 'Home', path: '/' }, ...crumbs.slice(0, -1)].map((crumb) => (
+      <li class="flex items-center gap-x-2">
+        <a class="inline-flex min-h-11 min-w-11 items-center underline underline-offset-4" href={crumb.path}>
+          {crumb.name}
+        </a>
+        <span aria-hidden="true">/</span>
+      </li>
+    ))}
+    <li class="flex min-h-11 items-center" aria-current="page">
+      {crumbs.at(-1)!.name}
+    </li>
+  </ol>
+</nav>

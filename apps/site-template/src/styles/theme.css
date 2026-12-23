@@ -4,6 +4,42 @@
 @import '@fontsource-variable/jost/wght.css';
 @source '../../../../packages/ui/src';
 
+/* Arial, resized to take the space of the web font, so nothing moves when the real font arrives. Measured. */
+@font-face {
+  font-family: 'Gabarito Fallback';
+  src: local('Arial');
+  font-weight: 100 599;
+  size-adjust: 98.24%;
+  ascent-override: 95.68%;
+  descent-override: 26.46%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Gabarito Fallback';
+  src: local('Arial Bold'), local('Arial');
+  font-weight: 600 900;
+  size-adjust: 93.46%;
+  ascent-override: 100.57%;
+  descent-override: 27.82%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  size-adjust: 97.97%;
+  ascent-override: 89.82%;
+  descent-override: 21.43%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial');
+  size-adjust: 96.32%;
+  ascent-override: 111.09%;
+  descent-override: 39.45%;
+  line-gap-override: 0%;
+}
+
 /* Shapes and sizes shared by every site on this template. Colors, font and corners come from each site's config (site.ts). */
 @theme {
   --font-body: system-ui, sans-serif;

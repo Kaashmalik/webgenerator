@@ -18,6 +18,8 @@ for (const [width, height] of [
   [1920, 1080],
 ] as const)
   test(`Dusk headline is readable at every time of evening, ${width}x${height}`, async ({ page }) => {
+    // Takes a picture at every step of the slider.
+    test.slow();
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('http://localhost:4502/');

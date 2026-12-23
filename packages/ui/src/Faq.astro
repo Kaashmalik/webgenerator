@@ -1,5 +1,6 @@
 ---
 import type { Faq } from '@mtk/site-schema';
+import './faq.css';
 
 interface Props {
   items: readonly Faq[];
@@ -7,11 +8,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div>
+<div class="border-line border-b">
   {items.map((item, index) => (
-    <details class="border-rule border-t-2 py-2" open={index === 0}>
-      <summary class="min-h-11 cursor-pointer py-2 text-lg font-bold">{item.question}</summary>
-      <p class="max-w-prose pb-3">{item.answer}</p>
+    <details class="faq border-line border-t" open={index === 0}>
+      <summary>{item.question}</summary>
+      <p class="max-w-prose pr-10 pb-5">{item.answer}</p>
     </details>
   ))}
 </div>

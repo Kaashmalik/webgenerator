@@ -24,7 +24,9 @@ export const quoteSubmissionSchema = z
     zip: z
       .string()
       .trim()
-      .regex(/^\d{5}(?:-\d{4})?$/, 'Enter a 5-digit ZIP code'),
+      .regex(/^\d{5}(?:-\d{4})?$/, 'Enter a 5-digit ZIP code')
+      // US codes run from 00501 (New York) to 99950 (Alaska). Whether a real code is covered is for the business to answer.
+      .refine((zip) => zip.slice(0, 5) >= '00501' && zip.slice(0, 5) <= '99950', 'Check the ZIP code. This one does not exist'),
     jobIds: z
       .array(z.string().regex(/^[a-z0-9-]{1,60}$/))
       .max(30)

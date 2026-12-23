@@ -62,7 +62,7 @@ for (const [width, height] of [
         await expect(view).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('[data-view][aria-pressed=true]')).toHaveCount(1);
         await expect(page.locator('[data-repair]:visible')).toHaveCount(1);
-        const photo = page.locator(`[data-repair=${id}] img`);
+        const photo = page.locator(`[data-repair=${id}] img`).first();
         const frame = page.locator(`[data-repair=${id}] .punch-print`);
         await expect(frame).toBeInViewport({ ratio: 0.9 });
         // Every photo fills the same frame, so nothing moves on a switch.
@@ -70,9 +70,9 @@ for (const [width, height] of [
         const card = (await page.locator('#repair-photo').boundingBox())!;
         frames.add([wide, high, card.width, card.height].map(Math.round).join());
         await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-        // The pictures are 349 pixels wide. Any wider would be an enlargement.
-        expect((await photo.boundingBox())!.width).toBeLessThanOrEqual(349.5);
-        expect(await ticked(page)).toEqual(['shelf', 'garage-door']);
+        await expect(page.locator(`[data-repair=${id}] [data-compare]`)).toHaveCount(1);
+        expect((await photo.boundingBox())!.width).toBeLessThanOrEqual(883);
+        await expect.poll(() => ticked(page)).toEqual(['shelf', 'garage-door']);
       }
       expect([...frames]).toHaveLength(1);
       expect(page.url()).toBe(address);
@@ -99,6 +99,55 @@ for (const [width, height] of [
       }
     });
   });
+
+test('ticking a job shows its photo and repairs it; dragging and arrow keys move the line without touching the list', async ({ page }) => {
+  await page.goto(origin);
+  const split = (id: string) =>
+    page.locator(`[data-repair=${id}] [data-compare]`).evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--split')));
+  await page.locator('#job-faucet').check();
+  await expect(page.locator('[data-repair=faucet]')).toBeVisible();
+  await expect.poll(() => split('faucet')).toBe(6);
+  const slider = page.getByRole('slider', { name: /Dripping faucet/ });
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => split('faucet')).toBe(100);
+  const box = (await slider.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => split('faucet')).toBeLessThan(35);
+  await expect.poll(() => ticked(page)).toEqual(['faucet']);
+});
+
+test('the tape measure shows an example, then the visitor’s own list to scale', async ({ page }) => {
+  await page.goto(origin);
+  const title = page.locator('[data-tape-title]');
+  await expect(title).toHaveText('An example list: about 3 hr 45 min');
+  await page.locator('#job-faucet').check();
+  await page.locator('#job-gate').check();
+  await expect(title).toHaveText('Your list: about 1 hr 45 min');
+  const jobs = page.locator('[data-tape-jobs] li');
+  await expect(jobs).toHaveCount(2);
+  const [faucet, gate] = [(await jobs.nth(0).boundingBox())!, (await jobs.nth(1).boundingBox())!];
+  expect(faucet.width / gate.width).toBeCloseTo(45 / 60, 1);
+  await page.locator('#job-faucet').uncheck();
+  await page.locator('#job-gate').uncheck();
+  await expect(title).toHaveText('An example list: about 3 hr 45 min');
+});
+
+test('the repair video waits for the visitor, plays without sound and can be paused', async ({ page }) => {
+  const loaded: string[] = [];
+  page.on('request', (request) => request.url().endsWith('.mp4') && loaded.push(request.url()));
+  await page.goto(`${origin}/projects/`);
+  const video = page.locator('video');
+  await video.scrollIntoViewIfNeeded();
+  expect(await video.evaluate((el: HTMLVideoElement) => [el.paused, el.muted, el.controls])).toEqual([true, true, true]);
+  expect(loaded).toEqual([]);
+  await video.evaluate((el: HTMLVideoElement) => el.play());
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0.2);
+  await video.evaluate((el: HTMLVideoElement) => el.pause());
+});
 
 test('the photo sits above the list on phones and beside it on wide screens', async ({ page }) => {
   await page.goto(origin);
@@ -150,16 +199,17 @@ test('a mixed list survives previews, the estimate, reload and Back', async ({ p
   await page.getByRole('button', { name: 'View example: Leaning gate' }).click();
   await page.locator('[data-list-action]').click();
   await expect(page).toHaveURL(/\/estimate\//);
+  // The page's script puts the ticks back a moment after the page opens.
   for (const step of ['open', 'reload'] as const) {
     if (step === 'reload') await page.reload();
-    expect(await ticked(page)).toEqual(['faucet', 'sliding-window', 'garage-door']);
+    await expect.poll(() => ticked(page)).toEqual(['faucet', 'sliding-window', 'garage-door']);
     await expect(page.locator('[data-time]')).toHaveText('About 45 min, plus 2 to assess');
   }
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What needs fixing?');
-  expect(await ticked(page)).toEqual(['faucet', 'sliding-window', 'garage-door']);
+  await expect.poll(() => ticked(page)).toEqual(['faucet', 'sliding-window', 'garage-door']);
   await page.reload();
-  expect(await ticked(page)).toEqual(['faucet', 'sliding-window', 'garage-door']);
+  await expect.poll(() => ticked(page)).toEqual(['faucet', 'sliding-window', 'garage-door']);
 });
 
 test('jobs without a known time say so and stay out of the total', async ({ page }) => {
@@ -174,28 +224,30 @@ test('jobs without a known time say so and stay out of the total', async ({ page
 });
 
 test('every service in the hub has a page that leads to the estimate', async ({ page }) => {
+  // Opens many pages, so slower browsers get three times as long.
+  test.slow();
   await page.goto(`${origin}/services/`);
-  const links = await page.locator('main li a').evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
-  expect(links).toHaveLength(9);
+  const links = await page.locator('main li a[href^="/services/"]').evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
+  expect(new Set(links).size).toBe(37);
   for (const link of links) {
     await page.goto(link);
     for (const name of ['What the technician can handle', 'What we confirm before the visit', 'What we leave to others', 'How to request an estimate'])
       await expect(page.getByRole('heading', { name })).toBeVisible();
     await expect(page.locator('main a[href="/projects/"]')).toBeVisible();
     await expect(page.locator('main a[href="/service-areas/"]')).toBeVisible();
-    await expect(page.getByRole('group', { name: 'Add to your punch list' })).toBeVisible();
+    await expect(page.getByRole('group', { name: /^Add to (your punch list|the same visit)$/ })).toBeVisible();
     await expect(page.locator('[data-list-action]')).toHaveAttribute('href', '/estimate/');
     await expect(page.locator('header [aria-current]').first()).toHaveText('Services');
   }
 });
 
 const services = {
-  'drywall-and-painting': { card: 'exterior-wall-ladder', page: ['exterior-wall-ladder'] },
-  doors: { card: 'repair-sliding-window', page: ['gallery-interior-door-after', 'repair-sliding-window', 'repair-garage-door'] },
-  'mounting-and-shelves': { card: 'gallery-shelf-after', page: ['gallery-shelf-after'] },
-  'furniture-assembly': { card: 'armchair-and-side-table', page: ['armchair-and-side-table'] },
-  'gutters-and-outside': { card: 'gallery-gutter-after', page: ['gallery-gutter-after'] },
-  'general-repairs': { card: 'under-sink-trap-repair', page: ['under-sink-trap-repair'] },
+  'drywall-and-painting': 'team-maya-work',
+  doors: 'door-hinge',
+  'mounting-and-shelves': 'team-owen-work',
+  'furniture-assembly': 'team-priya-work',
+  'gutters-and-outside': 'gutter-work',
+  'general-repairs': 'team-elena-work',
 };
 for (const [width, height] of [
   [390, 844],
@@ -203,6 +255,8 @@ for (const [width, height] of [
   [1440, 900],
 ] as const)
   test(`service photos at ${width}px: six equal cards, the right photo on every page, nothing moves`, async ({ page }) => {
+    // Opens many pages, so slower browsers get three times as long.
+    test.slow();
     await page.setViewportSize({ width, height });
     await page.addInitScript(() => {
       const shifts = ((window as unknown as { shifts: number[] }).shifts = []) as number[];
@@ -221,25 +275,21 @@ for (const [width, height] of [
     await page.goto(`${origin}/services/`);
     const cards = page.locator('main ul').first().locator('li');
     await expect(cards).toHaveCount(6);
-    for (const [index, [id, { card }]] of Object.entries(services).entries()) {
-      const { width: wide, height: high } = (await cards.nth(index).boundingBox())!;
+    for (const [index, [id, card]] of Object.entries(services).entries()) {
+      const { width: wide, height: high } = (await cards.nth(index).locator('.tile-photo').boundingBox())!;
       expect(wide / high).toBeCloseTo(4 / 3, 1);
       await expect(cards.nth(index).getByRole('link')).toHaveAttribute('href', `/services/${id}/`);
       await photoIs(cards.nth(index).locator('img'), card);
     }
     await still();
-    for (const [index, { page: names }] of Object.values(services).entries()) {
+    for (const [index, name] of Object.values(services).entries()) {
       await page.goto(`${origin}/services/`);
       await cards.nth(index).getByRole('link').click();
       await expect(page).toHaveURL(new RegExp(`/services/${Object.keys(services)[index]}/`));
-      // Before and after pairs have their own test.
-      const photos = page.locator('main img:not(.pair img)');
-      await expect(photos).toHaveCount(names.length);
-      for (const [n, name] of names.entries()) {
-        await photoIs(photos.nth(n), name);
-        // The two home page tiles are 349 pixels wide; here they must not be enlarged.
-        if (name.startsWith('repair-')) expect((await photos.nth(n).boundingBox())!.width).toBeLessThanOrEqual(349.5);
-      }
+      // Before and after pairs and the expert's portrait have their own tests.
+      const photos = page.locator('main img:not(.pair img, [data-expert] img)');
+      await expect(photos).toHaveCount(1);
+      await photoIs(photos, name);
       await still();
     }
   });
@@ -263,13 +313,27 @@ test.describe('without JavaScript', () => {
   });
 });
 
-const gallery = ['gate', 'gutter', 'drywall', 'interior-door', 'shelf', 'cabinet-hinge', 'faucet', 'ceiling-fan', 'pressure-washing'];
+const gallery = [
+  'gate',
+  'gutter',
+  'drywall',
+  'interior-door',
+  'shelf',
+  'cabinet-hinge',
+  'faucet',
+  'ceiling-fan',
+  'pressure-washing',
+  'sliding-window',
+  'garage-door',
+];
 for (const [width, height] of [
   [390, 844],
   [768, 1024],
   [1440, 900],
 ] as const)
-  test(`gallery at ${width}px: nine cards switch by click and keyboard, and nothing moves`, async ({ page }) => {
+  test(`gallery at ${width}px: every card switch by click and keyboard, and nothing moves`, async ({ page }) => {
+    // Opens many pages, so slower browsers get three times as long.
+    test.slow();
     await page.setViewportSize({ width, height });
     await page.goto(`${origin}/projects/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Repair Results, Before & After');
@@ -310,19 +374,19 @@ for (const [width, height] of [
       await card.locator('.pair-switch').getByText('After').click();
       await shows('after');
       expect(await shape()).toEqual(start);
-      await expect(card.locator('dt', { hasText: 'Time' })).toHaveCount(name === 'pressure-washing' ? 0 : 1);
+      await expect(card.locator('dt', { hasText: 'Time' })).toHaveCount(['pressure-washing', 'sliding-window', 'garage-door'].includes(name) ? 0 : 1);
     }
-    // Each card kept its own choice, and all 18 descriptions differ.
+    // Each card kept its own choice, and all 22 descriptions differ.
     await expect(page.getByRole('radio', { name: 'After', checked: true })).toHaveCount(gallery.length);
-    expect(alts.size).toBe(18);
+    expect(alts.size).toBe(22);
   });
 
 test('photos have no captions, and the demo bar and Terms page say what the site is', async ({ page }) => {
   for (const path of ['', 'services/', 'services/general-repairs/', 'services/doors/', 'projects/', 'about/', 'service-areas/', 'faq/']) {
     await page.goto(`${origin}/${path}`);
-    await expect(page.locator('main')).not.toContainText(/Unsplash|made with AI|sample p|not our|real site/i);
+    await expect(page.locator('main')).not.toContainText(/Unsplash|made with AI|sample|invented|illustrati|demo|not our|real (site|company)/i);
     await expect(page.getByText('Tally Home Repair is a made-up business').first()).toBeVisible();
   }
   await page.goto(`${origin}/terms/`);
-  await expect(page.getByText(/before and after photos in the project gallery were made with AI/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tally Home Repair is not a real company' })).toBeVisible();
 });

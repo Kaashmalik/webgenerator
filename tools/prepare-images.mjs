@@ -3,6 +3,7 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { addBrand } from './brand-photos.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const originals = path.join(root, 'design/directions/photos');
@@ -44,10 +45,22 @@ await Promise.all(
     .filter((photo) => photo.usedBy)
     .map(async (photo) => {
       if (photo.status !== 'approved') throw new Error(`${photo.id} is ${photo.status} and cannot be used`);
-      let image = await sharp(fileOf(photo))
+      // Logos go on the whole picture, at its full size, so their places do not depend on the crop.
+      const source = photo.brand ? await addBrand(fileOf(photo), photo.brand) : fileOf(photo);
+      let image = await sharp(source)
         .extract(photo.crop ?? { left: 0, top: 0, ...(await size(photo)) })
         .png()
         .toBuffer();
+      // Evens out brightness (one number) or color (red, green, blue), so photos shown together match.
+      const gains = [photo.gain ?? []].flat();
+      if (gains.length)
+        image = await sharp(image)
+          .linear(
+            gains,
+            gains.map(() => 0),
+          )
+          .png()
+          .toBuffer();
       for (const step of photo.retouch ?? []) image = await patch(image, step);
       for (const app of photo.usedBy) {
         const folder = path.join(root, 'apps', app, 'src/assets/photos');

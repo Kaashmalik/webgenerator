@@ -3,18 +3,40 @@ import { expect, test, type Page } from '@playwright/test';
 const origin = 'http://localhost:4501';
 const pairs: Record<string, string[]> = {
   'drywall-and-painting': ['drywall'],
-  doors: ['interior-door'],
+  doors: ['interior-door', 'sliding-window'],
   'mounting-and-shelves': ['shelf'],
   'furniture-assembly': [],
   'gutters-and-outside': ['gutter', 'gate', 'pressure-washing'],
   'general-repairs': ['faucet', 'ceiling-fan', 'cabinet-hinge'],
   gutters: ['gutter'],
-  'garage-doors': [],
+  'garage-doors': ['garage-door'],
   'pressure-washing': ['pressure-washing'],
+  'drywall-repair': ['drywall'],
+  'interior-painting': [],
+  'interior-doors': ['interior-door'],
+  'sliding-doors-and-windows': ['sliding-window'],
+  'tv-mounting': [],
+  'shelves-and-pictures': ['shelf'],
+  faucets: ['faucet'],
+  'ceiling-fans': ['ceiling-fan'],
+  'cabinets-and-drawers': ['cabinet-hinge'],
+  gates: ['gate'],
+  'caulking-and-weatherstripping': [],
+  'grab-bars-and-rails': [],
+  'beds-and-wardrobes': [],
+  'desks-and-shelving-units': [],
+  'ceilings-and-cracks': [],
+  'locks-and-handles': [],
+  'curtain-rods-and-blinds': [],
+  'fence-repair': [],
+  'deck-boards': [],
+  toilets: [],
 };
 
 for (const width of [390, 1440])
   test(`each service page shows its own before and after pairs at ${width}px`, async ({ page }) => {
+    // Opens many pages, so slower browsers get three times as long.
+    test.slow();
     await page.setViewportSize({ width, height: 900 });
     for (const [id, names] of Object.entries(pairs)) {
       await page.goto(`${origin}/services/${id}/`);

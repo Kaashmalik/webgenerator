@@ -2,12 +2,17 @@
 import type { Service } from '@mtk/site-schema';
 import Button from '@mtk/ui/Button.astro';
 import Faq from '@mtk/ui/Faq.astro';
+import ExpertCard from '../../components/ExpertCard.astro';
 import CroppedPhoto from '../../components/CroppedPhoto.astro';
 import JobList from '../../components/jobs/JobList.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import BeforeAfter from '../../components/repairs/BeforeAfter.astro';
 import { projects } from '../../content/projects.ts';
+import { guides } from '../../content/guides.ts';
+import { posts } from '../../content/posts.ts';
 import { serviceDetails, serviceReferences, serviceSeo, topics, type Topic } from '../../content/services.ts';
+import Clip from '../../components/Clip.astro';
+import { clips } from '../../clips.ts';
 import Layout from '../../layouts/Layout.astro';
 import { servicePhotos } from '../../photos.ts';
 import { site } from '../../site.ts';
@@ -33,14 +38,19 @@ const pairs = (detail.pairs ?? []).map((id) => {
 });
 const lead = detail.pairFirst ? pairs[0] : undefined;
 const examples = lead ? pairs.slice(1) : pairs;
-const photos = servicePhotos[service.id];
-const main = photos?.main ?? photos?.card;
+const main = servicePhotos[service.id];
 if (!lead && !main) throw new Error(`No photo for service "${service.id}"`);
 
 const parent = 'parent' in service ? site.services.find((item) => item.id === service.parent) : undefined;
 const closer = topics.filter((item) => item.id !== service.id && item.parent === (parent?.id ?? service.id));
 const others = site.services.filter((item) => item.id !== service.id);
 const link = 'inline-flex min-h-11 items-center font-semibold underline underline-offset-4';
+const about = (item: { services: string[] }) => item.services.includes(service.id) || Boolean(parent && item.services.includes(parent.id));
+const reading = [
+  ...posts.filter((post) => post.services.includes(service.id)).map(({ id, title }) => ({ title, href: `/blog/${id}/` })),
+  ...guides.filter(about).map(({ id, title }) => ({ title, href: `/guides/${id}/` })),
+].slice(0, 4);
+const video = clips[service.id];
 const seo = serviceSeo[service.id];
 const reference = serviceReferences[service.id];
 const crumbs = [
@@ -61,56 +71,58 @@ const visitDay = [
   title={seo?.title ?? service.title}
   description={
     seo?.description ??
-    `${service.title}: what the technician can handle, what we confirm before a visit and how to ask for an estimate. Handyman demo by MTK Codex.`
+    `${service.title}: what the technician can handle, what we confirm before a visit and how to ask for an estimate. One list, one written price.`
   }
   {crumbs}
+  about={{ type: 'service', name: service.title, description: seo?.description ?? service.summary }}
 >
-  <PageIntro
-    title={detail.heading}
-    lead={detail.lead}
-    back={parent ? { label: parent.title, href: parent.href } : { label: 'All services', href: '/services/' }}
-  />
+  <PageIntro title={detail.heading} lead={detail.lead} {crumbs} overlap />
 
-  <section class="px-gutter grid items-start gap-x-[5vw] gap-y-12 bg-white py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+  <section class="px-gutter -mt-28 grid items-start gap-x-[5vw] gap-y-8 pb-16 lg:-mt-32 lg:grid-cols-[1.25fr_1fr] lg:pb-24">
     {lead ? (
       <div class="w-full max-w-xl">
         <h2 class="sr-only">Example</h2>
         <BeforeAfter id={lead.id} title={lead.title} at={lead.at} {...lead.photos} sizes="(min-width: 40rem) 576px, 92vw" />
       </div>
     ) : (
-      <div class="bg-sky relative aspect-3/2 overflow-hidden">
+      <div class="bg-sky rounded-card relative aspect-3/2 overflow-hidden">
         <CroppedPhoto photo={main!} sizes="(min-width: 80rem) 676px, (min-width: 64rem) 52vw, 92vw" priority />
       </div>
     )}
-    <div class="mt-4">
-      <JobList title="Add to your punch list" {jobs}>
+    <div>
+      {detail.write && (
+        <div class="bg-accent text-on-accent rounded-card mb-4 p-6 lg:px-8" data-write-in>
+          <h2 class="heading-sm">How to ask for this</h2>
+          <p class="mt-2">{detail.write}</p>
+          <a class="inline-flex min-h-11 items-center font-bold underline underline-offset-4" href={`${site.primaryAction.href}?about=${service.id}`}>
+            Describe it in the quote form
+          </a>
+        </div>
+      )}
+      <JobList title={detail.write ? 'Add to the same visit' : 'Add to your punch list'} {jobs}>
         <Button href={site.primaryAction.href} class="mt-4 w-full" data-list-action>
           Get a quote for this list
         </Button>
       </JobList>
+      <div class="mt-10">
+        <h2 class="heading-sm">What we confirm before the visit</h2>
+        <ul class="mt-2 max-w-prose list-disc pl-5">
+          {detail.confirm.map((item) => (
+            <li class="py-1">{item}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="px-gutter grid gap-x-[5vw] gap-y-12 py-16 md:grid-cols-2 lg:py-24">
+  <section class="px-gutter grid gap-x-[5vw] gap-y-12 bg-white py-16 md:grid-cols-2 lg:py-28">
     <div>
       <h2 class="heading-lg">What the technician can handle</h2>
       <ul class="mt-6">
         {detail.included.map((item) => (
-          <li class="border-rule border-t-2 py-3 text-lg">{item}</li>
+          <li class="border-line border-t py-3.5 text-lg">{item}</li>
         ))}
       </ul>
-      {photos?.more && (
-        <ul class="mt-6 grid max-w-[44rem] grid-cols-2 gap-3.5">
-          {photos.more.map((item) => (
-            <li class="max-w-[349px]">
-              <div class="bg-sky relative aspect-4/3 overflow-hidden rounded">
-                <CroppedPhoto photo={item} sizes="(min-width: 48rem) 300px, 45vw" />
-              </div>
-              <p class="pt-2 font-semibold">{item.label}</p>
-            </li>
-          ))}
-        </ul>
-      )}
       {closer.length > 0 && (
         <div class="mt-8">
           <h3 class="heading-sm">{parent ? 'Also in this service' : 'More about'}</h3>
@@ -127,14 +139,7 @@ const visitDay = [
       )}
     </div>
     <div class="grid content-start gap-8">
-      <div>
-        <h2 class="heading-sm">What we confirm before the visit</h2>
-        <ul class="mt-2 max-w-prose list-disc pl-5">
-          {detail.confirm.map((item) => (
-            <li class="py-1">{item}</li>
-          ))}
-        </ul>
-      </div>
+      <ExpertCard service={service.id} />
       <div>
         <h2 class="heading-sm">What we leave to others</h2>
         <p class="mt-2 max-w-prose">{detail.notThis}</p>
@@ -182,13 +187,13 @@ const visitDay = [
     </section>
   )}
 
-  <section class="px-gutter bg-sky py-16 lg:py-24" aria-labelledby="visit-day">
+  <section class="ground bg-ground px-gutter py-16 text-white lg:py-28" aria-labelledby="visit-day">
     <h2 id="visit-day" class="heading-lg">
       What happens on the day
     </h2>
     <ol class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
       {visitDay.map((step, index) => (
-        <li class="border-rule border-t-2 pt-4">
+        <li class="border-t border-white/30 pt-4">
           <p class="text-2xl leading-tight font-black [font-stretch:122%]" aria-hidden="true">
             {index + 1}
           </p>
@@ -198,6 +203,13 @@ const visitDay = [
       ))}
     </ol>
   </section>
+
+  {video && (
+    <section class="px-gutter bg-white py-16 lg:py-28">
+      <h2 class="heading-lg mb-8">{video.title}</h2>
+      <Clip {...video} />
+    </section>
+  )}
 
   {examples.length > 0 && (
     <section class="px-gutter bg-white py-16 lg:py-24">
@@ -216,7 +228,11 @@ const visitDay = [
     <div>
       <h2 class="heading-lg">How to request an estimate</h2>
       <ol class="mt-6 list-decimal space-y-3 pl-6 text-lg">
-        <li>Tick the jobs you need above. Add others from any page.</li>
+        <li>
+          {detail.write
+            ? 'Press “Describe it in the quote form”. The note starts with the name of the job, and lists what helps us price it.'
+            : 'Tick the jobs you need above. Add others from any page.'}
+        </li>
         <li>Open the quote form, then add your ZIP code and the details listed under “What we confirm before the visit”.</li>
         <li>We confirm what fits in one visit and what needs a look first.</li>
       </ol>
@@ -228,6 +244,20 @@ const visitDay = [
           Check where we work
         </a>
       </p>
+      {reading.length > 0 && (
+        <nav aria-label="Reading for this job" class="mt-10">
+          <h2 class="heading-sm">Read before you book</h2>
+          <ul>
+            {reading.map((item) => (
+              <li>
+                <a class={link} href={item.href}>
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
     <div>
       <h2 class="heading-sm mb-4">Questions</h2>
@@ -235,7 +265,7 @@ const visitDay = [
     </div>
   </section>
 
-  <nav aria-label="Other services" class="bg-strong text-on-strong px-gutter py-14">
+  <nav aria-label="Other services" class="bg-sky px-gutter py-14">
     <h2 class="heading-sm">Add something else while we are there</h2>
     <ul class="mt-4 flex flex-wrap gap-x-8">
       {others.map((item) => (

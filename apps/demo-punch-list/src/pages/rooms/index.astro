@@ -1,0 +1,26 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import HouseMap from '../../components/HouseMap.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site.ts';
+
+const crumbs = [{ name: 'Room by room', path: '/rooms/' }];
+---
+
+<Layout
+  title="Home Repairs, Room by Room"
+  description="Browse handyman repairs by room: kitchen, bathroom, bedroom, living room, garage and outside, with the signs to look for."
+  {crumbs}
+>
+  <PageIntro title="Which room is bothering you?" lead="Open a room to see the usual faults, what causes them and what to add to your list." {crumbs} />
+  <section class="px-gutter bg-white py-16 lg:py-24">
+    <h2 class="sr-only">All rooms</h2>
+    <div class="mx-auto max-w-5xl">
+      <HouseMap />
+    </div>
+  </section>
+  <CtaBand title="More than one room?" action={site.primaryAction}>
+    <p>Put it all on one list. One visit, one written price.</p>
+  </CtaBand>
+</Layout>

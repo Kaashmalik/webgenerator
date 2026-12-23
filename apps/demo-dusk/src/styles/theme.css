@@ -2,9 +2,19 @@
 @import '@fontsource-variable/jost/wght.css';
 @source '../../../../packages/ui/src';
 
+/* Arial, resized to take the space of the web font, so nothing moves when the real font arrives. Measured. */
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial');
+  size-adjust: 96.32%;
+  ascent-override: 111.09%;
+  descent-override: 39.45%;
+  line-gap-override: 0%;
+}
+
 /* Dusk: night blue, lamplight and a page that runs from sunset to sunrise. Light lettering, round controls. */
 @theme {
-  --font-body: 'Jost Variable', Futura, system-ui, sans-serif;
+  --font-body: 'Jost Variable', 'Jost Fallback', Futura, system-ui, sans-serif;
   --color-page: #10183a;
   --color-surface: #1c2654;
   --color-ink: #dfe5fb;

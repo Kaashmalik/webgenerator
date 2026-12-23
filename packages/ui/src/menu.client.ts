@@ -1,5 +1,5 @@
 // Small comforts on top of the native disclosure: Escape, choosing a link, and tapping elsewhere all close it.
-for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-menu]')) {
+for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-menu], [data-menu-panel]')) {
   const close = () => (menu.open = false);
   menu.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !menu.open) return;

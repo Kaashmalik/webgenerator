@@ -1,0 +1,87 @@
+---
+import Button from '@mtk/ui/Button.astro';
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import JobList from '../../components/jobs/JobList.astro';
+import LinkList from '../../components/LinkList.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { audiences, type Audience } from '../../content/audiences.ts';
+import { jobsById, serviceById } from '../../content/index.ts';
+import Layout from '../../layouts/Layout.astro';
+import { pagePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return audiences.map((audience) => ({ params: { audience: audience.id }, props: { audience } }));
+}
+interface Props {
+  audience: Audience;
+}
+const { audience } = Astro.props;
+const crumbs = [
+  { name: 'Who we help', path: '/for/' },
+  { name: audience.name, path: `/for/${audience.id}/` },
+];
+const others = audiences.filter((item) => item !== audience).map(({ id, name }) => ({ title: name, href: `/for/${id}/` }));
+---
+
+<Layout {...audience.seo} {crumbs}>
+  <PageIntro title={audience.heading} lead={audience.lead} {crumbs} overlap />
+  <section class="px-gutter -mt-28 grid items-start gap-x-[5vw] gap-y-8 pb-16 lg:-mt-32 lg:grid-cols-[1.25fr_1fr] lg:pb-24">
+    <div class="bg-sky rounded-card relative aspect-3/2 overflow-hidden">
+      <CroppedPhoto photo={pagePhotos[audience.photo]} sizes="(min-width: 80rem) 676px, (min-width: 64rem) 52vw, 92vw" priority />
+    </div>
+    <JobList title="Start your list" jobs={jobsById(audience.jobs)}>
+      <Button href={site.primaryAction.href} class="mt-4 w-full" data-list-action>
+        Get a quote for this list
+      </Button>
+    </JobList>
+  </section>
+
+  <section class="px-gutter grid gap-x-[5vw] gap-y-12 bg-white py-16 lg:grid-cols-[1fr_1.4fr] lg:py-24">
+    <div>
+      <h2 class="heading-lg">How it works for you</h2>
+      <ol class="mt-6 list-decimal space-y-5 pl-6 text-lg">
+        {audience.steps.map((step) => (
+          <li>
+            <strong>{step.title}.</strong> {step.text}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div>
+      <h2 class="heading-sm">What to look at first</h2>
+      <ul class="mt-3">
+        {audience.look.map((item) => (
+          <li class="border-line border-t py-5">
+            <h3 class="text-xl font-bold">{item.title}</h3>
+            <p class="mt-1 max-w-prose">{item.text}</p>
+            <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={serviceById(item.service).href}>
+              {serviceById(item.service).title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ground bg-ground px-gutter py-16 text-white lg:py-24">
+    <h2 class="heading-lg">{audience.know.title}</h2>
+    <p class="mt-5 max-w-2xl text-xl">{audience.know.text}</p>
+  </section>
+
+  <section class="px-gutter grid gap-x-[5vw] gap-y-12 bg-white py-16 md:grid-cols-2 lg:py-24">
+    <div>
+      <h2 class="heading-sm mb-4">Questions</h2>
+      <Faq items={audience.faqs} />
+    </div>
+    <div class="grid content-start gap-12">
+      <LinkList title="Worth reading" links={audience.reading} />
+      <LinkList title="Also for" links={others} />
+    </div>
+  </section>
+  <CtaBand title="Send your list" action={site.primaryAction}>
+    <p>Tell us what, where and when. We reply with one written price.</p>
+  </CtaBand>
+</Layout>

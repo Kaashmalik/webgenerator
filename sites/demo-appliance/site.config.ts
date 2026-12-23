@@ -8,8 +8,8 @@ export default {
     brand: 'Goodhum Appliance Repair',
     trade: 'appliance-repair',
     origin: 'https://appliance-demo.mtkcodex.tech',
-    title: 'Goodhum: appliance repair website demo',
-    description: 'A demo appliance repair website by MTK Codex. Pick the appliance and the fault, see what to check for free, then ask for a quote.',
+    title: 'Goodhum: appliance repair',
+    description: 'Appliance repair that starts with a free check. Pick the appliance and the fault, see what to check for free, then ask for a quote.',
     phone: { display: '555-0142', e164: '+15555550142' },
     faqs: [
       {
@@ -74,7 +74,7 @@ export default {
     services: { title: 'Six machines, one repair shop', lead: 'Pick yours to see the common faults, what to check yourself and what a repair visit covers.' },
     areas: {
       title: 'Which day are we near you?',
-      lead: 'Visits are grouped by side of town, so the van carries the right parts. This is a sample week in a made-up town.',
+      lead: 'Visits are grouped by side of town, so the van carries the right parts.',
       zones: [
         { name: 'North', when: 'Monday and Thursday', text: 'Laundry rooms and basements. We ask about the stairs before we come.' },
         { name: 'Center', when: 'Tuesday and Friday', text: 'Apartments and small kitchens. Tell us about parking and the building’s rules.' },
@@ -128,7 +128,7 @@ export default {
         },
       ],
     },
-    estimate: { title: 'Tell us what it’s doing', lead: 'Tick every fault you’ve noticed. A real repair shop would reply with a visit price and a time.' },
+    estimate: { title: 'Tell us what it’s doing', lead: 'Tick every fault you’ve noticed. We reply with a visit price and a time.' },
   },
   hours: ['Monday to Friday, 8 am to 6 pm', 'Saturday, 9 am to 1 pm'],
   units: [

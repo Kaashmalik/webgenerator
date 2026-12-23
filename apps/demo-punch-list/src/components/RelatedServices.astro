@@ -1,0 +1,23 @@
+---
+import { serviceById } from '../content/index.ts';
+
+interface Props {
+  ids: readonly string[];
+  title: string;
+}
+const { ids, title } = Astro.props;
+---
+
+<nav aria-label={title}>
+  <h2 class="heading-sm">{title}</h2>
+  <ul class="border-line mt-3 border-b">
+    {ids.map(serviceById).map((service) => (
+      <li class="border-line border-t">
+        <a href={service.href} class="block py-3 underline-offset-4 hover:underline">
+          <strong class="block text-lg font-semibold">{service.title}</strong>
+          {service.summary}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

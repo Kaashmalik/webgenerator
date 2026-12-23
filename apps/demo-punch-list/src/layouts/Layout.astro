@@ -1,8 +1,14 @@
 ---
 import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import type { Crumb } from '@mtk/seo';
+import type { About, Crumb } from '@mtk/seo';
 import BaseLayout from '@mtk/ui/BaseLayout.astro';
 import SiteHeader from '@mtk/ui/SiteHeader.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import TallyBrand from '../components/TallyBrand.astro';
+import { audiences } from '../content/audiences.ts';
+import { rooms } from '../content/rooms.ts';
+import { topics } from '../content/services.ts';
+import { readyLists } from '../content/lists.ts';
 import { site } from '../site.ts';
 import '../styles/theme.css';
 
@@ -11,54 +17,119 @@ interface Props {
   description?: string;
   noindex?: boolean;
   crumbs?: Crumb[];
+  about?: About;
 }
-const [name, ...rest] = site.brand.split(' ');
-const trade = rest.join(' ');
+const menu = site.services.map((service) => ({ service, jobs: topics.filter((topic) => topic.parent === service.id) }));
+const columns = [
+  { title: 'Services', links: site.services.map(({ title, href }) => ({ label: title, href })) },
+  {
+    title: 'Made for you',
+    links: [
+      ...readyLists.map(({ id, title }) => ({ label: title, href: `/lists/${id}/` })),
+      ...audiences.map(({ id, name }) => ({ label: name, href: `/for/${id}/` })),
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Team', href: '/team/' },
+      { label: 'How it works', href: '/how-it-works/' },
+      { label: 'Pricing', href: '/pricing/' },
+      { label: 'Room by room', href: '/rooms/' },
+      { label: 'Contact', href: '/contact/' },
+      ...site.navigation.filter((item) => item.href !== '/services/'),
+    ],
+  },
+];
 ---
 
-<BaseLayout {site} themeColor="#143d33" {...Astro.props}>
+<BaseLayout {site} themeColor="#0f342b" {...Astro.props}>
   <link slot="head" rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
-  <div slot="header" class="bg-sky">
-    <SiteHeader {site}>
-      <img src="/favicon.svg" alt="" width="28" height="28" />
-      {/* One line: the short name carries the brand in heavy wide type, the trade follows lighter and narrower, so it fits beside the menu at 360px. */}
-      <span class="whitespace-nowrap leading-none">
-        <span class="text-xl font-black [font-stretch:122%] sm:text-2xl">{name}</span>
-        {trade && <span class="text-[0.95rem] font-semibold sm:text-base"> {trade}</span>}
-      </span>
+  <div slot="header" class="ground bg-ground relative z-20 text-white">
+    <SiteHeader {site} tone="accent">
+      <TallyBrand compactOnPhones />
+      <div slot="panel" class="grid grid-cols-[1.9fr_1fr] gap-10">
+        <ul class="grid grid-cols-3 gap-x-8 gap-y-7">
+          {menu.map(({ service, jobs }) => (
+            <li>
+              <a href={service.href} class="flex min-h-11 items-center gap-3 font-bold underline-offset-4 hover:underline">
+                <Icon name={service.id as IconName} size={30} />
+                {service.title}
+              </a>
+              <ul>
+                {jobs.map((job) => (
+                  <li>
+                    <a href={job.href} class="flex min-h-8 items-center pl-[2.65rem] underline-offset-4 hover:underline">
+                      {job.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <div class="border-line border-l pl-10">
+          <p class="flex min-h-11 items-center font-bold">Room by room</p>
+          <ul class="grid grid-cols-2 gap-x-4">
+            {rooms.map((room) => (
+              <li>
+                <a href={`/rooms/${room.id}/`} class="flex min-h-11 items-center gap-2.5 underline-offset-4 hover:underline">
+                  <Icon name={room.id} size={24} />
+                  {room.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="border-line mt-4 flex min-h-11 items-center border-t pt-4 font-bold">Ready-made lists</p>
+          <ul class="grid grid-cols-2 gap-x-4">
+            {readyLists.map((list) => (
+              <li>
+                <a href={`/lists/${list.id}/`} class="flex min-h-11 items-center underline-offset-4 hover:underline">
+                  {list.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="border-line mt-4 flex min-h-11 items-center border-t pt-4 font-bold">Who we help</p>
+          <ul>
+            {audiences.map((audience) => (
+              <li>
+                <a href={`/for/${audience.id}/`} class="flex min-h-11 items-center underline-offset-4 hover:underline">
+                  {audience.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/team/" class="border-line mt-4 flex min-h-11 items-center border-t pt-4 font-bold underline-offset-4 hover:underline">
+            Meet the team
+          </a>
+        </div>
+      </div>
     </SiteHeader>
   </div>
   <slot />
-  <div slot="footer" class="mb-6 grid gap-x-10 gap-y-6 sm:grid-cols-3">
-    <div>
-      <h2 class="font-bold">Services</h2>
-      <ul>
-        {site.services.map((service) => (
-          <li>
-            <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={service.href}>
-              {service.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div>
-      <h2 class="font-bold">Company</h2>
-      <ul>
-        {site.navigation
-          .filter((item) => item.href !== '/services/')
-          .map((item) => (
+  <a slot="footer-brand" href="/" aria-label={`${site.brand}, home`}>
+    <TallyBrand class="text-[clamp(2.6rem,5.4vw,4.2rem)]" />
+  </a>
+  <div slot="footer" class="grid gap-x-10 gap-y-10 min-[22rem]:grid-cols-2 lg:grid-cols-4">
+    {columns.map((column) => (
+      <div>
+        <h2 class="font-bold">{column.title}</h2>
+        <ul class="mt-1">
+          {column.links.map((item) => (
             <li>
               <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={item.href}>
                 {item.label}
               </a>
             </li>
           ))}
-      </ul>
-    </div>
+        </ul>
+      </div>
+    ))}
     <div>
       <h2 class="font-bold">Hours</h2>
-      <p class="mt-2">Monday to Friday, 8 am to 6 pm</p>
+      <p class="mt-3">Monday to Friday, 8 am to 6 pm</p>
       <p>Saturday, 9 am to 2 pm</p>
       <p class="mt-3">Quotes answered within one working day.</p>
     </div>

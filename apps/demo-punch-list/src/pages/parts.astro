@@ -7,6 +7,7 @@ import Photo from '@mtk/ui/Photo.astro';
 import QuoteForm from '@mtk/ui/QuoteForm.astro';
 import ServiceCard from '@mtk/ui/ServiceCard.astro';
 import photo from '../assets/photos/workshop-measuring-board.jpg';
+import TallyBrand from '../components/TallyBrand.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../site.ts';
 
@@ -21,6 +22,17 @@ if (!service) throw new Error('A site needs at least one service');
       <h2 class="heading-lg">Large heading</h2>
       <h3 class="heading-sm">Small heading</h3>
       <p class="max-w-prose">Body text at its normal size and line length, long enough to wrap on a phone.</p>
+    </section>
+    <section>
+      <h2 class="heading-sm mb-4">Logo</h2>
+      <div class="flex flex-wrap gap-4">
+        <div class="bg-surface p-6" data-logo="green">
+          <TallyBrand tone="green" />
+        </div>
+        <div class="bg-ground p-6" data-logo="cream">
+          <TallyBrand />
+        </div>
+      </div>
     </section>
     <section>
       <h2 class="heading-sm mb-4">Buttons</h2>

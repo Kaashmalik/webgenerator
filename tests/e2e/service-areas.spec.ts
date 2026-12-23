@@ -8,7 +8,7 @@ for (const [width, height] of [
   [768, 1024],
   [1440, 900],
 ] as const)
-  test(`service areas at ${width}px: the visit first, then three zones, and the button leads to the list`, async ({ page }) => {
+  test(`service areas at ${width}px: the visit first, then six cities, and the button leads to the list`, async ({ page, browserName }) => {
     await page.setViewportSize({ width, height });
     await page.addInitScript(() => {
       const shifts = ((window as unknown as { shifts: number[] }).shifts = []) as number[];
@@ -27,13 +27,13 @@ for (const [width, height] of [
     if (width >= 1024) expect(picture!.x).toBeGreaterThan(title!.x + title!.width);
     else expect(picture!.y).toBeGreaterThan(action!.y + action!.height);
 
-    const coverage = page.getByRole('heading', { name: 'Where We Work' });
-    // "Compact" means the coverage starts within about one and a quarter screens.
+    const coverage = page.getByRole('heading', { name: 'Pick your city' });
+    // "Compact" means the cities start within about one and a quarter screens.
     expect((await coverage.boundingBox())!.y).toBeLessThan(height * 1.25);
-    const zones = page.locator('main li').filter({ has: page.locator('h3') });
-    await expect(zones.locator('h3')).toHaveText(['Close by', 'Across town', 'Further out']);
-    await expect(zones.locator('h3 + p')).toHaveText(['Up to 15 minutes', 'More than 15, up to 30 minutes', 'More than 30, up to 45 minutes']);
-    await expect(page.getByText('Sample coverage, shown by driving time')).toBeVisible();
+    await expect(page.locator('[data-areas] h3')).toHaveText(['Frisco', 'Plano', 'McKinney', 'Garland', 'Mansfield', 'Fort Worth']);
+    await expect(page.locator('[data-coverage-note]')).toContainText('We confirm the visit before you book');
+    // No travel times: nothing about them is confirmed.
+    await expect(page.locator('main')).not.toContainText(/\d+ minutes/);
     await expect(page.locator('main svg')).toHaveCount(0);
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -42,8 +42,11 @@ for (const [width, height] of [
 
     // By keyboard: the button shows focus, and the next Tab after the jump is the first job.
     await button.focus();
-    await page.keyboard.press('Shift+Tab');
-    await page.keyboard.press('Tab');
+    // Like Safari's default setting, WebKit's Tab key skips links. There the link keeps the focus it was given.
+    if (browserName !== 'webkit') {
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+    }
     await expect(button).toBeFocused();
     expect(await button.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
     await page.keyboard.press('Enter');

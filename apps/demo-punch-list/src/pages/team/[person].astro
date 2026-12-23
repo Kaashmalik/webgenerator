@@ -1,0 +1,102 @@
+---
+import Button from '@mtk/ui/Button.astro';
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import JobList from '../../components/jobs/JobList.astro';
+import LinkList from '../../components/LinkList.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import TeamTiles from '../../components/TeamTiles.astro';
+import { jobsById } from '../../content/index.ts';
+import { posts } from '../../content/posts.ts';
+import { topics } from '../../content/services.ts';
+import { firstName, team, type Person } from '../../content/team.ts';
+import Layout from '../../layouts/Layout.astro';
+import { pagePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return team.map((person) => ({ params: { person: person.id }, props: { person } }));
+}
+interface Props {
+  person: Person;
+}
+const { person } = Astro.props;
+const first = firstName(person);
+const crumbs = [
+  { name: 'Team', path: '/team/' },
+  { name: person.name, path: `/team/${person.id}/` },
+];
+const services = [person.fields[0], ...topics.filter((topic) => topic.parent === person.fields[0]).map((topic) => topic.id)];
+const written = posts.filter((post) => post.author === person.id).map(({ id, title }) => ({ title, href: `/blog/${id}/` }));
+---
+
+<Layout {...person.seo} {crumbs}>
+  <PageIntro title={person.name} lead={person.lead} {crumbs} overlap />
+  <section class="px-gutter -mt-28 grid items-start gap-x-[5vw] gap-y-8 pb-16 lg:-mt-32 lg:grid-cols-[1fr_1.25fr] lg:pb-24">
+    <div>
+      <div class="rounded-card bg-line relative aspect-4/5 overflow-hidden">
+        <CroppedPhoto photo={pagePhotos[person.portrait]} sizes="(min-width: 80rem) 540px, (min-width: 64rem) 41vw, 92vw" priority />
+      </div>
+    </div>
+    <div>
+      <JobList title={`Jobs ${first} takes on`} jobs={jobsById(person.jobs)}>
+        <Button href={site.primaryAction.href} class="mt-4 w-full" data-list-action>
+          Get a quote for this list
+        </Button>
+      </JobList>
+      <p class="mt-4 max-w-prose">The list decides who comes, so you do not book a named person.</p>
+    </div>
+  </section>
+
+  <section class="ground bg-ground grid text-white lg:grid-cols-2">
+    <div class="relative aspect-4/3 lg:aspect-auto lg:min-h-[42rem]">
+      <CroppedPhoto photo={pagePhotos[person.work]} sizes="(min-width: 64rem) 50vw, 100vw" />
+    </div>
+    <div class="px-[clamp(1.1rem,6vw,6rem)] py-16 lg:self-center lg:py-24">
+      <h2 class="heading-lg max-w-[11em]">How {first} works</h2>
+      <ol class="mt-8 max-w-xl">
+        {person.approach.map((step) => (
+          <li class="border-t border-white/25 py-5">
+            <h3 class="text-xl font-bold">{step.title}</h3>
+            <p class="mt-1">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="px-gutter grid gap-x-[5vw] gap-y-12 bg-white py-16 md:grid-cols-2 lg:py-24">
+    <div class="grid content-start gap-12">
+      <RelatedServices ids={services} title={`What ${first} can help with`} />
+      {written.length > 0 && <LinkList title="From the blog" links={written} />}
+    </div>
+    <div class="grid content-start gap-12">
+      <div>
+        <h2 class="heading-sm">In the tool bag</h2>
+        <ul class="mt-2 list-disc pl-5">
+          {person.tools.map((tool) => (
+            <li class="py-1">{tool}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="bg-sky rounded-card p-6">
+        <h2 class="heading-sm">{person.tip.title}</h2>
+        <p class="mt-2 max-w-prose">{person.tip.text}</p>
+      </div>
+      <div>
+        <h2 class="heading-sm mb-4">Questions</h2>
+        <Faq items={person.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="px-gutter py-16 lg:py-24">
+    <h2 class="heading-lg mb-10">The rest of the team</h2>
+    <TeamTiles people={team.filter((item) => item !== person)} compact />
+  </section>
+  <CtaBand title="What is on your list?" action={site.primaryAction}>
+    <p>Mix any jobs you like. We reply with one written price.</p>
+  </CtaBand>
+</Layout>

@@ -1,41 +1,84 @@
 ---
 import CtaBand from '@mtk/ui/CtaBand.astro';
-import ServiceCard from '@mtk/ui/ServiceCard.astro';
-import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import type { IconName } from '../../components/Icon.astro';
+import Filter from '../../components/Filter.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import ServiceTile from '../../components/ServiceTile.astro';
 import Layout from '../../layouts/Layout.astro';
-import { topics } from '../../content/services.ts';
+import { serviceDetails, topics, type Topic } from '../../content/services.ts';
 import { servicePhotos } from '../../photos.ts';
 import { site } from '../../site.ts';
+
+/** What people type when they do not know the name of the repair. */
+const said: Record<string, string> = {
+  gutters: 'leaves overflow sagging leaking rain',
+  'garage-doors': "won't open wont close noisy stuck crooked",
+  'pressure-washing': 'dirty green moss algae stained driveway',
+  'drywall-repair': 'hole crack dent doorknob nail pop wall',
+  'interior-doors': "won't close wont latch sticks stuck squeak rubs swings",
+  'sliding-doors-and-windows': "won't slide wont close stuck hard to open draft",
+  'tv-mounting': 'television bracket wall',
+  'shelves-and-pictures': 'crooked fell hang mirror frame',
+  faucets: 'drip dripping leak leaking tap',
+  'ceiling-fans': 'wobble noisy dead light not spinning',
+  'cabinets-and-drawers': "won't close hinge loose drawer stuck",
+  gates: 'leaning sagging latch drags',
+  'caulking-and-weatherstripping': 'draft gap cold air bug mold',
+  'ceilings-and-cracks': 'crack stain water mark',
+  'locks-and-handles': "key stiff loose knob won't lock wont lock",
+  'fence-repair': 'leaning rotten post board blown down',
+  'deck-boards': 'rotten splinter loose board',
+  toilets: 'running hissing leak rocks flush',
+  'floor-repairs': 'squeak creak loose board gap',
+  'stairs-and-railings': 'wobbly squeak loose rail banister',
+  'window-screens': 'torn hole bugs mosquito',
+  'tile-and-grout': 'cracked loose moldy black grout',
+};
+const wordsFor = (topic: Topic) => {
+  const detail = serviceDetails[topic.id]!;
+  return [topic.title, topic.summary, detail.heading, ...detail.included, said[topic.id] ?? ''].join(' ').toLowerCase().replaceAll('’', "'");
+};
+const crumbs = [{ name: 'Services', path: '/services/' }];
 ---
 
 <Layout
   title="Handyman services"
-  description="Six kinds of handyman work in one visit: drywall, doors, mounting, furniture, gutters and general repairs. Demo website by MTK Codex."
+  description="Six kinds of handyman work in one visit: drywall, doors, mounting, furniture, gutters and general repairs. One written price."
+  {crumbs}
 >
-  <PageIntro title="Six kinds of work, one visit" lead="Mix them freely. A shelf, a sticking door and a gutter can all go on the same list." />
+  <PageIntro title="Six kinds of work, one visit" lead="Mix them freely. A shelf, a sticking door and a gutter can all go on the same list." {crumbs} />
   <section class="px-gutter py-16 lg:py-24">
     <h2 class="sr-only">Services</h2>
-    <ul class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {site.services.map((service) => (
-        <ServiceCard {service} class="aspect-4/3">
-          <CroppedPhoto photo={servicePhotos[service.id]!.card} sizes="(min-width: 80rem) 418px, (min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw" />
-        </ServiceCard>
+        <ServiceTile title={service.title} text={service.summary} href={service.href} photo={servicePhotos[service.id]!} icon={service.id as IconName} />
       ))}
     </ul>
-    <h2 class="heading-lg mt-16">A closer look</h2>
-    <ul class="mt-6 grid gap-x-8 lg:grid-cols-3">
+  </section>
+  <section class="px-gutter bg-white py-16 lg:py-24">
+    <h2 class="heading-lg">Find your repair</h2>
+    <p class="mt-4 mb-8 max-w-2xl text-lg">Type what you see, such as “drip”, “squeak” or “won’t close”.</p>
+    <Filter topics={site.services.map((service) => service.title)} noun="job" legend="Kind of work" placeholder="What is wrong?" />
+    <ul class="grid gap-x-12 lg:grid-cols-2" data-filtered>
       {topics.map((topic) => (
-        <li class="border-rule border-t-2 py-4">
-          <h3 class="heading-sm">
-            <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={topic.href}>
-              {topic.title}
-            </a>
-          </h3>
+        <li
+          class="border-line relative border-t py-4"
+          data-topic={site.services.find((service) => service.id === topic.parent)!.title}
+          data-words={wordsFor(topic)}
+        >
+          <a href={topic.href} class="block min-h-8 text-lg font-semibold underline-offset-4 hover:underline after:absolute after:inset-0">
+            {topic.title}
+          </a>
           <p>{topic.summary}</p>
         </li>
       ))}
     </ul>
+    <p class="mt-8 text-lg">
+      Not here?{' '}
+      <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={site.primaryAction.href}>
+        Describe it in your own words
+      </a>
+    </p>
   </section>
   <CtaBand title="Not sure where it fits?" action={site.primaryAction}>
     <p>Describe it in your own words and we sort out the rest.</p>

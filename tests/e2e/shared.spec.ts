@@ -11,6 +11,26 @@ const sites = { 'Tally Home Repair': 'http://localhost:4501', Dusk: 'http://loca
 /** The page used for a second full pass: every shared part on one page, where a site has one. */
 const second = { 'Tally Home Repair': '/parts/', Dusk: '/parts/', Goodhum: '/services/washer/' };
 const widths = [360, 768, 1280, 1920];
+/** Pages whose controls are measured: the home page everywhere, and on Tally one of each kind. */
+const tapPages = {
+  'Tally Home Repair': [
+    '',
+    'about/',
+    'services/',
+    'services/toilets/',
+    'for/landlords/',
+    'contact/',
+    'estimate/?about=toilets&jobs=faucet',
+    'team/',
+    'team/maya-torres/',
+    'service-areas/',
+    'service-areas/plano/',
+    'blog/',
+    'blog/stop-a-running-toilet/',
+  ],
+  Dusk: [''],
+  Goodhum: [''],
+};
 
 for (const [name, origin] of Object.entries(sites))
   test.describe(name, () => {
@@ -72,23 +92,25 @@ for (const [name, origin] of Object.entries(sites))
 
     test('controls are at least 44px on a phone', async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 740 });
-      await page.goto(`${origin}/`);
-      const small = await page.evaluate(() =>
-        [
-          ...document.querySelectorAll<HTMLElement>(
-            'header a, header summary, main a, button, input, textarea, main summary, [data-spot], [data-mobile-bar] a, footer a',
-          ),
-        ]
-          .filter((el) => el.checkVisibility())
-          .map((el) => {
-            // A checkbox is as big as the label around it, and a card link as big as its card.
-            const target = el.closest('label') ?? (el.matches('li a') ? el.closest('li')! : el);
-            const { width, height } = target.getBoundingClientRect();
-            return { name: el.textContent?.trim() || el.id, width, height };
-          })
-          .filter(({ width, height }) => width < 43.5 || height < 43.5),
-      );
-      expect(small).toEqual([]);
+      for (const path of tapPages[name as keyof typeof tapPages]) {
+        await page.goto(`${origin}/${path}`);
+        const small = await page.evaluate(() =>
+          [
+            ...document.querySelectorAll<HTMLElement>(
+              'header a, header summary, main a, button, input, textarea, main summary, [data-spot], [data-mobile-bar] a, footer a',
+            ),
+          ]
+            .filter((el) => el.checkVisibility())
+            .map((el) => {
+              // A checkbox is as big as the label around it, and a card link as big as its card.
+              const target = el.closest('label') ?? (el.matches('li a') ? el.closest('li')! : el);
+              const { width, height } = target.getBoundingClientRect();
+              return { name: el.textContent?.trim() || el.id, width, height };
+            })
+            .filter(({ width, height }) => width < 43.5 || height < 43.5),
+        );
+        expect(small, path).toEqual([]);
+      }
     });
 
     test('nothing moves when the visitor asks for less motion', async ({ page }) => {
@@ -147,6 +169,81 @@ const pages = {
     'services/gutters',
     'services/garage-doors',
     'services/pressure-washing',
+    'services/drywall-repair',
+    'services/interior-painting',
+    'services/interior-doors',
+    'services/sliding-doors-and-windows',
+    'services/tv-mounting',
+    'services/shelves-and-pictures',
+    'services/faucets',
+    'services/ceiling-fans',
+    'services/cabinets-and-drawers',
+    'services/gates',
+    'services/caulking-and-weatherstripping',
+    'services/grab-bars-and-rails',
+    'services/beds-and-wardrobes',
+    'services/desks-and-shelving-units',
+    'services/ceilings-and-cracks',
+    'services/locks-and-handles',
+    'services/curtain-rods-and-blinds',
+    'services/fence-repair',
+    'services/deck-boards',
+    'services/toilets',
+    'team',
+    'team/daniel-mercer',
+    'team/maya-torres',
+    'team/owen-blake',
+    'team/priya-nair',
+    'team/marcus-reed',
+    'team/elena-rossi',
+    'service-areas/frisco',
+    'service-areas/plano',
+    'service-areas/mckinney',
+    'service-areas/garland',
+    'service-areas/mansfield',
+    'service-areas/fort-worth',
+    'blog',
+    'blog/stop-a-running-toilet',
+    'blog/why-doors-stick-in-clay-soil',
+    'blog/fix-a-loose-handrail',
+    'blog/find-a-wall-stud',
+    'blog/hang-curtains-level',
+    'blog/get-ready-for-a-hard-freeze',
+    'blog/gutters-before-storm-season',
+    'blog/seal-doors-against-summer-heat',
+    'blog/repair-or-replace-a-door',
+    'blog/half-day-or-full-day',
+    'blog/what-to-fix-before-an-appraisal',
+    'blog/questions-to-ask-a-handyman',
+    'rooms',
+    'rooms/kitchen',
+    'rooms/bathroom',
+    'rooms/living-room',
+    'rooms/bedroom',
+    'rooms/garage',
+    'rooms/outside',
+    'guides/what-does-a-handyman-cost',
+    'guides/can-a-handyman-fix-drywall',
+    'guides/how-high-to-mount-a-tv',
+    'guides/clogged-downspout',
+    'guides/pressure-washing-by-surface',
+    'guides/caulk-or-weatherstripping',
+    'how-it-works',
+    'pricing',
+    'guides',
+    'guides/what-fits-in-a-half-day',
+    'guides/handyman-or-licensed-trade',
+    'guides/write-a-punch-list',
+    'guides/why-doors-stick',
+    'guides/which-wall-anchor',
+    'guides/find-your-water-shutoff',
+    'guides/home-maintenance-by-season',
+    'guides/before-the-technician-arrives',
+    'lists',
+    'lists/before-you-sell',
+    'lists/moving-in',
+    'lists/rental-turnover',
+    'lists/before-winter',
     'projects',
     'service-areas',
     'about',

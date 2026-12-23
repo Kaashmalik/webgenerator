@@ -9,12 +9,20 @@
     /* Room for the fixed action bar on phones. */
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
-  main:focus {
-    outline: none;
-  }
-  :focus-visible {
+  /* "html" makes this stronger than Tailwind's reset for Firefox, which would put the browser's own outline back. */
+  html :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
+  }
+  html main:focus {
+    outline: none;
+  }
+  /* Safari does not call a radio button "focus-visible" when the arrow keys reach it. Only Safari knows this property. */
+  @supports (hanging-punctuation: first) {
+    label:has(> input[type='radio']:focus) {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 3px;
+    }
   }
   @media (width >= 64rem) {
     body {

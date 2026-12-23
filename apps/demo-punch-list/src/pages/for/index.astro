@@ -1,0 +1,40 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import CroppedPhoto from '../../components/CroppedPhoto.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { audiences } from '../../content/audiences.ts';
+import Layout from '../../layouts/Layout.astro';
+import { pagePhotos } from '../../photos.ts';
+import { site } from '../../site.ts';
+
+const crumbs = [{ name: 'Who we help', path: '/for/' }];
+---
+
+<Layout
+  title="Who We Help"
+  description="Small repairs planned around the way you live or work: landlords and property managers, older homeowners and their families, and small businesses."
+  {crumbs}
+>
+  <PageIntro title="A list that fits your day" lead="The repairs are the same. How you book them, and what comes first, is not." {crumbs} />
+  <section class="px-gutter py-16 lg:py-24">
+    <h2 class="sr-only">Who we help</h2>
+    <ul class="grid gap-x-6 gap-y-12 lg:grid-cols-3">
+      {audiences.map((audience) => (
+        <li class="group relative">
+          <div class="bg-sky rounded-card relative aspect-3/2 overflow-hidden">
+            <CroppedPhoto photo={pagePhotos[audience.photo]} sizes="(min-width: 80rem) 410px, (min-width: 64rem) 30vw, 92vw" />
+          </div>
+          <h3 class="heading-sm mt-4">
+            <a href={`/for/${audience.id}/`} class="decoration-accent decoration-4 underline-offset-6 group-hover:underline after:absolute after:inset-0">
+              {audience.name}
+            </a>
+          </h3>
+          <p>{audience.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CtaBand title="Just your own home?" action={site.primaryAction}>
+    <p>That is most of our work. One job or ten.</p>
+  </CtaBand>
+</Layout>

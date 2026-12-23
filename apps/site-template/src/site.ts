@@ -7,7 +7,7 @@ const c = content.look.colors;
 const fonts = { gabarito: 'Gabarito Variable', archivo: 'Archivo Variable', jost: 'Jost Variable' };
 /** The look, as the tokens every shared part reads. Values are checked in config.ts, so nothing else can get into the page's styles. */
 export const lookCss = `:root{${Object.entries({
-  '--font-body': `'${fonts[content.look.font]}', system-ui, sans-serif`,
+  '--font-body': `'${fonts[content.look.font]}', '${fonts[content.look.font].replace('Variable', 'Fallback')}', system-ui, sans-serif`,
   '--radius-card': content.look.radius,
   '--radius-control': content.look.radius === '22px' ? '14px' : content.look.radius,
   '--color-page': c.page,

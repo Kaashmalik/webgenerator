@@ -1,79 +1,222 @@
 ---
 import CtaBand from '@mtk/ui/CtaBand.astro';
 import Faq from '@mtk/ui/Faq.astro';
-import Photo from '@mtk/ui/Photo.astro';
 import Reviews from '@mtk/ui/Reviews.astro';
-import ServiceCard from '@mtk/ui/ServiceCard.astro';
+import CroppedPhoto from '../components/CroppedPhoto.astro';
+import Compare from '../components/repairs/Compare.astro';
+import HouseMap from '../components/HouseMap.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import PunchListHero from '../components/repairs/PunchListHero.astro';
+import ServiceTile from '../components/ServiceTile.astro';
+import Tape from '../components/Tape.astro';
+import TeamTiles from '../components/TeamTiles.astro';
+import { guides } from '../content/guides.ts';
+import { audiences } from '../content/audiences.ts';
+import { readyLists } from '../content/lists.ts';
+import { projects } from '../content/projects.ts';
 import Layout from '../layouts/Layout.astro';
-import { carpenters, hammer, servicePhotos } from '../photos.ts';
+import { pagePhotos, servicePhotos } from '../photos.ts';
 import { site } from '../site.ts';
 
-const featured = [
-  { id: 'mounting-and-shelves', class: 'md:row-span-2' },
-  { id: 'furniture-assembly', class: '' },
-  { id: 'general-repairs', class: '' },
-  { id: 'drywall-and-painting', class: 'md:col-span-2' },
-].map((card) => ({
-  ...card,
-  service: site.services.find((service) => service.id === card.id)!,
-  photo: card.id === 'mounting-and-shelves' ? hammer : servicePhotos[card.id]!.card,
-}));
 const steps = [
   { title: 'Send the list', text: 'Tick what you see and add the rest in your own words. No job is too small.' },
   { title: 'Get one price', text: 'We quote the whole list in writing before anyone picks up a drill.' },
   { title: 'Walk it together', text: 'We check off every item with you before we leave.' },
 ];
+const results = [
+  { id: 'gate', at: '50% 40%' },
+  { id: 'pressure-washing', at: '50% 60%' },
+  { id: 'shelf', at: '50% 45%' },
+].map((item) => ({ ...item, project: projects.find((project) => project.id === item.id)! }));
+const promises = [
+  { icon: 'price', title: 'Nothing extra without your yes', text: 'If a job turns out bigger, we stop, show you and write down the new price.' },
+  {
+    icon: 'shield',
+    title: 'We say when it isn’t for us',
+    text: 'Gas, new wiring and garage door springs go to a licensed trade. You hear that before you book.',
+  },
+  { icon: 'broom', title: 'The mess leaves with us', text: 'Drop cloths go down first. Dust, offcuts and packaging go out last.' },
+] as const;
+const reading = ['what-fits-in-a-half-day', 'handyman-or-licensed-trade', 'why-doors-stick', 'which-wall-anchor'].map((id) =>
+  guides.find((guide) => guide.id === id)!,
+);
+const link = 'inline-flex min-h-11 min-w-11 items-center text-lg font-bold underline underline-offset-4';
 ---
 
 <Layout>
   <PunchListHero {site} />
 
-  <section id="visit" class="px-gutter grid items-center gap-x-[6vw] gap-y-12 bg-white py-20 lg:grid-cols-[1fr_1.25fr] lg:py-28">
-    <div>
-      <h2 class="heading-lg">One visit beats eight phone calls</h2>
-      <ol class="mt-8">
-        {steps.map((step, index) => (
-          <li class="border-rule grid grid-cols-[3rem_1fr] border-t-2 py-4">
-            <span class="text-2xl leading-tight font-black [font-stretch:122%]" aria-hidden="true">
-              {index + 1}
-            </span>
-            <div>
-              <h3 class="text-xl font-bold">{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+  <section id="visit" class="px-gutter bg-white py-14 lg:py-32">
+    <h2 class="heading-lg max-w-[12em]">One visit beats eight phone calls</h2>
+    <p class="mt-5 max-w-2xl text-xl">
+      Small repairs take minutes. Booking them one at a time is what takes months. Tick jobs above and see how much of a morning they fill.
+    </p>
+    <div class="mt-12">
+      <Tape />
     </div>
-    <figure>
-      <div class="aspect-5/4">
-        <Photo {...carpenters} sizes="(min-width: 64rem) 50vw, 92vw" />
-      </div>
-    </figure>
+    <ol class="mt-16 grid gap-x-12 gap-y-8 md:grid-cols-3">
+      {steps.map((step, index) => (
+        <li class="grid grid-cols-[2.5rem_1fr]">
+          <span class="text-2xl leading-tight font-black [font-stretch:122%]" aria-hidden="true">
+            {index + 1}
+          </span>
+          <div>
+            <h3 class="text-xl font-bold">{step.title}</h3>
+            <p class="mt-1">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <section id="services" class="px-gutter py-20 lg:py-28">
-    <h2 class="heading-lg mb-9">What we fix</h2>
-    <ul class="grid auto-rows-[15rem] gap-3.5 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr] md:auto-rows-[16rem]">
-      {featured.map((card) => (
-        <ServiceCard service={card.service} class={card.class}>
-          <Photo src={card.photo.src} alt={card.photo.alt} sizes="(min-width: 48rem) 45vw, 92vw" />
-        </ServiceCard>
+  <section id="results" class="px-gutter py-14 lg:py-32">
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+      <h2 class="heading-lg max-w-[12em]">Drag it from broken to fixed</h2>
+      <a href="/projects/" class={link}>
+        See all eleven repairs
+      </a>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.55fr_1fr] lg:grid-rows-2">
+      {results.map(({ at, project }, index) => (
+        <li class:list={['flex flex-col', index === 0 && 'max-lg:col-span-2 lg:row-span-2']}>
+          <div class:list={['rounded-card relative', index === 0 ? 'aspect-square lg:aspect-auto lg:grow' : 'aspect-4/3 lg:aspect-16/10']}>
+            <div class="absolute inset-0 rounded-[inherit]">
+              <Compare
+                {...project.photos}
+                label={project.title}
+                {at}
+                sizes={index === 0 ? '(min-width: 80rem) 760px, (min-width: 64rem) 56vw, 92vw' : '(min-width: 80rem) 490px, (min-width: 64rem) 36vw, 46vw'}
+              />
+            </div>
+          </div>
+          <h3 class="heading-sm mt-4">{project.title}</h3>
+          <p>{project.after}</p>
+        </li>
       ))}
     </ul>
-    <p class="pt-6">
-      <a href="/services/" class="inline-flex min-h-11 items-center text-lg font-bold underline underline-offset-4">
-        See all six services
+  </section>
+
+  <section id="rooms" class="px-gutter bg-white pt-14 lg:pt-32">
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+      <h2 class="heading-lg max-w-[12em]">Or walk through the house</h2>
+      <p class="max-w-md text-lg">Open a room to see its usual faults, what causes them and what to add to your list.</p>
+    </div>
+    <div class="mx-auto mt-10 max-w-6xl">
+      <HouseMap />
+    </div>
+  </section>
+
+  <section id="services" class="px-gutter bg-white py-14 lg:py-32">
+    <h2 class="heading-lg">What we fix</h2>
+    <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
+      {site.services.map((service) => (
+        <ServiceTile
+          title={service.title}
+          text={service.summary}
+          href={service.href}
+          photo={servicePhotos[service.id]!}
+          icon={service.id as IconName}
+          sizes="(min-width: 80rem) 411px, (min-width: 64rem) 31vw, 46vw"
+        />
+      ))}
+    </ul>
+    <p class="mt-10">
+      <a href="/services/" class={link}>
+        See every job we take on
       </a>
     </p>
   </section>
 
+  <section class="ground bg-ground grid text-white lg:grid-cols-2">
+    <div class="relative aspect-4/3 lg:aspect-auto lg:min-h-[42rem]">
+      <CroppedPhoto photo={pagePhotos.walkthrough} sizes="(min-width: 64rem) 50vw, 100vw" />
+    </div>
+    <div class="px-[clamp(1.1rem,6vw,6rem)] py-16 lg:self-center lg:py-24">
+      <h2 class="heading-lg max-w-[11em]">What you can hold us to</h2>
+      <dl class="mt-8 max-w-xl">
+        {promises.map((promise) => (
+          <div class="grid grid-cols-[3.75rem_1fr] border-t border-white/25 py-5">
+            <dt class="col-start-2 text-xl font-bold">{promise.title}</dt>
+            <dd class="col-start-2 mt-1">{promise.text}</dd>
+            <dd class="col-start-1 row-span-2 row-start-1 [--icon-fill:#2f6b59]" aria-hidden="true">
+              <Icon name={promise.icon} size={38} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section id="team" class="px-gutter bg-white py-14 lg:py-32">
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+      <h2 class="heading-lg max-w-[12em]">Someone who does this kind of job</h2>
+      <a href="/team/" class={link}>
+        Meet the team
+      </a>
+    </div>
+    <p class="mt-5 max-w-2xl text-lg">Six people, each with one kind of repair they know best. Your list decides who comes.</p>
+    <div class="mt-10">
+      <TeamTiles compact />
+    </div>
+  </section>
+
+  <section class="px-gutter py-14 lg:py-32">
+    <h2 class="heading-lg max-w-[13em]">Not sure where to start? Borrow a list</h2>
+    <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {readyLists.map((list) => (
+        <li class="rounded-card group relative flex flex-col justify-between gap-2 sm:min-h-56 sm:gap-6 bg-white p-5">
+          <Icon name={list.id as IconName} size={44} />
+          <h3 class="heading-sm mt-auto">
+            <a href={`/lists/${list.id}/`} class="decoration-accent decoration-4 underline-offset-6 group-hover:underline after:absolute after:inset-0">
+              {list.title}
+            </a>
+          </h3>
+          <p class="max-sm:hidden">{list.summary}</p>
+        </li>
+      ))}
+    </ul>
+    <h3 class="heading-sm mt-14">A rental, a shop or a parent’s home?</h3>
+    <ul class="mt-2 flex flex-wrap gap-x-8">
+      {audiences.map((audience) => (
+        <li>
+          <a href={`/for/${audience.id}/`} class={link}>
+            {audience.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <Reviews reviews={site.reviews} />
 
-  <section id="faq" class="px-gutter grid gap-x-[6vw] gap-y-8 bg-white py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28">
-    <h2 class="heading-lg">Before you book</h2>
-    <Faq items={site.faqs} />
+  <section id="faq" class="px-gutter grid gap-x-[8vw] gap-y-16 bg-white py-14 lg:grid-cols-2 lg:py-32">
+    <div>
+      <h2 class="heading-lg">Before you book</h2>
+      <div class="mt-8">
+        <Faq items={site.faqs} />
+      </div>
+    </div>
+    <div>
+      <h2 class="heading-lg">Worth knowing</h2>
+      <ul class="border-line mt-8 border-b">
+        {reading.map((guide) => (
+          <li class="border-line border-t">
+            <a href={`/guides/${guide.id}/`} class="block py-3.5 underline-offset-4 hover:underline">
+              <strong class="block text-[1.1875rem] leading-snug font-semibold">{guide.title}</strong>
+              {guide.summary}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 flex gap-x-8">
+        <a href="/guides/" class={link}>
+          All guides
+        </a>
+        <a href="/blog/" class={link}>
+          Blog
+        </a>
+      </p>
+    </div>
   </section>
 
   <CtaBand title="Send your list" action={site.primaryAction}>

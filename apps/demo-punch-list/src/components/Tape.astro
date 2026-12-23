@@ -1,0 +1,39 @@
+---
+import { formatMinutes, summarize } from '@mtk/interactions';
+import { site } from '../site.ts';
+import './tape.css';
+
+/** Shown until the visitor ticks something. */
+const example = ['drywall', 'faucet', 'fan', 'shelf'];
+const jobs = site.jobs.filter((job) => example.includes(job.id));
+const summary = summarize(example, site.jobs);
+---
+
+{/* The list measured out on a tape. Each stretch is one job, to scale. */}
+<div class="tape" style="--hours:4" data-tape data-jobs={JSON.stringify(site.jobs)}>
+  <p class="tape-title" data-tape-title>
+    An example list: {summary.time.toLowerCase()}
+  </p>
+  <div class="tape-measure">
+    <ol class="tape-jobs" data-tape-jobs>
+      {jobs.map((job) => (
+        <li style={`--minutes:${job.minutes}`}>
+          <b>{job.label}</b>
+          <span>{formatMinutes(job.minutes!)}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="tape-band" aria-hidden="true">
+      {Array.from({ length: 16 }, (_, hour) => (
+        <span style={`--hour:${hour + 1}`}>{hour + 1}</span>
+      ))}
+    </div>
+  </div>
+  <p class="tape-note" data-tape-note>
+    {summary.visit}
+  </p>
+</div>
+
+<script>
+  import './tape.client.ts';
+</script>

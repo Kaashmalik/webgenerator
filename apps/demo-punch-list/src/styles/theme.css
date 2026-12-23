@@ -1,13 +1,64 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
 @source '../../../../packages/ui/src';
+/* An everyday word in the code, not a class any page uses. Left in, it adds half a kilobyte to every page. */
+@source not inline('transition');
 
-/* Tally Home Repair: porcelain, spruce and tape-measure yellow, with wide workwear lettering and square corners. */
+/* Arial, resized for each weight to take the space of the web font, so nothing moves when the real font arrives. Measured on the site's own text. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  font-weight: 100 450;
+  size-adjust: 97.97%;
+  ascent-override: 89.82%;
+  descent-override: 21.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  font-weight: 451 650;
+  size-adjust: 102.9%;
+  ascent-override: 85.52%;
+  descent-override: 20.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  font-weight: 651 900;
+  size-adjust: 106.5%;
+  ascent-override: 82.63%;
+  descent-override: 19.72%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Wide Fallback';
+  src: local('Arial Bold'), local('Arial');
+  font-weight: 100 750;
+  size-adjust: 114.5%;
+  ascent-override: 76.86%;
+  descent-override: 18.34%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Archivo Wide Fallback';
+  src: local('Arial Bold'), local('Arial');
+  font-weight: 751 900;
+  size-adjust: 126.9%;
+  ascent-override: 69.35%;
+  descent-override: 16.55%;
+  line-gap-override: 0%;
+}
+
+/* Tally Home Repair: a deep spruce ground, porcelain paper and tape-measure yellow, with wide workwear lettering. */
 @theme {
-  --font-body: 'Archivo Variable', system-ui, sans-serif;
-  --color-page: #eef2f0;
+  --font-body: 'Archivo Variable', 'Archivo Fallback', system-ui, sans-serif;
+  --font-wide: 'Archivo Variable', 'Archivo Wide Fallback', system-ui, sans-serif;
+  --color-page: #f3f6f3;
+  --color-ground: #0f342b;
   --color-surface: #ffffff;
-  --color-sky: #c9dfe3;
+  --color-sky: #dfe9e3;
   --color-grass: #8fb59b;
   --color-ink: #143d33;
   --color-strong: #143d33;
@@ -16,24 +67,25 @@
   --color-accent: #ffc629;
   --color-accent-hover: #ffd559;
   --color-on-accent: #143d33;
-  --color-line: #c4d1cb;
+  --color-line: #cdd8d2;
   --color-rule: #143d33;
   --color-menu: #ffffff;
   --color-on-menu: #143d33;
   --color-bar: #ffffff;
-  --color-footer: #143d33;
+  --color-footer: #0f342b;
   --color-on-footer: #ffffff;
   --color-field: #ffffff;
   --color-on-field: #143d33;
   --color-control: #143d33;
   --color-error: #a12b16;
   --color-focus: #b5482f;
-  --radius-control: 4px;
-  --radius-card: 4px;
+  --radius-control: 6px;
+  --radius-card: 10px;
   /* Never less than the page margin, and on wide screens whatever centers 80rem of content. */
   --spacing-gutter: max(clamp(1.1rem, 4vw, 4rem), (100vw - 80rem) / 2);
 }
 @utility heading-xl {
+  font-family: var(--font-wide);
   font-size: clamp(2.6rem, 7.2vw, 6.4rem);
   font-stretch: 122%;
   font-weight: 800;
@@ -42,6 +94,7 @@
   text-wrap: balance;
 }
 @utility heading-page {
+  font-family: var(--font-wide);
   font-size: clamp(2.2rem, 5.2vw, 4.4rem);
   font-stretch: 122%;
   font-weight: 800;
@@ -50,7 +103,8 @@
   text-wrap: balance;
 }
 @utility heading-lg {
-  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-family: var(--font-wide);
+  font-size: clamp(1.9rem, 4vw, 3.5rem);
   font-stretch: 122%;
   font-weight: 800;
   line-height: 1.05;
@@ -58,6 +112,7 @@
   text-wrap: balance;
 }
 @utility heading-sm {
+  font-family: var(--font-wide);
   font-size: 1.35rem;
   font-stretch: 115%;
   font-weight: 700;
@@ -66,13 +121,25 @@
 @utility card-shade {
   background: linear-gradient(transparent, #0c2a23e6 45%);
 }
+/* A soft fade between pages. Browsers without it, and visitors who ask for less motion, get a normal page change. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
 @layer base {
   body {
     font-size: 1.0625rem;
     line-height: 1.55;
   }
-  /* The rest of the page keeps its own focus color; on dark green it must be light. */
-  footer {
+  /* On dark green the focus ring must be light, and dark again on the white parts that sit on it. */
+  footer,
+  .ground {
     --color-focus: #ffc629;
+  }
+  .ground nav[aria-label='Menu'],
+  .ground [data-menu-panel] > div,
+  .ground [data-job-list] {
+    --color-focus: #b5482f;
   }
 }

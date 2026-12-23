@@ -24,8 +24,11 @@ if (root && jobs.length) {
     ).labels;
     for (const box of boxes) box.checked = ids.includes(box.value);
     // Links carry the list too, so opening the estimate in a new tab keeps it.
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="/estimate/"]'))
-      link.setAttribute('href', ids.length ? withJobs(link.getAttribute('href') ?? '', ids) : '/estimate/');
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="/estimate/"]')) {
+      const href = link.getAttribute('href') ?? '';
+      // `about` names a job without a tick box. It stays, with or without a list.
+      link.setAttribute('href', ids.length || href.includes('about=') ? withJobs(href, ids) : '/estimate/');
+    }
     setText('[data-count]', summary.count);
     setText('[data-time]', summary.time);
     setText('[data-visit]', summary.visit);
@@ -36,6 +39,8 @@ if (root && jobs.length) {
         ? `On your list: ${summary.labels.join(', ')}. ${summary.time}.`
         : 'Nothing on your list yet. You can also describe the job in your own words.',
     );
+    // Other parts of the page that draw the list, such as the tape measure, listen for this.
+    document.dispatchEvent(new CustomEvent('joblist', { detail: ids }));
   };
 
   const load = () => {
@@ -68,7 +73,7 @@ if (root && jobs.length) {
   // Browsers restore old ticks after scripts run, or bring back a whole frozen page.
   addEventListener('pageshow', (event) => (event.persisted ? load() : render()));
 
-  for (const total of root.querySelectorAll<HTMLElement>('[data-total]')) total.hidden = false;
+  for (const total of root.querySelectorAll<HTMLElement>('[data-total]')) total.classList.remove('invisible');
   // Ticks made before this script ran, noted by the small script in JobList.astro. Clicks only, so ticks a browser restores do not count.
   const early = boxes.filter((box) => box.dataset.early !== undefined).map((box) => ({ id: box.value, on: box.dataset.early === 'true' }));
   load();

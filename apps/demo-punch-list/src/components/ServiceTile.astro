@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { CroppedPhoto as Cropped } from '../photos.ts';
+import CroppedPhoto from './CroppedPhoto.astro';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'li'>, 'title'> {
+  title: string;
+  text: string;
+  href: string;
+  photo: Cropped;
+  /** Sits on the corner of the photo. */
+  icon?: IconName;
+  /** A short line above the title, such as the reading time. */
+  note?: string;
+  sizes?: string;
+  class?: string;
+}
+const {
+  title,
+  text,
+  href,
+  photo,
+  icon,
+  note,
+  sizes = '(min-width: 80rem) 411px, (min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 92vw',
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<li class:list={['group relative', className]} {...rest}>
+  <div class="tile-photo rounded-card bg-line relative aspect-4/3 overflow-hidden">
+    <CroppedPhoto {photo} {sizes} />
+    {icon && (
+      <span class="bg-page group-hover:bg-accent absolute bottom-0 left-0 rounded-tr-[10px] p-3 transition-colors group-hover:[--icon-fill:#fff]">
+        <Icon name={icon} size={36} />
+      </span>
+    )}
+  </div>
+  {note && <p class="mt-3">{note}</p>}
+  <h3 class:list={['heading-sm', note ? 'mt-1' : 'mt-4']}>
+    <a href={href} class="decoration-accent decoration-4 underline-offset-6 group-hover:underline after:absolute after:inset-0">
+      {title}
+    </a>
+  </h3>
+  <p class="mt-1">{text}</p>
+</li>

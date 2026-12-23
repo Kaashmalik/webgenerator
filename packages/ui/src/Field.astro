@@ -24,7 +24,7 @@ const control = 'border-control bg-field text-on-field rounded-control min-h-12 
     </p>
   )}
   {multiline ? (
-    <textarea {id} {name} rows="3" class={control} aria-describedby={describedBy} maxlength={2000} />
+    <textarea {id} {name} rows="3" class={control} aria-describedby={describedBy} maxlength={1900} />
   ) : (
     <input {id} {name} class={control} aria-describedby={describedBy} {...rest} />
   )}

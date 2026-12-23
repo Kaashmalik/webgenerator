@@ -43,7 +43,7 @@ Service growth across the demos and the agency catalog follows the [service expa
 - [x] Photo review, retouching and AVIF/WebP pipeline.
 - [x] Quote contract and submission interface, sending nothing.
 - [x] Deployment guide for Cloudflare (demos and client sites).
-- [ ] CI run on GitHub. The workflow is written, but cannot run until the owner approves a push.
+- [ ] CI run on GitHub. Every push so far failed before starting, because GitHub reports the account is locked for a billing issue. Only the owner can clear it.
 
 **Acceptance evidence, 22 December 2026, on this computer:**
 
@@ -97,7 +97,7 @@ Work happens on a branch of the `mtkcodex` repository.
 - [x] Price shown as "Request a quote" until the owner approves figures.
 - [x] That repository's own checks pass; claims register and master plan updated.
 
-**Status:** built locally, not published. See [11-service-page.md](11-service-page.md).
+**Status:** live at `www.mtkcodex.tech/services/home-service-websites` and linking to all three demos (checked 23 December 2026). See [11-service-page.md](11-service-page.md).
 
 **Exit:** page and Punch List demo ready to publish together.
 
@@ -154,3 +154,14 @@ SEO 69 is the demos' deliberate `noindex` ("page is blocked from indexing"); a c
 ## How to continue in Claude Code
 
 > Read docs/implementation/MASTER_IMPLEMENTATION_PLAN.md and DECISIONS.md. Start Phase N only. Meet its exit conditions, update the status table, then stop for my approval.
+
+## Premium redesign (started 23 December 2026)
+
+One site at a time, on the branch `feat/premium-redesign`. Not pushed or deployed.
+
+- [x] Tally: new look, drag-to-repair photos, tape-measure visit planner, 41 new pages (61 built files in all), original icon set, room-by-room house, services menu, guide search, self-made repair video
+- [x] Backup fonts sized to match on all three demos, so text does not move while a page loads
+- [x] Tally: the owner's 22 photos are in, with two new before and after pairs (11 in all)
+- [x] Tally: six-person sample team, eight more job pages, a Dallas–Fort Worth hub with six city pages, and a blog of 12 posts with a feed (95 pages in all). Facts, sources and the open Texas plumbing question: [13-tally-local-and-blog.md](13-tally-local-and-blog.md)
+- [ ] Dusk redesign
+- [ ] Goodhum redesign

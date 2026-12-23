@@ -1,0 +1,56 @@
+---
+/** Lets a visitor send the list to someone at home, or print it for the fridge. Shown once something is ticked. */
+const link = 'min-h-11 font-semibold underline underline-offset-4';
+---
+
+<div class="flex flex-wrap gap-x-6 pt-3" data-keep-list hidden>
+  <button type="button" class={link} data-share>
+    Share this list
+  </button>
+  <button type="button" class={link} data-print>
+    Print it
+  </button>
+  <p role="status" class="self-center empty:hidden"></p>
+</div>
+
+<script>
+  import { withJobs } from '@mtk/interactions';
+
+  const box = document.querySelector<HTMLElement>('[data-keep-list]')!;
+  const status = box.querySelector<HTMLElement>('[role=status]')!;
+  let ids: string[] = [];
+  const show = (next: string[]) => {
+    ids = next;
+    box.hidden = ids.length === 0;
+    status.textContent = '';
+  };
+  document.addEventListener('joblist', (event) => show((event as CustomEvent<string[]>).detail));
+  // The list may have been drawn before this script ran.
+  show([...document.querySelectorAll<HTMLInputElement>('input[name=jobIds]:checked')].map((input) => input.value));
+
+  box.querySelector('[data-share]')!.addEventListener('click', async () => {
+    const url = withJobs(`${location.origin}/estimate/`, ids);
+    try {
+      // Phones open their own share sheet. Elsewhere the link is copied.
+      if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: document.title, url });
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Link copied. It opens this list.';
+    } catch (error) {
+      // Closing the share sheet is a choice, not a fault.
+      if ((error as Error).name !== 'AbortError') status.textContent = 'Copy the address of this page instead. It holds your list.';
+    }
+  });
+  box.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>
+
+<style is:global>
+  @media print {
+    body > :not(main),
+    main > :not(:has([data-job-list])),
+    form > :not([data-job-list]),
+    [data-job-list] li:not(:has(:checked)),
+    [data-keep-list] {
+      display: none !important;
+    }
+  }
+</style>

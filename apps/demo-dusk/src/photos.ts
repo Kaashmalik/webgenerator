@@ -12,7 +12,7 @@ import timber from './assets/photos/timber-house-blue-hour.jpg';
 
 type Sample = { src: ImageMetadata; alt: string };
 
-/** One sample photo per service. None shows our work. The Terms page says so, and that the roofline and holiday houses were made with AI. */
+/** One sample photo per service. None shows our work. The Terms page says so. */
 export const photos: Record<string, Sample> = {
   roofline: { src: roofline, alt: 'Gray two-story house at blue hour with a neat line of warm bulbs along every roof edge' },
   path: { src: path, alt: 'Garden path at night with a lamp and pale hydrangeas' },

@@ -7,6 +7,8 @@ import drywallAfter from '../assets/photos/gallery-drywall-after.jpg';
 import drywallBefore from '../assets/photos/gallery-drywall-before.jpg';
 import faucetAfter from '../assets/photos/gallery-faucet-after.jpg';
 import faucetBefore from '../assets/photos/gallery-faucet-before.jpg';
+import garageDoorAfter from '../assets/photos/gallery-garage-door-after.jpg';
+import garageDoorBefore from '../assets/photos/gallery-garage-door-before.jpg';
 import gateAfter from '../assets/photos/gallery-gate-after.jpg';
 import gateBefore from '../assets/photos/gallery-gate-before.jpg';
 import gutterAfter from '../assets/photos/gallery-gutter-after.jpg';
@@ -17,6 +19,8 @@ import pressureWashingAfter from '../assets/photos/gallery-pressure-washing-afte
 import pressureWashingBefore from '../assets/photos/gallery-pressure-washing-before.jpg';
 import shelfAfter from '../assets/photos/gallery-shelf-after.jpg';
 import shelfBefore from '../assets/photos/gallery-shelf-before.jpg';
+import slidingWindowAfter from '../assets/photos/gallery-sliding-window-after.jpg';
+import slidingWindowBefore from '../assets/photos/gallery-sliding-window-before.jpg';
 
 type Side = { src: ImageMetadata; alt: string };
 export type Project = {
@@ -31,7 +35,7 @@ export type Project = {
   at?: string;
 };
 
-/** Matched before and after pairs. All are AI-generated. The Terms page says so; the gallery itself has no label, by owner decision. */
+/** Matched before and after pairs. All are illustrations, as the Terms page says. */
 export const projects: Project[] = [
   {
     id: 'gate',
@@ -130,6 +134,26 @@ export const projects: Project[] = [
     photos: {
       before: { src: pressureWashingBefore, alt: 'Concrete driveway stained dark, with green algae along the planted edge' },
       after: { src: pressureWashingAfter, alt: 'The same driveway washed to an even light gray, with the algae gone' },
+    },
+  },
+  {
+    id: 'sliding-window',
+    title: 'The window that jumped its track',
+    before: 'The roller popped out, so the panel hangs crooked and leaves a gap.',
+    after: 'Track cleaned, roller back in place, closes evenly.',
+    photos: {
+      before: { src: slidingWindowBefore, alt: 'White sliding window with its right panel crooked, a dirty track and a loose roller on the sill' },
+      after: { src: slidingWindowAfter, alt: 'The same window closed evenly in its frame, with a clean track' },
+    },
+  },
+  {
+    id: 'garage-door',
+    title: 'The garage door that sat unevenly',
+    before: 'Loose track screws let the rail bow and the door tilt.',
+    after: 'Track screws and hinge tightened, door closes level.',
+    photos: {
+      before: { src: garageDoorBefore, alt: 'White garage door closing at a slant, with a bowed metal track beside its roller' },
+      after: { src: garageDoorAfter, alt: 'The same garage door closed level, with its roller in a straight track' },
     },
   },
 ];

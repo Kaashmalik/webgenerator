@@ -1,0 +1,35 @@
+---
+import mark from '../brand/mark.json';
+
+interface Props {
+  /** `cream` for the green ground, `green` for light pages. On light pages the house is solid, so the yellow check always sits on green. */
+  tone?: 'cream' | 'green';
+  /** Sets the size of the whole logo. Everything inside follows it. */
+  class?: string;
+  /** Leaves out "Home Repair" on phones, where the menu button needs the room. The link around the logo still says the full name. */
+  compactOnPhones?: boolean;
+}
+const { tone = 'cream', class: className = 'text-[1.8rem]', compactOnPhones = false } = Astro.props;
+---
+
+{/* Drawn from the same shapes as the favicon and the marks in the photos: tools/brand-tally.mjs makes those files. */}
+<span class:list={['inline-flex items-center gap-[0.32em] leading-none', tone === 'cream' ? 'text-page' : 'text-ink', className]}>
+  <svg
+    viewBox={mark.box}
+    class="h-[1.72em] w-auto shrink-0"
+    fill="none"
+    stroke="currentColor"
+    stroke-width={mark.stroke}
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    {tone === 'green' && <path d={mark.fill} fill="currentColor" stroke="none" />}
+    <path d={mark.walls + mark.chimney + mark.roof} />
+    <path d={mark.check} stroke="var(--color-accent)" />
+  </svg>
+  <span class="grid gap-[0.16em] whitespace-nowrap">
+    <span class="font-black tracking-[-0.014em] [font-family:var(--font-wide)] [font-stretch:122%]">Tally</span>{' '}
+    <span class:list={['text-[0.56em] font-semibold', compactOnPhones && 'max-sm:hidden']}>Home Repair</span>
+  </span>
+</span>

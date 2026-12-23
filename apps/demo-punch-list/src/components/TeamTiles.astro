@@ -1,0 +1,29 @@
+---
+import { fieldNames, team, type Person } from '../content/team.ts';
+import { pagePhotos } from '../photos.ts';
+import CroppedPhoto from './CroppedPhoto.astro';
+
+interface Props {
+  people?: Person[];
+  /** Three small columns on a phone and one row on a wide screen, for a page about something else. */
+  compact?: boolean;
+}
+const { people = team, compact = false } = Astro.props;
+const sizes = compact ? '(min-width: 80rem) 195px, (min-width: 64rem) 15vw, 30vw' : '(min-width: 80rem) 411px, (min-width: 40rem) 31vw, 45vw';
+---
+
+<ul class:list={['grid gap-y-10 sm:grid-cols-3', compact ? 'grid-cols-3 gap-x-4 lg:grid-cols-6' : 'grid-cols-2 gap-x-6']} data-filtered={!compact}>
+  {people.map((person) => (
+    <li class="group relative" data-topic={fieldNames(person).join('|')}>
+      <div class="tile-photo rounded-card bg-line relative aspect-4/5 overflow-hidden">
+        <CroppedPhoto photo={pagePhotos[person.portrait]} {sizes} />
+      </div>
+      <h3 class="heading-sm mt-4">
+        <a href={`/team/${person.id}/`} class="decoration-accent decoration-4 underline-offset-6 group-hover:underline after:absolute after:inset-0">
+          {person.name}
+        </a>
+      </h3>
+      <p class="mt-1">{person.role}</p>
+    </li>
+  ))}
+</ul>

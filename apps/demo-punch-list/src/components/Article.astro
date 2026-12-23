@@ -1,0 +1,101 @@
+---
+import type { Crumb } from '@mtk/seo';
+import type { Article } from '../content/guides.ts';
+import { pagePhotos } from '../photos.ts';
+import CroppedPhoto from './CroppedPhoto.astro';
+import PageIntro from './PageIntro.astro';
+import RelatedServices from './RelatedServices.astro';
+
+/** The body of a guide or a blog post. The default slot ends the side column. */
+interface Props {
+  article: Article;
+  crumbs: Crumb[];
+}
+const { article, crumbs } = Astro.props;
+const photo = pagePhotos[article.photo];
+const anchor = (title: string) =>
+  title
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/^-|-$/g, '');
+---
+
+<PageIntro title={article.title} lead={article.lead} {crumbs} overlap />
+<div class="px-gutter -mt-28 grid grid-cols-[minmax(0,1fr)] gap-x-[6vw] gap-y-12 pb-20 lg:-mt-32 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:pb-32">
+  <article>
+    <div class="rounded-card bg-line relative aspect-16/9 overflow-hidden">
+      <CroppedPhoto {photo} sizes="(min-width: 80rem) 800px, (min-width: 64rem) 60vw, 92vw" priority />
+    </div>
+    <slot name="byline" />
+    <p class="mt-10 max-w-[42rem] text-xl leading-relaxed font-semibold lg:text-2xl lg:leading-relaxed">{article.short}</p>
+    {article.sections.map((section) => (
+      <section class="mt-12" id={anchor(section.title)}>
+        <h2 class="heading-sm lg:text-[1.75rem]">{section.title}</h2>
+        {section.text?.map((text) => (
+          <p class="mt-4 max-w-[42rem] text-lg">{text}</p>
+        ))}
+        {section.steps && (
+          <ol class="mt-4 max-w-[42rem] list-decimal space-y-2 pl-6 text-lg marker:font-bold">
+            {section.steps.map((step) => (
+              <li class="pl-2">{step}</li>
+            ))}
+          </ol>
+        )}
+        {section.list && (
+          <ul class="mt-4 max-w-[42rem] list-disc space-y-2 pl-6 text-lg">
+            {section.list.map((item) => (
+              <li class="pl-2">{item}</li>
+            ))}
+          </ul>
+        )}
+        {section.table && (
+          <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label={section.table.caption}>
+            <table class="w-full min-w-[34rem] border-collapse text-left">
+              <caption class="sr-only">{section.table.caption}</caption>
+              <thead>
+                <tr class="border-rule border-b-2">
+                  {section.table.columns.map((column) => (
+                    <th scope="col" class="py-3 pr-6 font-bold">
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map(([label, ...cells]) => (
+                  <tr class="border-line border-b align-top">
+                    <th scope="row" class="py-3 pr-6 font-semibold">
+                      {label}
+                    </th>
+                    {cells.map((cell) => (
+                      <td class="py-3 pr-6">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    ))}
+    <p class="border-line mt-12 max-w-[42rem] border-t pt-5">
+      General guidance, not advice for your exact house. If something looks unsafe, stop and call the right licensed trade.
+    </p>
+  </article>
+  <aside class="grid content-start gap-12 lg:pt-44">
+    <nav aria-label="On this page" class="hidden lg:block">
+      <h2 class="heading-sm">On this page</h2>
+      <ul class="mt-2">
+        {article.sections.map((section) => (
+          <li>
+            <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={`#${anchor(section.title)}`}>
+              {section.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <RelatedServices ids={article.services} title="Services for this" />
+    <slot />
+  </aside>
+</div>

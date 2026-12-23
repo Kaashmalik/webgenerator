@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  links: { title: string; href: string }[];
+}
+const { title, links } = Astro.props;
+---
+
+<nav aria-label={title}>
+  <h2 class="heading-sm">{title}</h2>
+  <ul class="mt-2">
+    {links.map((item) => (
+      <li>
+        <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={item.href}>
+          {item.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

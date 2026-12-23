@@ -13,7 +13,7 @@ The report, its figures, and any customer names, phone numbers or messages stay 
 | Appliance | MTK Codex appliance repair offering and first dedicated specialty demo candidate. Keep availability gated by the actual operator. |
 | Moving | MTK Codex moving-company website offering. Consider a dedicated demo after appliance repair. |
 | General handyman service | Punch List services hub. |
-| Painting | Existing Punch List drywall and painting page. Add an Interior Painting page when there is enough distinct content and approved scope. |
+| Painting | Existing Punch List drywall and painting page. The Interior Painting page is built with sample scope; a client must confirm it. |
 | General handyman repair | Existing Punch List general repairs page. Merge terminology with general handyman service in navigation and estimate choices. |
 | Garage door | High-priority Punch List topic. Add a dedicated page if confirmed scope warrants it. Keep assessment-required handling and route technical repair to a qualified provider. |
 | Lights installation | Dusk. Link confirmed permanent, holiday and landscape lighting pages from its services hub. |
@@ -57,7 +57,9 @@ Run the existing format, lint, type, build and browser checks. Verify service ca
 
 ## Free video candidates
 
-Links only. No video is downloaded or used on a page yet. The titles come from Pexels; nobody has watched the clips for this project.
+**Status, 23 December 2026:** Tally has a video player that starts only when asked, a 4,000 KB limit in the build check, and one self-made clip on the Projects page (`tools/make-repair-reel.mjs`, from approved gallery photos). A clip named `faucet-repair.mp4`, `pressure-washing.mp4` or `interior-painting.mp4` in `apps/demo-punch-list/src/assets/video` appears on its page by itself. Nothing below is downloaded or used yet.
+
+Links only. The titles come from Pexels; nobody has watched the clips for this project.
 
 | Service | Candidate | Where it would go |
 | --- | --- | --- |

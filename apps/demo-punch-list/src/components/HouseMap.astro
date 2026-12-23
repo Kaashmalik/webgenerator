@@ -1,0 +1,56 @@
+---
+import { rooms, type RoomId } from '../content/rooms.ts';
+import { pagePhotos } from '../photos.ts';
+import CroppedPhoto from './CroppedPhoto.astro';
+import Icon from './Icon.astro';
+import './house.css';
+
+// Upstairs, then downstairs, then the garage and the yard. `at` is the part of the photo that suits the shape of the room.
+const plan: { id: RoomId; at: string }[] = [
+  { id: 'bedroom', at: '50% 30%' },
+  { id: 'bathroom', at: '60% 60%' },
+  { id: 'living-room', at: '50% 40%' },
+  { id: 'kitchen', at: '60% 60%' },
+  { id: 'garage', at: '66% 50%' },
+  { id: 'outside', at: '50% 52%' },
+];
+---
+
+{/* A house in cross-section. Each room is a link, and its light comes on when you point at it or reach it by keyboard. */}
+<nav class="house" aria-label="Browse by room">
+  <div class="house-top" aria-hidden="true">
+    <span class="house-chimney"></span>
+    <span class="house-roof"></span>
+    <svg class="house-window" viewBox="0 0 48 48" fill="none" stroke="var(--color-ground)" stroke-width="3">
+      <circle cx="24" cy="24" r="22" fill="var(--color-accent)" stroke="var(--color-page)" stroke-width="4"></circle>
+      <path d="M24 4v40M4 24h40"></path>
+    </svg>
+  </div>
+  <ul class="house-rooms">
+    {plan.map(({ id, at }) => {
+      const room = rooms.find((item) => item.id === id)!;
+      return (
+        <li class={`room-${id}`}>
+          <a href={`/rooms/${id}/`}>
+            <span class="house-photo">
+              {/* The name below says where the link goes, so the photo stays silent for screen readers. */}
+              <CroppedPhoto
+                photo={{ ...pagePhotos[room.photo], alt: '', at }}
+                sizes={
+                  id === 'outside' ? '(min-width: 72rem) 1152px, 92vw' : id === 'garage' ? '(min-width: 48rem) 880px, 92vw' : '(min-width: 48rem) 450px, 50vw'
+                }
+              />
+            </span>
+            <span class="house-label">
+              <Icon name={id} size={40} />
+              <span>
+                <b>{room.title}</b>
+                <small>{room.short}</small>
+              </span>
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

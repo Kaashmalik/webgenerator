@@ -16,8 +16,35 @@ export const breadcrumbLd = (site: Site, crumbs: readonly Crumb[]): Record<strin
   })),
 });
 
+/** What a page is about, for search results: one service the business offers, or an article it wrote. */
+export type About =
+  | { type: 'service'; name: string; description: string }
+  | { type: 'article'; headline: string; description: string; /** ISO days. */ published?: string; author?: string };
+
+/** Points at the business block by its id, so the page never repeats or contradicts it. */
+export function aboutLd(site: Site, path: string, about: About): Record<string, unknown> {
+  const business = { '@id': `${site.origin}/#business` };
+  const url = new URL(path, site.origin).href;
+  if (about.type === 'service')
+    return { '@context': 'https://schema.org', '@type': 'Service', name: about.name, description: about.description, url, provider: business };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: about.headline,
+    description: about.description,
+    mainEntityOfPage: url,
+    image: new URL('/og.jpg', site.origin).href,
+    ...(about.published && { datePublished: about.published }),
+    author: about.author ? { '@type': 'Person', name: about.author } : business,
+    publisher: business,
+  };
+}
+
 /** Demos are always noindex, whatever a page asks for. */
-export function pageSeo(site: Site, page: { path: string; title?: string; description?: string; noindex?: boolean; crumbs?: readonly Crumb[] }): PageSeo {
+export function pageSeo(
+  site: Site,
+  page: { path: string; title?: string; description?: string; noindex?: boolean; crumbs?: readonly Crumb[]; about?: About },
+): PageSeo {
   const title = page.title ? `${page.title} | ${site.brand}` : site.title;
   const blocked = site.kind === 'demo' || !site.indexable || page.noindex === true;
   const canonical = new URL(page.path, site.origin).href;
@@ -36,7 +63,9 @@ export function pageSeo(site: Site, page: { path: string; title?: string; descri
     description: page.description ?? site.description,
     canonical,
     robots: blocked ? 'noindex, nofollow' : 'index, follow',
-    jsonLd: verified ? [business, ...(page.crumbs?.length ? [breadcrumbLd(site, page.crumbs)] : [])] : [],
+    jsonLd: verified
+      ? [business, ...(page.crumbs?.length ? [breadcrumbLd(site, page.crumbs)] : []), ...(page.about ? [aboutLd(site, page.path, page.about)] : [])]
+      : [],
   };
 }
 

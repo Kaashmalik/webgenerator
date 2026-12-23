@@ -2,7 +2,6 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border: 2px solid var(--color-ink);
   border-radius: var(--radius-card);
   background: var(--color-line);
 }
