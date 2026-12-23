@@ -1,5 +1,7 @@
 /* global document, FontFace, Image, MediaRecorder, performance, requestAnimationFrame, FileReader, Blob */
 // Makes Tally's short silent before/after video from the approved gallery photos. Needs Chrome. Records in real time, about 30 seconds.
+// Chrome does not write the length at the front, so players show a growing time. Afterwards run, with FFmpeg, and replace the file:
+//   ffmpeg -i repair-reel.mp4 -c copy -movflags +faststart fixed.mp4
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from '@playwright/test';

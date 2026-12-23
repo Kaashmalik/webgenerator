@@ -23,7 +23,7 @@ Deploy from the app folder after a build: `npx wrangler pages deploy` (Wrangler 
 
 Order: build, `check-build`, deploy to `pages.dev`, phone and desktop check, owner approval, then the custom address and CNAME, check again. To roll back, choose the previous deployment in the Pages dashboard and roll back to it.
 
-Live since 23 December 2026, commit `cb416b4`. Roll Tally back to deployment `548e2fc6` and Dusk to `c113407b`. This is Goodhum's first deployment, so it has nothing to roll back to. A rollback has not been tested yet.
+Live since 23 December 2026: Dusk and Goodhum from commit `cb416b4`, Tally from the redesign. Roll Tally back to deployment `a71dab32` (the redesign before its video fix) or `933aca54` (before the redesign), and Dusk to `c113407b`. This is Goodhum's first deployment, so it has nothing to roll back to. A rollback has not been tested yet.
 
 ## Client sites: Cloudflare
 
