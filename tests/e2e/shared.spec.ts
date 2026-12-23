@@ -7,12 +7,14 @@ const tabTo = async (page: Page, link: Locator, browserName: string) => {
   else await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
 };
-const sites = { 'Tally Home Repair': 'http://localhost:4501', Dusk: 'http://localhost:4502' };
+const sites = { 'Tally Home Repair': 'http://localhost:4501', Dusk: 'http://localhost:4502', Goodhum: 'http://localhost:4503' };
+/** The page used for a second full pass: every shared part on one page, where a site has one. */
+const second = { 'Tally Home Repair': '/parts/', Dusk: '/parts/', Goodhum: '/services/washer/' };
 const widths = [360, 768, 1280, 1920];
 
 for (const [name, origin] of Object.entries(sites))
   test.describe(name, () => {
-    for (const path of ['/', '/parts/'])
+    for (const path of ['/', second[name as keyof typeof second]])
       for (const width of widths)
         test(`${path} at ${width}px: fits, passes axe, loads cleanly`, async ({ page }) => {
           const trouble: string[] = [];
@@ -162,6 +164,21 @@ const pages = {
     'services/holidays',
     'services/care',
     'projects',
+    'service-areas',
+    'guides/brands',
+    'faq',
+    'estimate',
+    'privacy',
+    'terms',
+  ],
+  Goodhum: [
+    'services',
+    'services/refrigerator',
+    'services/oven',
+    'services/dishwasher',
+    'services/washer',
+    'services/dryer',
+    'services/microwave',
     'service-areas',
     'faq',
     'estimate',

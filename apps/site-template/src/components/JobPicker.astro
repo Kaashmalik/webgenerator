@@ -1,0 +1,30 @@
+---
+import { faultId } from '../config.ts';
+import { content, site } from '../site.ts';
+---
+
+<fieldset class="border-line rounded-card border-2 bg-white p-5 sm:p-7" data-address-list data-jobs={JSON.stringify(site.jobs)}>
+  <legend class="sr-only">What is wrong?</legend>
+  <div class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+    {content.units.map((unit) => (
+      <div role="group" aria-labelledby={`group-${unit.id}`}>
+        <h3 id={`group-${unit.id}`} class="font-bold">
+          {unit.name}
+        </h3>
+        {unit.faults.map((fault) => {
+          const id = faultId(unit, fault);
+          return (
+            <label class="border-line flex min-h-12 cursor-pointer items-center gap-3 border-b has-checked:font-semibold" for={`job-${id}`}>
+              <input id={`job-${id}`} type="checkbox" name="jobIds" value={id} class="size-5 accent-[var(--color-ink)]" autocomplete="off" />
+              {fault.label}
+            </label>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</fieldset>
+
+<script>
+  import '@mtk/ui/address-list.client.ts';
+</script>

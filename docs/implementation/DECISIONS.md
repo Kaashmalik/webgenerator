@@ -32,6 +32,9 @@
 | 28 | The service expansion plan sets the order of new pages. No JellyBean figures are kept in either repository | Owner approved the report for planning only. Rule 4 of the master plan stands, with no exception: no figures, report file, customer records or messages | **Owner decision** 22 Dec 2026 |
 | 29 | The handyman demo's brand is Tally Home Repair, not Punch List. "Punch list" stays as the trade term in copy, and folder, package and test names keep `punch-list` | Many real US handyman businesses trade as Punch List (Punch List Pros, PunchList LLC, Punch List Complete LLC); a web search found none called Tally Home Repair | **Owner decision** 22 Dec 2026 |
 | 30 | Demos on Cloudflare Pages too, not Vercel. The MTK Codex site stays on Vercel and links to the live demos and their screenshots. Each app has `wrangler.jsonc` (Pages) and `public/_headers`; `vercel.json` removed. Replaces 2 | One host for demos and client sites, so the demos show the speed and setup a client gets. Pages, not Workers: a Pages custom subdomain works with a CNAME in the existing Vercel DNS, so `mtkcodex.tech` does not move | **Owner decision** 22 Dec 2026 |
+| 31 | Demo requests go to their own CRM table, `demo_leads`, not a new inbox channel | Reports, digests, sequences and automations never read that table, so nobody has to remember a filter. Proposed 23 December 2026, for the owner to confirm with migration 0042 |
+| 32 | Third demo is appliance repair, brand Goodhum, on a shared template with one config file per site. Drawn in code, no photos | Proves the generator. A web search on 23 December 2026 found no business with that name; that is not a trademark check |
+| 33 | The form limit is a counter in Cloudflare D1 with a hashed address, plus Turnstile. A missing setting closes the form | Works on Pages and Workers, and is shared between Cloudflare's locations |
 
 ## Independent review findings (Codex, 22 December 2026)
 

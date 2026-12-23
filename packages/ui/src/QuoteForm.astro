@@ -40,6 +40,12 @@ const isPreview = site.leads.destination === 'preview';
   {headings && <h2 class="heading-sm mt-6">{headings.details}</h2>}
   <Field form={id} name="message" label="Anything else? (optional)" multiline />
   <p class="text-sm">{isPreview ? 'This is a preview. Your details stay in your browser and are not sent.' : consentText}</p>
+  {!isPreview && site.leads.turnstileSiteKey && (
+    <>
+      <div class="cf-turnstile" data-sitekey={site.leads.turnstileSiteKey} data-action="quote" />
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+    </>
+  )}
   {/* Shown until the script takes over, so it also covers a script that failed to load. */}
   <p class="font-semibold" data-needs-script>
     This form needs JavaScript. You can call {site.phone.display} instead.

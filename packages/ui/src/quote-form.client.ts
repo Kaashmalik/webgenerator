@@ -17,6 +17,9 @@ function newId(): string {
   return Array.from(bytes, (byte, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + byte.toString(16).padStart(2, '0')).join('');
 }
 
+/** Cloudflare's bot check adds this field to the form. It is proof for our server, not part of the request. */
+const PROOF_FIELD = 'cf-turnstile-response';
+
 function setUp(form: HTMLFormElement) {
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]');
   const status = form.querySelector<HTMLElement>('[data-status]');
@@ -110,6 +113,8 @@ function setUp(form: HTMLFormElement) {
     const value = (name: string) => String(data.get(name) ?? '');
     const landing = firstLanding(window, location);
     // A retry of the same request keeps its id. If the visitor changed something, it is a new request, so the edit is not ignored as a copy.
+    const proof = value(PROOF_FIELD);
+    data.delete(PROOF_FIELD);
     const content = JSON.stringify([...data.entries()].map(([name, entry]) => [name, String(entry)]));
     if (lastTry && lastTry !== content) submissionId = newId();
     lastTry = content;
@@ -117,25 +122,34 @@ function setUp(form: HTMLFormElement) {
     try {
       // Loaded on first use, so validation code never slows the page down.
       const { submitterFor } = await import('@mtk/connect');
-      result = await submitterFor(form.dataset.destination as Site['leads']['destination']).submit({
-        submissionId,
-        name: value('name'),
-        phone: value('phone'),
-        email: value('email').trim(),
-        zip: value('zip'),
-        jobIds: data.getAll('jobIds').map(String),
-        message: value('message'),
-        landingPage: landing.path,
-        utm: landing.utm,
-        consentText: form.dataset.consent,
-        submittedAt: new Date().toISOString(),
-      });
+      result = await submitterFor(form.dataset.destination as Site['leads']['destination']).submit(
+        {
+          submissionId,
+          name: value('name'),
+          phone: value('phone'),
+          email: value('email').trim(),
+          zip: value('zip'),
+          jobIds: data.getAll('jobIds').map(String),
+          message: value('message'),
+          landingPage: landing.path,
+          utm: landing.utm,
+          consentText: form.dataset.consent,
+          submittedAt: new Date().toISOString(),
+        },
+        proof,
+      );
     } catch (error) {
       console.error('Quote form:', error);
       result = { status: 'failed', retryable: true };
     }
     showErrors(result.status === 'invalid' ? result.errors : {});
-    if (result.status !== 'invalid') status.textContent = MESSAGES[result.status];
+    if (result.status !== 'invalid')
+      status.textContent =
+        result.status === 'failed' && result.reason === 'check'
+          ? 'We could not check that you are a person. Wait a moment and try again, or call us.'
+          : MESSAGES[result.status];
+    // Each check works once, so the next try needs a fresh one.
+    if (proof) (window as { turnstile?: { reset(): void } }).turnstile?.reset();
     if (result.status === 'preview') {
       showPreview(result.quote);
       // Lets the page, and the tests, read exactly what was checked. It never leaves the browser.

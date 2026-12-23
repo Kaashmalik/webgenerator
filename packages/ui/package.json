@@ -10,6 +10,7 @@
   "dependencies": {
     "@mtk/site-schema": "workspace:*",
     "@mtk/seo": "workspace:*",
+    "@mtk/interactions": "workspace:*",
     "@mtk/connect": "workspace:*",
     "astro": "7.5.3"
   }

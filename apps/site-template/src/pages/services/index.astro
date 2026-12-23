@@ -1,0 +1,31 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Drawing from '../../components/Drawing.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Layout from '../../layouts/Layout.astro';
+import { content, site } from '../../site.ts';
+
+const { title, lead } = content.pages.services;
+---
+
+<Layout title="Repairs" description={lead} crumbs={[{ name: 'Repairs', path: '/services/' }]}>
+  <PageIntro {title} {lead} />
+  <ul class="px-gutter grid gap-5 py-16 sm:grid-cols-2 lg:grid-cols-3 lg:py-24">
+    {content.units.map((unit) => (
+      <li class="bg-tint rounded-card group relative flex flex-col p-6">
+        <div class="grid h-48 items-end justify-items-center">
+          <Drawing drawing={unit.drawing} class="max-h-48" />
+        </div>
+        <h2 class="heading-sm mt-5">
+          <a class="no-underline underline-offset-4 group-hover:underline after:absolute after:inset-0" href={`/services/${unit.id}/`}>
+            {unit.title}
+          </a>
+        </h2>
+        <p class="mt-1">{unit.summary}</p>
+      </li>
+    ))}
+  </ul>
+  <CtaBand title={content.home.close.title} action={site.primaryAction}>
+    <p>{content.home.close.text}</p>
+  </CtaBand>
+</Layout>

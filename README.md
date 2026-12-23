@@ -1,6 +1,6 @@
 # MTK Codex home services websites
 
-Two demo websites, Punch List (handyman) and Dusk (outdoor lighting), and the shared parts that will build client sites.
+Three demo websites, Tally Home Repair (handyman), Dusk (outdoor lighting) and Goodhum (appliance repair), and the shared parts that build client sites. Goodhum comes from one config file: see [sites](sites/README.md).
 
 ```
 corepack pnpm install --frozen-lockfile

@@ -8,6 +8,7 @@ Branch `feature/dusk-and-service-page`. The approved home page keeps its sunset 
 | Services, and one page each for roofline, path, trees, patio, holidays and care | What is included, what we leave to other trades, how to prepare, one question, and a quote link that carries the service |
 | Gallery | Six houses and gardens drawn in code. One color choice changes all six; a Night/Day switch turns the lights off. Works without JavaScript. Below it, four stock photos |
 | Service areas | A made-up town and one evening for each side |
+| Light kits compared | Three kits from two makers, each fact from the maker's own page with a link and date. Update `checkedOn` whenever a fact is read again |
 | Questions, privacy, terms | Sample wording for review |
 | Quote | One page, three numbered sections, browser preview only |
 
@@ -23,5 +24,4 @@ Branch `feature/dusk-and-service-page`. The approved home page keeps its sunset 
 
 ## Not included
 
-- The product compatibility guide from the first plan. It needs checked facts for each brand, with sources.
 - Photo upload, live chat and real sending, as decided.

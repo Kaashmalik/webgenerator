@@ -13,13 +13,13 @@ Version 2.1, 22 December 2026. Combines the original Word plan, the phased playb
 | 2 | Homepage directions | Approved: Punch List A and Dusk A: [03-design-directions.md](03-design-directions.md) |
 | 3 | Design system and foundation | Approved: [04-foundation.md](04-foundation.md), [05-deployment.md](05-deployment.md) |
 | 4 | Punch List demo | **Approved as a local demo milestone**, commit `ad6abe2`. Not public: see the gates in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). [06-punch-list.md](06-punch-list.md) |
-| 5 | MTK Codex connection (Crisp and forms) | Local preparation **approved** at `68de2da`. **Not connected**; the first public release is browser-only: [07-lead-connection.md](07-lead-connection.md) |
+| 5 | MTK Codex connection (Crisp and forms) | Both sides built, 23 December 2026. **Not connected**: migration 0042, keys, Crisp and the staging test need the owner; the first public release is browser-only: [07-lead-connection.md](07-lead-connection.md) |
 | 6 | MTK Codex service page | Built on the local branch `feat/home-service-websites` in the `mtkcodex` repository. **Not published**: [11-service-page.md](11-service-page.md) |
-| 7 | Dusk demo | All pages built. Brand compatibility guide and owner approval open: [10-dusk.md](10-dusk.md) |
+| 7 | Dusk demo | All pages built, with the light kit guide. Owner approval open: [10-dusk.md](10-dusk.md) |
 | 8 | SEO, accessibility, performance | **Done except the manual keyboard and contrast pass.** Lighthouse mobile 97 to 100 on performance, 100 on accessibility and best practices |
-| 9 | Security and release checks | Not started |
+| 9 | Security and release checks | Review done 23 December 2026. The [release checklist](RELEASE_CHECKLIST.md) is open |
 | 10 | Deployment | Both demos on Cloudflare Pages previews (`tally-home-repair-demo.pages.dev`, `dusk-lighting-demo.pages.dev`), 22 December 2026. Custom addresses and release gates open |
-| 11 | Generator and pilot clients | Not started |
+| 11 | Generator and pilot clients | Command and third trade done: [sites/README.md](../../sites/README.md). Pilot clients open |
 
 Service growth across the demos and the agency catalog follows the [service expansion plan](MTK_Codex_Service_Expansion_Plan.md). Current state: [12-service-map.md](12-service-map.md).
 
@@ -75,16 +75,17 @@ Service growth across the demos and the agency catalog follows the [service expa
 
 **5a, local preparation:** done with made-up data. Attribution, server route, receiver rules and the isolated lab are in [07-lead-connection.md](07-lead-connection.md), with the acceptance criteria and open decisions. Photo uploads are scoped apart in [08-photo-uploads.md](08-photo-uploads.md).
 
-**5b, real connection:** the list below. Not started, needs approval.
+**5b, real connection:** the list below. The code exists on both sides; connecting needs approval.
 
 Work happens on a branch of the `mtkcodex` repository.
 
 - [ ] Owner creates a free MTK Codex Crisp workspace.
-- [ ] Protected webhook for Crisp messages: per-site key compared in constant time, Website ID matched on the server, duplicates ignored, event saved before processing.
-- [ ] Protected endpoint for demo quote forms, called by the demo's server and never by the browser.
-- [ ] Migration so the inbox accepts the new channel. Its current check allows only `web`, `whatsapp` and `email`.
-- [ ] Demo leads tagged `demo`, kept out of reports, digests, sequences and automations. Suggested deletion after 30 days.
-- [ ] `packages/connect` targets: `mtkcodex`, `jellybean`, `client-crm`, `email`.
+- [x] (Built, not deployed) Protected webhook for Crisp messages: key compared in constant time, Website ID matched on the server, duplicates ignored, event saved before processing.
+- [x] (Built, not deployed) Protected endpoint for demo quote forms, called by the demo's server and never by the browser.
+- [x] (Written, not applied) Migration 0042: a separate `demo_leads` table instead of a new inbox channel (decision 31).
+- [x] Demo leads tagged `demo`, kept out of reports, digests, sequences and automations by living in their own table. Deleted after 30 days by the daily job.
+- [x] `packages/connect` targets: `mtkcodex`, `jellybean`, `client-crm` (signed) and `email`. Live sending also needs the shared limit, the bot check and `LEADS_LIVE=yes`.
+- [ ] Staging: one test quote and one test chat arrive once, tagged `demo`.
 
 **Exit:** one test chat and one test quote each arrive once, correctly tagged. Wrong key, repeat and oversized requests are refused. Owner approves the migration and deploy.
 
@@ -104,7 +105,7 @@ Work happens on a branch of the `mtkcodex` repository.
 
 - [x] Home, roofline lighting, landscape lighting, holiday lighting, repairs and service, gallery, estimate, legal pages.
 - [x] Interactive light scene with keyboard control, reduced-motion support and a still image without JavaScript.
-- [ ] Compatibility guide. Brand names (Govee, Eufy, Lumary, Enbrighten) only as checked facts, each with source and date.
+- [x] Compatibility guide at `/guides/brands/`: two Govee kits and one eufy kit, read on the makers' own pages on 23 December 2026. Lumary and Enbrighten refused automated reading, so the page says they were not checked.
 
 - [x] Headline contrast on phones and tablets fixed: see the evidence in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
@@ -139,14 +140,14 @@ SEO 69 is the demos' deliberate `noindex` ("page is blocked from indexing"); a c
 
 ## Phase 10: deployment
 
-- [ ] Demos: Cloudflare Pages previews (`pages.dev`), then `handyman-demo.mtkcodex.tech` and `lighting-demo.mtkcodex.tech` by CNAME from the Vercel DNS.
+- [ ] Demos: Cloudflare Pages previews (`pages.dev`), then `handyman-demo`, `lighting-demo` and `appliance-demo.mtkcodex.tech` by CNAME from the Vercel DNS.
 - [ ] Client sites: Cloudflare, in the client's own domain zone. Recheck limits and prices first.
 - [ ] Written rollback tested once before launch. Errors and lead delivery checked daily for the first three days.
 
 ## Phase 11: generator and pilot clients
 
-- [ ] Command to check, build and preview a site from one config file. It never publishes by itself.
-- [ ] Proof: a third trade built from config without copying code. Garage door or appliance repair are good candidates.
+- [x] Command to check, build and preview a site from one config file: `node tools/site.mjs`. It never publishes.
+- [x] Proof: Goodhum, an appliance repair demo built from `sites/demo-appliance/site.config.ts`. A throwaway client site was also built from it (indexable, sitemap, bot check, Worker bundle).
 - [ ] 2–5 real clients with written permission for facts and photos, including one switch to Jelly Bean or the client's own CRM.
 - [ ] Record hours, defects and revisions per site. Two sites a day is a target to test, not a promise.
 

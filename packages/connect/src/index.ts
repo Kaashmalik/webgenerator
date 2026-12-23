@@ -3,11 +3,15 @@ import { leadEnvelopeSchema, quoteSubmissionSchema, type Job, type LeadEnvelope,
 export type FieldErrors = Record<string, string>;
 export type SubmitResult =
   /** Checked, but nothing left the browser. */
-  { status: 'preview' } | { status: 'received'; reference: string } | { status: 'invalid'; errors: FieldErrors } | { status: 'failed'; retryable: boolean };
+  | { status: 'preview' }
+  | { status: 'received'; reference: string }
+  | { status: 'invalid'; errors: FieldErrors }
+  | { status: 'failed'; retryable: boolean; reason?: 'check' | undefined };
 
 /** Every destination implements this one method, so forms never know which CRM they feed. */
 export interface QuoteSubmitter {
-  submit(input: unknown): Promise<SubmitResult>;
+  /** `proof` is the bot check's answer. It travels beside the quote, never inside it. */
+  submit(input: unknown, proof?: string): Promise<SubmitResult>;
 }
 
 export function checkQuote(input: unknown): { ok: true; quote: QuoteSubmission } | { ok: false; errors: FieldErrors } {
@@ -28,20 +32,27 @@ export const previewSubmitter: QuoteSubmitter = {
 
 /** The site's own server route. The browser never learns the CRM address or any key. */
 export const QUOTE_ROUTE = '/api/quote';
+export const PROOF_HEADER = 'x-turnstile-token';
 
 /** Checks in the browser first, then hands the quote to the site's own server. */
 export const serverSubmitter: QuoteSubmitter = {
-  async submit(input) {
+  async submit(input, proof = '') {
     const checked = checkQuote(input);
     if (!checked.ok) return { status: 'invalid', errors: checked.errors };
     try {
       // eslint-disable-next-line no-restricted-globals -- the single network call a page may make
-      const response = await fetch(QUOTE_ROUTE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(checked.quote) });
+      const response = await fetch(QUOTE_ROUTE, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...(proof && { [PROOF_HEADER]: proof }) },
+        body: JSON.stringify(checked.quote),
+      });
       const result = (await response.json()) as SubmitResult;
       // Only a clear "received" counts as success. Anything unexpected is a failure the visitor hears about.
       if (result.status === 'received' && response.ok) return result;
       if (result.status === 'invalid' && result.errors) return result;
-      return { status: 'failed', retryable: result.status === 'failed' && result.retryable === true };
+      return result.status === 'failed'
+        ? { status: 'failed', retryable: result.retryable === true, ...(result.reason === 'check' && { reason: 'check' }) }
+        : { status: 'failed', retryable: false };
     } catch {
       return { status: 'failed', retryable: true };
     }

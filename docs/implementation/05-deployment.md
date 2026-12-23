@@ -8,18 +8,18 @@ One Pages project per demo. Each app already has its `wrangler.jsonc` and `publi
 
 | Setting | Value |
 | --- | --- |
-| Pages project | `tally-home-repair-demo` (from `apps/demo-punch-list`), `dusk-lighting-demo` (from `apps/demo-dusk`) |
+| Pages project | `tally-home-repair-demo` (from `apps/demo-punch-list`), `dusk-lighting-demo` (from `apps/demo-dusk`), `goodhum-appliance-demo` (from `sites/demo-appliance`, build with `node tools/site.mjs build demo-appliance`) |
 | Install | `corepack pnpm install --frozen-lockfile` |
 | Build | `corepack pnpm --filter <app> run build` |
 | Output | `dist`. Pages serves `about/index.html` at `/about/`, matching Astro's `trailingSlash: 'always'`, and uses `404.html` for missing pages |
 | Node | 24 |
-| Address | `handyman-demo.mtkcodex.tech`, `lighting-demo.mtkcodex.tech` |
+| Address | `handyman-demo.mtkcodex.tech`, `lighting-demo.mtkcodex.tech`, `appliance-demo.mtkcodex.tech` |
 
 Deploy from the app folder after a build: `npx wrangler pages deploy` (Wrangler is not a project dependency). The first deploy gives a `<project>.pages.dev` address.
 
 `public/_headers` sends `noindex` and basic security headers on every path, and caches `/_astro/` files for a year. `check-build.mjs` fails if the noindex header is missing. A content security policy is a Phase 9 task, because it depends on Crisp.
 
-**Custom address, with DNS staying on Vercel:** in the Pages project, add the custom domain (for example `handyman-demo.mtkcodex.tech`). Then in Vercel DNS add a CNAME record from `handyman-demo` to `tally-home-repair-demo.pages.dev`, and from `lighting-demo` to `dusk-lighting-demo.pages.dev`. Nothing else in `mtkcodex.tech` changes.
+**Custom address, with DNS staying on Vercel:** in the Pages project, add the custom domain (for example `handyman-demo.mtkcodex.tech`). Then in Vercel DNS add a CNAME record from `handyman-demo` to `tally-home-repair-demo.pages.dev`, and from `lighting-demo` to `dusk-lighting-demo.pages.dev`, and from `appliance-demo` to `goodhum-appliance-demo.pages.dev`. Nothing else in `mtkcodex.tech` changes.
 
 Order: build, `check-build`, deploy to `pages.dev`, phone and desktop check, owner approval, then the custom address and CNAME, check again. To roll back, choose the previous deployment in the Pages dashboard and roll back to it.
 
@@ -28,7 +28,7 @@ Order: build, `check-build`, deploy to `pages.dev`, phone and desktop check, own
 One Worker with static assets per client, inside the client's own domain zone. Recheck limits and prices first.
 
 ```jsonc
-// wrangler.jsonc for a client site (created by the Phase 11 generator)
+// wrangler.jsonc for a client site without a form. With one, see sites/README.md
 {
   "name": "client-example",
   "compatibility_date": "2026-12-01",

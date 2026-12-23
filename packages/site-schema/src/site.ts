@@ -28,7 +28,7 @@ export const serviceSchema = z.object({
 export const faqSchema = z.object({ question: text(140), answer: text(600) });
 export const linkSchema = z.object({ label: text(40), href: localHref });
 
-/** Where quote requests go. Only `preview` exists in Phase 3; it sends nothing. */
+/** Where quote requests go. `preview` sends nothing. Every other one goes through the site's own server route. */
 export const leadDestinationSchema = z.enum(['preview', 'mtkcodex', 'jellybean', 'client-crm', 'email']);
 
 /** Live chat is optional. A site with `none` loads no chat code. */
@@ -66,7 +66,7 @@ export const siteSchema = z
     id: slug,
     kind: z.enum(['demo', 'client']),
     brand: text(60),
-    trade: z.enum(['handyman', 'outdoor-lighting']),
+    trade: z.enum(['handyman', 'outdoor-lighting', 'appliance-repair', 'garage-doors', 'plumbing', 'hvac', 'electrical', 'cleaning', 'moving', 'other']),
     /** The final address, used for canonical links. */
     origin: z.url({ protocol: /^https$/ }).refine((url) => new URL(url).origin === url, 'Use only https://host'),
     title: text(60),
@@ -78,7 +78,14 @@ export const siteSchema = z
     jobs: z.array(jobSchema).refine(uniqueIds, 'Job ids must be unique').default([]),
     faqs: z.array(faqSchema).default([]),
     indexable: z.boolean(),
-    leads: z.object({ destination: leadDestinationSchema }),
+    leads: z.object({
+      destination: leadDestinationSchema,
+      /** Cloudflare Turnstile's public key for this site. The secret one stays in the host's settings. */
+      turnstileSiteKey: z
+        .string()
+        .regex(/^[\w.-]{10,80}$/)
+        .optional(),
+    }),
     chat: chatSchema.default({ provider: 'none' }),
     verification: verificationSchema.optional(),
     reviews: z.array(reviewSchema).max(12).default([]),
@@ -95,6 +102,9 @@ export const siteSchema = z
     }
     if (!site.verification) fail(['verification'], 'A client site needs verified facts and photo permission');
     if (site.leads.destination === 'preview') fail(['leads', 'destination'], 'A client site needs a real lead destination');
+    // The MTK Codex endpoint takes demo requests only, so a client's customers would be turned away there.
+    if (site.leads.destination === 'mtkcodex') fail(['leads', 'destination'], 'Client leads go to the client: use email, client-crm or jellybean');
+    if (!site.leads.turnstileSiteKey) fail(['leads', 'turnstileSiteKey'], 'A form that sends needs a bot check');
     if (/^\+1\d{3}55501\d{2}$/.test(site.phone.e164)) fail(['phone', 'e164'], 'This is a fictional number');
   });
 

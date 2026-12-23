@@ -1,0 +1,105 @@
+---
+import { faultId } from '../config.ts';
+import { content, site } from '../site.ts';
+import Drawing from './Drawing.astro';
+import './finder.css';
+
+const { units, home } = content;
+const faults = units.flatMap((unit) => unit.faults.map((fault) => ({ unit, fault, id: faultId(unit, fault) })));
+const startUnit = faults.find(({ id }) => id === home.start)!.unit;
+
+/** Native radio buttons decide what shows, so it all works before any script and without one. */
+const effects = {
+  leak: ['.puddle{opacity:1;animation:seep .9s ease-out}'],
+  noise: ['.sign-noise{opacity:1}', '.body{animation:rattle .16s linear 9}'],
+  heat: ['.sign-heat{opacity:1}'],
+  spark: ['.sign-spark{opacity:1}'],
+  dirt: ['.sign-dirt{opacity:1}'],
+  dead: ['.lamp{stroke:var(--color-line)}', '.glass{fill:#77696b}'],
+};
+const css = [
+  ...units.map(({ id }) => `.finder:has(#unit-${id}:checked) #panel-${id}{display:grid}`),
+  ...faults.flatMap(({ unit, fault, id }) => {
+    const on = `.finder:has(#unit-${unit.id}:checked):has(#fault-${id}:checked)`;
+    return [`.finder:has(#fault-${id}:checked) #answer-${id}{display:block}`, ...effects[fault.sign].map((rule) => `${on} [data-unit=${unit.id}] ${rule}`)];
+  }),
+].join('');
+---
+
+<style is:inline set:html={css}></style>
+<div class="finder">
+  <fieldset class="wall pt-10 lg:pt-14">
+    <legend class="sr-only">Which appliance?</legend>
+    {/* Tallest first on wide screens; on phones two rows of three, each standing on its own line. */}
+    <div class="px-gutter grid grid-cols-3 items-end gap-x-3 gap-y-6 lg:grid-cols-6 lg:gap-x-6">
+      {units.map((unit) => (
+        <label class="pick" data-unit={unit.id}>
+          <input class="sr-only" type="radio" name="unit" id={`unit-${unit.id}`} value={unit.id} checked={unit.id === startUnit.id} autocomplete="off" />
+          <span class="tag">{unit.name}</span>
+          <Drawing drawing={unit.drawing} class="max-w-44" />
+        </label>
+      ))}
+    </div>
+    <div class="floor -mt-2" aria-hidden="true"></div>
+  </fieldset>
+
+  <div class="px-gutter bg-page py-12 lg:py-16">
+    {units.map((unit) => (
+      <section id={`panel-${unit.id}`} class="panel gap-x-[6vw] gap-y-8 lg:grid-cols-[1fr_1.35fr]" aria-label={unit.name}>
+        <fieldset>
+          <legend class="heading-lg">What is the {unit.name.toLowerCase()} doing?</legend>
+          <div class="mt-6 grid gap-2.5">
+            {unit.faults.map((fault, index) => {
+              const id = faultId(unit, fault);
+              const first = unit.id === startUnit.id ? id === home.start : index === 0;
+              return (
+                <label class="fault">
+                  <input
+                    class="size-5 accent-[var(--color-ink)]"
+                    type="radio"
+                    name={`fault-${unit.id}`}
+                    id={`fault-${id}`}
+                    value={id}
+                    checked={first}
+                    autocomplete="off"
+                  />
+                  {fault.label}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+        <div>
+          {unit.faults.map((fault) => {
+            const id = faultId(unit, fault);
+            return (
+              <div id={`answer-${id}`} class="answer">
+                <h3 class="heading-sm">Try this first. It is free.</h3>
+                <ol class="mt-3">
+                  {fault.tryFirst.map((item, index) => (
+                    <li class="border-line grid grid-cols-[2.25rem_1fr] border-t py-3.5 text-xl leading-snug">
+                      <span class="font-bold" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+                <p class="bg-wall rounded-card mt-4 p-5">
+                  <strong>Stop there if: </strong>
+                  {fault.stop}
+                </p>
+                <a
+                  class="bg-accent text-on-accent hover:bg-accent-hover rounded-control mt-6 inline-flex min-h-13 w-full items-center justify-center px-7 text-xl font-semibold no-underline sm:w-auto"
+                  href={`${site.primaryAction.href}?jobs=${id}`}
+                >
+                  Still broken? Get a quote
+                </a>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>

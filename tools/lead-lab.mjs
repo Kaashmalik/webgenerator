@@ -11,8 +11,9 @@ const { createQuoteHandler } = await import('../packages/connect/src/server.ts')
 const { createLeadReceiver } = await import('../packages/connect/src/receiver.ts');
 const { site } = await import('../apps/demo-punch-list/src/site.ts');
 
-const SITE_PORT = 4511;
-const CRM_PORT = 4512;
+// LAB_PORT picks another pair of ports when a lab is already running.
+const SITE_PORT = Number(process.env.LAB_PORT ?? 4511);
+const CRM_PORT = SITE_PORT + 1;
 const key = randomBytes(32).toString('hex');
 
 const toRequest = (req, port) =>
@@ -71,7 +72,7 @@ listen(CRM_PORT, async (req, res) => {
 // Lab website: the static lab build plus its one server route.
 const quote = createQuoteHandler({
   site,
-  destination: { url: `http://127.0.0.1:${CRM_PORT}/leads`, key },
+  destination: { via: 'signed', url: `http://127.0.0.1:${CRM_PORT}/leads`, key },
   origins: [`http://localhost:${SITE_PORT}`],
   allow: async () => true,
   visitorOf: () => 'lab',

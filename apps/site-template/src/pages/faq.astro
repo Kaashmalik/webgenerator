@@ -1,0 +1,24 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import Faq from '@mtk/ui/Faq.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { content, site } from '../site.ts';
+
+const { title, lead, groups } = content.pages.questions;
+---
+
+<Layout title="Questions" description={lead} crumbs={[{ name: 'Questions', path: '/faq/' }]}>
+  <PageIntro {title} {lead} />
+  <div class="px-gutter grid gap-16 py-16 lg:py-24">
+    {groups.map((group) => (
+      <section class="grid gap-x-[7vw] gap-y-6 lg:grid-cols-[1fr_1.5fr]">
+        <h2 class="heading-lg">{group.title}</h2>
+        <Faq items={group.items} />
+      </section>
+    ))}
+  </div>
+  <CtaBand title={content.home.close.title} action={site.primaryAction}>
+    <p>{content.home.close.text}</p>
+  </CtaBand>
+</Layout>

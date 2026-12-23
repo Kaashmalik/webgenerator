@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": { "allowImportingTsExtensions": true, "paths": { "@site-config": ["../../sites/demo-appliance/site.config.ts"] } },
+  "include": [".astro/types.d.ts", "**/*", "../../sites/*/site.config.ts"],
+  "exclude": ["dist"]
+}

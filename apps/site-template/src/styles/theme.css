@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito/wght.css';
+@import '@fontsource-variable/archivo/wght.css';
+@import '@fontsource-variable/jost/wght.css';
+@source '../../../../packages/ui/src';
+
+/* Shapes and sizes shared by every site on this template. Colors, font and corners come from each site's config (site.ts). */
+@theme {
+  --font-body: system-ui, sans-serif;
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-wall: #eeeeee;
+  --color-tint: #f4f4f4;
+  --color-ink: #111111;
+  --color-strong: #111111;
+  --color-strong-hover: #333333;
+  --color-on-strong: #ffffff;
+  --color-accent: #111111;
+  --color-accent-hover: #333333;
+  --color-on-accent: #ffffff;
+  --color-line: #cccccc;
+  --color-rule: #111111;
+  --color-menu: #ffffff;
+  --color-on-menu: #111111;
+  --color-bar: #ffffff;
+  --color-footer: #111111;
+  --color-on-footer: #ffffff;
+  --color-field: #ffffff;
+  --color-on-field: #111111;
+  --color-control: #111111;
+  --color-error: #a11d2c;
+  --color-focus: #111111;
+  --radius-control: 6px;
+  --radius-card: 6px;
+  --spacing-gutter: max(clamp(1.1rem, 4vw, 4rem), (100vw - 78rem) / 2);
+}
+@utility heading-xl {
+  font-size: clamp(2.9rem, 7.6vw, 6.6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+@utility heading-page {
+  font-size: clamp(2.5rem, 5.6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility heading-lg {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility heading-sm {
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+@utility card-shade {
+  background: linear-gradient(transparent, #000000cc 45%);
+}
+@utility text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@layer base {
+  body {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+}

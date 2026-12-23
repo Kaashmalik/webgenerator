@@ -26,7 +26,7 @@ for (const [id, label] of [
   test(`the ${id} page carries its light into the estimate`, async ({ page }) => {
     await page.goto(`${origin}/services/${id}/`);
     await page.getByRole('link', { name: 'Get a quote for this' }).click();
-    await expect(page.locator('[data-light-list] input:checked')).toHaveCount(1);
+    await expect(page.locator('[data-address-list] input:checked')).toHaveCount(1);
     await expect(light(page, label)).toBeChecked();
     expect(await previewJobs(page)).toEqual([id]);
   });
@@ -47,12 +47,12 @@ test('edited lights survive reload and Back, and match the preview', async ({ pa
   await light(page, 'A path, steps or driveway').uncheck();
   await light(page, 'A patio, deck or pergola').uncheck();
   await page.reload();
-  await expect(page.locator('[data-light-list] input:checked')).toHaveCount(0);
+  await expect(page.locator('[data-address-list] input:checked')).toHaveCount(0);
 });
 
 test('unknown lights in a link are ignored', async ({ page }) => {
   await page.goto(`${origin}/estimate/?jobs=roofline,nope,%3Cb%3E`);
-  await expect(page.locator('[data-light-list] input:checked')).toHaveCount(1);
+  await expect(page.locator('[data-address-list] input:checked')).toHaveCount(1);
 });
 
 test('lights can be chosen by keyboard', async ({ page }) => {
@@ -134,5 +134,5 @@ test('every light has a page with its scope, checks and quote steps, linked to t
   }
   // Reading pages chooses nothing.
   await page.goto(`${origin}/estimate/`);
-  await expect(page.locator('[data-light-list] input:checked')).toHaveCount(0);
+  await expect(page.locator('[data-address-list] input:checked')).toHaveCount(0);
 });

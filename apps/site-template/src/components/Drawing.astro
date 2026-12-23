@@ -1,0 +1,98 @@
+---
+import type { Unit } from '../config.ts';
+
+interface Props {
+  drawing: Unit['drawing'];
+  class?: string;
+}
+const { drawing, class: className } = Astro.props;
+/** All stand on y=300 in the same scale, so a row of them reads as one kitchen. */
+const top = { fridge: 20, oven: 128, dishwasher: 140, washer: 128, dryer: 128, microwave: 186 }[drawing];
+---
+
+<svg
+  viewBox={`-14 ${top - 26} 188 ${326 - top}`}
+  class:list={['unit', className]}
+  aria-hidden="true"
+  fill="none"
+  stroke-width="4"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  <ellipse class="puddle" cx="80" cy="298" rx="88" ry="7"></ellipse>
+  <g class="body">
+    {drawing === 'fridge' && (
+      <>
+        <path class="shell" d="M12 34q0-12 12-12h112q12 0 12 12v256H12z" />
+        <path class="shade" d="M124 24h12q10 0 10 10v254h-22z" />
+        <path class="edge" d="M12 122h136M24 290v8M136 290v8M30 60v38M30 146v66" />
+        <path class="trim" d="M62 46h36" stroke-width="7" />
+        <path class="lamp" d="M108 146h22" stroke-width="7" />
+      </>
+    )}
+    {drawing === 'oven' && (
+      <>
+        <path class="shell" d="M8 156h144v134H8z" />
+        <path class="shell" d="M8 130h144v26H8z" />
+        <path class="edge" d="M20 130v-6h34v6M106 130v-6h34v6M28 178h104M20 290v8M140 290v8" />
+        <rect class="glass" x="28" y="194" width="104" height="62" rx="6" />
+        <path class="edge" d="M40 224h80" />
+        <circle class="knob" cx="28" cy="143" r="5" />
+        <circle class="knob" cx="48" cy="143" r="5" />
+        <circle class="knob" cx="112" cy="143" r="5" />
+        <circle class="knob" cx="132" cy="143" r="5" />
+        <path class="lamp" d="M70 143h20" stroke-width="7" />
+      </>
+    )}
+    {drawing === 'dishwasher' && (
+      <>
+        <path class="shell" d="M8 142h144v140H8z" />
+        <path class="shade" d="M10 262h140v18H10z" />
+        <path class="edge" d="M8 176h144M42 194h76M8 262h144M20 282v16M140 282v16" />
+        <path class="trim" d="M22 159h34" stroke-width="7" />
+        <circle class="knob" cx="136" cy="159" r="5" />
+        <path class="lamp" d="M100 159h18" stroke-width="7" />
+      </>
+    )}
+    {(drawing === 'washer' || drawing === 'dryer') && (
+      <>
+        <path class="shell" d="M8 130h144v160H8z" />
+        <path class="edge" d="M8 164h144M20 290v8M140 290v8" />
+        <circle class="trim-fill" cx="80" cy="226" r="50" />
+        <circle class="glass" cx="80" cy="226" r="36" />
+        {drawing === 'washer' ? (
+          <path class="water" d="M46 236q8-8 17 0t17 0 17 0 17 0a36 36 0 0 1-68 0z" />
+        ) : (
+          <path class="edge drum" d="M80 200v14M60 240l12-8M100 240l-12-8" />
+        )}
+        <circle class="knob" cx="128" cy="147" r="8" />
+        <path class="lamp" d="M80 147h22" stroke-width="7" />
+        <path class="trim" d="M22 147h28" stroke-width="7" />
+      </>
+    )}
+    {drawing === 'microwave' && (
+      <>
+        <path class="shell" d="M8 188h144v84H8z" />
+        <rect class="glass" x="22" y="202" width="86" height="56" rx="6" />
+        <path class="edge" d="M118 188v84M0 278h160M24 278v20M136 278v20" />
+        <circle class="knob" cx="135" cy="242" r="9" />
+        <path class="lamp" d="M127 208h16" stroke-width="7" />
+      </>
+    )}
+  </g>
+  <g class="sign sign-noise">
+    <path d={`M-6 ${top + 40}q-7 12 0 24t0 24M166 ${top + 40}q7 12 0 24t0 24`}></path>
+  </g>
+  <g class="sign sign-heat">
+    <path d={`M52 ${top - 4}q-7-8 0-14M80 ${top - 4}q-7-8 0-14M108 ${top - 4}q-7-8 0-14`}></path>
+  </g>
+  <g class="sign sign-spark">
+    <path d="M58 214l12 12-10 6 14 14M88 210l-6 14 10 4-8 16"></path>
+  </g>
+  <g class="sign sign-dirt">
+    <circle cx="48" cy="206" r="4"></circle>
+    <circle cx="74" cy="226" r="5"></circle>
+    <circle cx="104" cy="210" r="4"></circle>
+    <circle cx="94" cy="246" r="4"></circle>
+  </g>
+</svg>

@@ -2,8 +2,9 @@ import { consentTextFor, type LeadEnvelope, type Site } from '@mtk/site-schema';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { serverSubmitter } from './index.ts';
 import { createLeadReceiver } from './receiver.ts';
-import { assertLocal, createQuoteHandler, type QuoteHandlerOptions } from './server.ts';
+import { createQuoteHandler, type QuoteHandlerOptions } from './server.ts';
 import { HEADERS, sign } from './signature.ts';
+import { assertLocal } from './targets.ts';
 
 const key = 'k'.repeat(40);
 const NOW = Date.parse('2026-12-22T10:00:00.000Z');
@@ -41,7 +42,7 @@ function lab(change: Partial<QuoteHandlerOptions> = {}) {
   };
   const handle = createQuoteHandler({
     site,
-    destination: { url: 'http://127.0.0.1:9/leads', key },
+    destination: { via: 'signed', url: 'http://127.0.0.1:9/leads', key },
     origins: ['http://localhost:4511'],
     allow: async () => true,
     visitorOf: () => 'v',
@@ -121,7 +122,7 @@ describe('site server route', () => {
   it('will not start with a live address or a short key', () => {
     for (const url of ['https://mtkcodex.tech/api', 'http://127.0.0.1.evil.example/', 'https://localhost/'])
       expect(() => assertLocal(url)).toThrow(/not approved/);
-    expect(() => lab({ destination: { url: 'http://localhost:1/', key: 'short' } })).toThrow(/32/);
+    expect(() => lab({ destination: { via: 'signed', url: 'http://localhost:1/', key: 'short' } })).toThrow(/32/);
   });
 });
 

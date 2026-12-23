@@ -92,6 +92,11 @@ const quote = { label: site.primaryAction.label, href: site.primaryAction.href }
           <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/service-areas/">
             See where we work
           </a>
+          {['roofline', 'holidays'].includes(service.id) && (
+            <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/guides/brands/">
+              Compare light kits
+            </a>
+          )}
         </p>
       </div>
       <Faq items={detail.faqs} />

@@ -2,7 +2,7 @@
 import { site } from '../../site.ts';
 ---
 
-<fieldset class="bg-field text-on-field rounded-card p-5 sm:p-6" data-light-list data-jobs={JSON.stringify(site.jobs)}>
+<fieldset class="bg-field text-on-field rounded-card p-5 sm:p-6" data-address-list data-jobs={JSON.stringify(site.jobs)}>
   <legend class="sr-only">What should we light?</legend>
   <ul class="sm:grid sm:grid-cols-2 sm:gap-x-8">
     {site.jobs.map((job) => (
@@ -17,5 +17,5 @@ import { site } from '../../site.ts';
 </fieldset>
 
 <script>
-  import './light-list.client.ts';
+  import '@mtk/ui/address-list.client.ts';
 </script>

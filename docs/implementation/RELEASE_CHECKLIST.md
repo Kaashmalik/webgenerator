@@ -12,9 +12,9 @@
 | Real Safari on an iPhone or Mac | **Open, final check.** Never tested. WebKit on Windows does not count |
 | Lead figures in Git history | **Done.** The public repository (github.com/Kaashmalik/webgenerator) was started on 22 December 2026 from two clean commits taken from the MTK Codex handoff branch. Commit `cd4a306` is not in it, and no file in either commit holds lead figures |
 | Service scope | **Open.** Sample copy on both demos, pending client confirmation |
-| Lighting compatibility guide | **Open.** Needs checked facts for each brand, with sources |
+| Lighting compatibility guide | **Done**, 23 December 2026, for Govee and eufy. Lumary and Enbrighten not checked |
 | Missing photos | **Open.** Garage door before and after, furniture being assembled, indoor painting. List: [12-service-map.md](12-service-map.md) |
-| Final browser run | **Open.** The table below is from an older commit. Chrome passed 156 of 156 with the service pages on 22 December 2026; Edge, Firefox and WebKit have not run on them |
+| Final browser run | **Open.** The table below is from an older commit. On 23 December 2026 Chrome passed all 188 tests on the three demos. Goodhum also passed in Edge and WebKit. Edge, Firefox and WebKit have not run on the newer Tally and Dusk pages |
 | GitHub CI | **Pending.** Has never run |
 
 **Browser results**, 22 December 2026, on this Windows computer, both demos, all with emulated screen sizes

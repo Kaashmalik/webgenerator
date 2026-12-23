@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import { defineConfig } from '@playwright/test';
 
 const ci = Boolean(process.env['CI']);
@@ -20,7 +21,8 @@ const server = (app: string, port: number) => ({
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: ci ? 2 : browser === 'firefox' ? 3 : 6,
+  // Each worker is a whole browser. With more than half the cores in use, tests fail from waiting, not from bugs.
+  workers: ci ? 2 : Math.max(1, Math.min(browser === 'firefox' ? 3 : 6, Math.floor(availableParallelism() / 2))),
   forbidOnly: ci,
   timeout: 45_000,
   reporter: [['list']],
@@ -28,6 +30,7 @@ export default defineConfig({
   webServer: [
     server('demo-punch-list', 4501),
     server('demo-dusk', 4502),
-    { command: 'node tools/lead-lab.mjs', url: 'http://127.0.0.1:4511/', reuseExistingServer: !ci, timeout: 30_000 },
+    { command: 'node tools/site.mjs preview demo-appliance --port 4503', url: 'http://127.0.0.1:4503/', reuseExistingServer: !ci, timeout: 30_000 },
+    { command: 'node tools/lead-lab.mjs', url: `http://127.0.0.1:${process.env['LAB_PORT'] ?? 4511}/`, reuseExistingServer: !ci, timeout: 30_000 },
   ],
 });

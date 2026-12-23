@@ -1,0 +1,64 @@
+---
+import gabarito from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import type { Crumb } from '@mtk/seo';
+import BaseLayout from '@mtk/ui/BaseLayout.astro';
+import SiteHeader from '@mtk/ui/SiteHeader.astro';
+import { content, lookCss, site } from '../site.ts';
+import '../styles/theme.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  crumbs?: Crumb[];
+}
+const fontUrl = { gabarito, archivo, jost }[content.look.font];
+const [name = site.brand, ...rest] = site.brand.split(' ');
+---
+
+<BaseLayout {site} themeColor={content.look.colors.wall} {...Astro.props}>
+  <Fragment slot="head">
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={lookCss}></style>
+  </Fragment>
+  <div slot="header" class="bg-wall">
+    <SiteHeader {site}>
+      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <span class="leading-none whitespace-nowrap">
+        <span class="text-2xl font-bold tracking-tight">{name}</span>
+        {rest.length > 0 && <span class="hidden text-base min-[25rem]:inline"> {rest.join(' ')}</span>}
+      </span>
+    </SiteHeader>
+  </div>
+  <slot />
+  <div slot="footer" class="mb-4 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+    <nav aria-label="Repairs">
+      <h2 class="font-bold">Repairs</h2>
+      <ul>
+        {site.services.map((service) => (
+          <li>
+            <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={service.href}>
+              {service.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="font-bold">Hours</h2>
+      {content.hours.map((line) => (
+        <p class="mt-2">{line}</p>
+      ))}
+      <nav aria-label="More" class="mt-4 flex flex-wrap gap-x-6">
+        <a class="text-link min-w-11" href="/privacy/">
+          Privacy
+        </a>
+        <a class="text-link min-w-11" href="/terms/">
+          Terms
+        </a>
+      </nav>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,6 +1,6 @@
 # Phase 5: lead connection, local preparation
 
-**State:** built and tested on this computer with made-up people. Nothing is connected. The published demo build still sends nothing.
+**State:** built and tested on this computer with made-up people, on both sides since 23 December 2026. Nothing is connected. The published demo build still sends nothing.
 
 ```
 Browser  -- POST /api/quote, same website, no key -->  Site server route  -- signed lead -->  CRM endpoint
@@ -39,7 +39,7 @@ Code: `packages/connect/src/attribution.ts`. It fills `landingPage` and `utm` in
 
 **Logs** hold a code, the submission id and a status. No names, numbers or messages.
 
-**Two locks against going live by accident:** the route refuses to start with any address that is not this computer, and `check-build.mjs` fails if a demo build would send, or contains server code.
+**Locks against going live by accident:** a destination must be marked live, which only `cloudflare.ts` does, and only with `LEADS_LIVE=yes` and every other setting present; `check-build.mjs` fails if a demo build would send, or contains server code.
 
 ## Isolated test flow
 
@@ -62,9 +62,10 @@ New random keys each run, leads in memory only, both servers reachable from this
 - [x] A CRM failure is never shown as success, and the visitor's text stays in the form.
 - [x] **OI-1 regression test passes.** Fixed; `test.fail()` removed. See [06-punch-list.md](06-punch-list.md).
 - [x] Owner decisions below are made.
-- [ ] **Required before any real submission:** shared rate limit and bot check on the public route. The local lab has neither.
-- [ ] MTK Codex endpoint, inbox channel and migration built in that repository, on a branch, against a separate staging database.
-- [ ] Email alert when a lead cannot be delivered.
+- [x] Shared rate limit and bot check on the public route (`cloudflare.ts`, `limits.sql`): 8 requests an hour per visitor, Turnstile checked on the server. Tested with a real SQLite and a stand-in for Turnstile, not yet on Cloudflare. The local lab has neither.
+- [x] MTK Codex endpoint, Crisp webhook and migration 0042 built on `feat/home-service-websites` (`docs/DEMO_LEADS.md` there). All migrations apply on an in-memory Postgres, and a lead signed here passes the checks there.
+- [ ] The same on a separate staging database.
+- [x] Email alert when a lead cannot be delivered, without personal details. Not yet sent for real.
 - [ ] One test quote and one test chat arrive once, tagged `demo`, in staging.
 
 ## Owner decisions, 22 December 2026

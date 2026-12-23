@@ -7,7 +7,8 @@
     ".": "./src/index.ts",
     "./attribution": "./src/attribution.ts",
     "./server": "./src/server.ts",
-    "./receiver": "./src/receiver.ts"
+    "./receiver": "./src/receiver.ts",
+    "./cloudflare": "./src/cloudflare.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

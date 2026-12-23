@@ -1,0 +1,60 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site.ts';
+
+const { destination, turnstileSiteKey } = site.leads;
+const sends = destination !== 'preview';
+/** One text for each way a form can work, so this page always matches what the site does. */
+const sections = [
+  {
+    title: 'The repairs you choose',
+    text: 'On the quote page they appear in the page address, so they are still there after a reload. Anyone you send that link to can see them.',
+  },
+  sends
+    ? {
+        title: 'The quote form',
+        text: `When you send it, your answers go to ${site.kind === 'demo' ? 'MTK Codex, who made this sample website' : site.brand}${destination === 'email' ? ' by email' : ''}, so they can reply. This website keeps no copy. To have your request deleted, call ${site.phone.display}.`,
+      }
+    : { title: 'The quote form', text: 'Your browser checks it and shows you the result. It goes no further, and it is gone when you leave the page.' },
+  {
+    title: 'Where your visit started',
+    text: 'For this tab only, your browser remembers the first page you opened and the campaign name in its link, if there was one. It becomes part of the quote request.',
+  },
+  ...(turnstileSiteKey
+    ? [
+        {
+          title: 'Checking that you are a person',
+          text: 'The quote page uses Cloudflare Turnstile, which looks at technical signals from your browser to stop automated spam. To limit repeated sending we keep a scrambled code made from your internet address, not the address itself, until your next visit after an hour or until it is cleared.',
+        },
+      ]
+    : []),
+  {
+    title: 'Cookies and tracking',
+    text: 'This website sets no cookies of its own and has no analytics, ads or live chat. The company that hosts it may keep standard access logs.',
+  },
+];
+---
+
+<Layout
+  title="Privacy"
+  description={`What ${site.brand} does with what you type on this website, and what it does not collect.`}
+  crumbs={[{ name: 'Privacy', path: '/privacy/' }]}
+>
+  <PageIntro
+    title="What happens to what you type"
+    lead={
+      sends
+        ? 'It is used to answer your request, and for nothing else.'
+        : 'This is a sample website. Nothing you put in the quote form is sent or stored by us.'
+    }
+  />
+  <div class="px-gutter grid gap-9 py-16 text-xl">
+    {sections.map((section) => (
+      <section>
+        <h2 class="heading-sm">{section.title}</h2>
+        <p class="mt-2 max-w-prose">{section.text}</p>
+      </section>
+    ))}
+  </div>
+</Layout>

@@ -1,8 +1,8 @@
 import { cleanJobIds, resolveJobs, withJobs, type JobLike } from '@mtk/interactions';
 
-// A service page links here with its light already chosen. The address follows every change, so reload, Back and a
+// A service page links here with its job already chosen. The address follows every change, so reload, Back and a
 // shared link all show the latest choice, and nothing needs browser storage.
-const list = document.querySelector<HTMLElement>('[data-light-list]');
+const list = document.querySelector<HTMLElement>('[data-address-list]');
 const jobs = JSON.parse(list?.dataset.jobs ?? '[]') as JobLike[];
 if (list && jobs.length) {
   const boxes = [...list.querySelectorAll<HTMLInputElement>('input[name=jobIds]')];

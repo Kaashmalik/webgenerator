@@ -1,19 +1,23 @@
-import { consentTextFor, type Site } from '@mtk/site-schema';
+import { consentTextFor, type LeadEnvelope, type Site } from '@mtk/site-schema';
 import { readLimited } from './body.ts';
 import { checkQuote, toLeadEnvelope, type SubmitResult } from './index.ts';
-import { HEADERS, sign } from './signature.ts';
+import { targetFor, type Destination } from './targets.ts';
 
-// SERVER ONLY. Holds the signing key. No page script may import this file; tools/check-build.mjs checks the built sites.
+// SERVER ONLY. Holds the keys. No page script may import this file; tools/check-build.mjs checks the built sites.
 
 export type QuoteHandlerOptions = {
   site: Site;
   /** Where leads go, and the key for this one site. Both come from the server's own settings. */
-  destination: { url: string; key: string };
+  destination: Destination;
   /** Addresses allowed to send this form, for example https://handyman-demo.mtkcodex.tech */
   origins: readonly string[];
   /** Says whether this visitor may send now. Must be shared between server copies once public. */
   allow: (visitor: string) => Promise<boolean>;
   visitorOf: (request: Request) => string;
+  /** The bot check. Required for any live destination; the local lab has none. */
+  human?: (request: Request) => Promise<boolean>;
+  /** Told when a checked lead could not be delivered, so a person can act. Gets no personal details. */
+  alert?: (event: { code: string; submissionId: string; status?: number }) => Promise<void>;
   /** Codes and ids only. Never pass names, numbers or messages to it. */
   log?: (event: { code: string; submissionId?: string; status?: number }) => void;
   fetch?: (url: string, init: RequestInit) => Promise<Response>;
@@ -26,35 +30,34 @@ const reply = (result: SubmitResult, status = HTTP[result.status]) =>
   new Response(JSON.stringify(result), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const refuse = (status: number, retryable = false) => reply({ status: 'failed', retryable }, status);
 
-/** Until the owner approves a live connection, leads can only go to this computer. */
-export function assertLocal(url: string): void {
-  const { protocol, hostname } = new URL(url);
-  if (protocol !== 'http:' || !['localhost', '127.0.0.1'].includes(hostname))
-    throw new Error('Live lead destinations are not approved yet. Use a local test address.');
-}
-
 /** The one place a quote crosses from the public internet to a CRM. */
 export function createQuoteHandler(options: QuoteHandlerOptions): (request: Request) => Promise<Response> {
-  const { site, destination, origins, allow, visitorOf, log = () => {}, fetch: send = globalThis.fetch, now = Date.now, timeoutMs = 5000 } = options;
-  assertLocal(destination.url);
-  if (destination.key.length < 32) throw new Error('A signing key needs at least 32 characters');
+  const {
+    site,
+    destination,
+    origins,
+    allow,
+    visitorOf,
+    human,
+    alert,
+    log = () => {},
+    fetch: send = globalThis.fetch,
+    now = Date.now,
+    timeoutMs = 5000,
+  } = options;
+  const target = targetFor(destination);
+  if (target.live && !human) throw new Error('A live destination needs a bot check');
 
-  const deliver = async (body: string): Promise<number> => {
-    const time = String(now());
-    const response = await send(destination.url, {
-      method: 'POST',
-      redirect: 'error',
-      signal: AbortSignal.timeout(timeoutMs),
-      headers: {
-        'content-type': 'application/json',
-        [HEADERS.site]: site.id,
-        [HEADERS.time]: time,
-        [HEADERS.signature]: await sign(destination.key, site.id, time, body),
-      },
-      body,
-    });
+  const deliver = async (lead: LeadEnvelope): Promise<number> => {
+    const { url, headers, body } = await target.request(lead, String(now()));
+    const response = await send(url, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs), headers, body });
     await response.body?.cancel();
     return response.status;
+  };
+  /** The visitor already hears that it failed. A broken alert must not change that answer. */
+  const giveUp = async (event: { code: string; submissionId: string; status?: number }, retryable: boolean) => {
+    await alert?.(event).catch(() => log({ code: 'alert_failed', submissionId: event.submissionId }));
+    return refuse(502, retryable);
   };
 
   return async (request) => {
@@ -77,22 +80,28 @@ export function createQuoteHandler(options: QuoteHandlerOptions): (request: Requ
     // The stored consent must be the sentence this site really shows.
     if (quote.consentText !== consentTextFor(site)) return reply({ status: 'invalid', errors: { consentText: 'Consent text does not match' } });
 
+    // After the form is known to be good: a check can be used only once, and a typing mistake should not spend it.
+    if (human && !(await human(request))) return reply({ status: 'failed', retryable: true, reason: 'check' }, 403);
+
     const { submissionId } = quote;
-    const body = JSON.stringify(toLeadEnvelope(site, quote));
+    const lead = toLeadEnvelope(site, quote);
+    let last: { code: string; submissionId: string; status?: number } = { code: 'lead_unreachable', submissionId };
     // Two tries. The receiver ignores a repeated submissionId, so a lost answer cannot create two leads.
     for (let attempt = 1; attempt <= 2; attempt += 1) {
       try {
-        const status = await deliver(body);
+        const status = await deliver(lead);
         if (status >= 200 && status < 300) {
           log({ code: 'lead_delivered', submissionId, status });
           return reply({ status: 'received', reference: submissionId.slice(0, 8).toUpperCase() });
         }
-        log({ code: 'lead_refused', submissionId, status });
-        if (status < 500 && status !== 429) return refuse(502);
+        last = { code: 'lead_refused', submissionId, status };
+        log(last);
+        if (status < 500 && status !== 429) return giveUp(last, false);
       } catch {
-        log({ code: 'lead_unreachable', submissionId });
+        last = { code: 'lead_unreachable', submissionId };
+        log(last);
       }
     }
-    return refuse(502, true);
+    return giveUp(last, true);
   };
 }

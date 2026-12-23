@@ -1,0 +1,151 @@
+/* The drawings, and the fault finder built from native radio buttons. Which panel shows is set per site in Finder.astro. */
+.unit {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.unit .shell {
+  fill: #ffffff;
+  stroke: var(--color-ink);
+}
+.unit .shade {
+  fill: var(--color-line);
+  opacity: 0.55;
+}
+.unit .edge {
+  stroke: var(--color-ink);
+}
+.unit .glass {
+  fill: var(--color-ink);
+  stroke: var(--color-ink);
+}
+.unit .water {
+  fill: var(--color-tint);
+}
+.unit .trim-fill {
+  fill: var(--color-tint);
+  stroke: var(--color-ink);
+}
+.unit .trim {
+  stroke: var(--color-line);
+}
+.unit .knob {
+  fill: var(--color-tint);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+.unit .lamp {
+  stroke: var(--color-accent);
+}
+.unit .drum {
+  stroke: var(--color-tint);
+}
+.unit .puddle,
+.unit .sign {
+  opacity: 0;
+}
+.unit .puddle {
+  fill: #5fb6c9;
+}
+.unit .sign {
+  stroke: var(--color-accent);
+  stroke-width: 5;
+}
+.unit .sign-dirt {
+  fill: #b98a5a;
+  stroke: none;
+}
+.unit .sign-spark {
+  stroke: #ffd23f;
+}
+
+.wall {
+  overflow-x: clip;
+  background: var(--color-wall);
+}
+.floor {
+  height: clamp(2.5rem, 6vw, 5rem);
+  border-top: 4px solid var(--color-ink);
+  background: conic-gradient(var(--color-ink) 25%, #ffffff 0 50%, var(--color-ink) 0 75%, #ffffff 0) 0 0 / clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5rem);
+}
+.pick {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+  align-content: end;
+  justify-items: center;
+}
+.pick .unit {
+  transform-origin: 50% 100%;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.pick .tag {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pick:hover .tag {
+  border-color: var(--color-ink);
+}
+.pick:has(:checked) .tag {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+.pick:has(:checked) .unit {
+  transform: scale(1.06);
+}
+.pick:has(:focus-visible) .tag,
+.fault:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.fault {
+  display: flex;
+  min-height: 3.25rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.fault:hover {
+  border-color: var(--color-ink);
+}
+.fault:has(:checked) {
+  border-color: var(--color-ink);
+  background: var(--color-tint);
+}
+.panel,
+.answer {
+  display: none;
+}
+@keyframes rattle {
+  25% {
+    translate: -2px 0;
+    rotate: -0.6deg;
+  }
+  75% {
+    translate: 2px 0;
+    rotate: 0.6deg;
+  }
+}
+@keyframes seep {
+  from {
+    transform: scaleX(0.2);
+  }
+}
+.unit .body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.unit .puddle {
+  transform-box: fill-box;
+  transform-origin: center;
+}

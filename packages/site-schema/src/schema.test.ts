@@ -22,7 +22,7 @@ const client: SiteInput = {
   kind: 'client',
   phone: { display: '(212) 736-5000', e164: '+12127365000' },
   indexable: true,
-  leads: { destination: 'client-crm' },
+  leads: { destination: 'client-crm', turnstileSiteKey: '1x00000000000000000000AA' },
   verification: { verifiedBy: 'QA', verifiedOn: '2026-12-22', permissionForPhotos: true },
 };
 const errorsOf = (input: unknown) => siteSchema.safeParse(input).error?.issues.map((i) => i.path.join('.')) ?? [];
@@ -43,7 +43,10 @@ describe('site config', () => {
     const { verification: _unused, ...unverified } = client;
     expect(errorsOf(unverified)).toEqual(['verification']);
     expect(errorsOf({ ...client, phone: demo.phone })).toEqual(['phone.e164']);
-    expect(errorsOf({ ...client, leads: { destination: 'preview' } })).toEqual(['leads.destination']);
+    const { turnstileSiteKey } = client.leads;
+    expect(errorsOf({ ...client, leads: { destination: 'preview', turnstileSiteKey } })).toEqual(['leads.destination']);
+    expect(errorsOf({ ...client, leads: { destination: 'mtkcodex', turnstileSiteKey } })).toEqual(['leads.destination']);
+    expect(errorsOf({ ...client, leads: { destination: 'email' } })).toEqual(['leads.turnstileSiteKey']);
   });
   it('takes real reviews with a source link on a client site, and refuses any on a demo', () => {
     const review = {

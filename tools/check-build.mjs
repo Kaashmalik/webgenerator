@@ -4,13 +4,17 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const apps = ['demo-punch-list', 'demo-dusk'];
+/** Published demos, and where each one is built. */
+const folders = { 'demo-punch-list': 'apps/demo-punch-list', 'demo-dusk': 'apps/demo-dusk', 'demo-appliance': 'sites/demo-appliance' };
+const apps = Object.keys(folders);
 /** Kilobytes before compression. Most of js is form validation, loaded only when a visitor sends the form. Raising one is a decision to record, not a fix. */
 const LIMITS = { css: 45, js: 110, largestAvif: 260 };
+/** Makers whose pages back the facts in the Dusk light kit guide. Plain links; they load nothing. */
+const SOURCES = new Set(['us.govee.com', 'www.eufy.com']);
 const problems = [];
 
 for (const app of apps) {
-  const dist = path.join(root, 'apps', app, 'dist');
+  const dist = path.join(root, folders[app], 'dist');
   const files = (await readdir(dist, { recursive: true })).map((file) => file.replaceAll('\\', '/'));
   const pages = new Map();
   for (const file of files.filter((name) => name.endsWith('.html'))) pages.set(file, await readFile(path.join(dist, file), 'utf8'));
@@ -26,8 +30,10 @@ for (const app of apps) {
     if (new Set(ids).size !== ids.length) fail(file, `repeated ids: ${ids.filter((id, i) => ids.indexOf(id) !== i)}`);
     for (const [tag] of html.matchAll(/<img[^>]*>/g))
       if (!/\salt(=|[\s>])/.test(tag) || !/\swidth=/.test(tag)) fail(file, `image needs alt and width: ${tag.slice(0, 90)}`);
-    // The only outside address allowed is the plain sales link to MTK Codex. It loads nothing.
-    const own = html.replaceAll(/<a [^>]*href="https:\/\/www\.mtkcodex\.tech\/contact"[^>]*>/g, '');
+    // The only outside addresses allowed are the plain sales link to MTK Codex and the sources of the kit guide. They load nothing.
+    const own = html
+      .replaceAll(/<a [^>]*href="https:\/\/www\.mtkcodex\.tech\/contact"[^>]*>/g, '')
+      .replaceAll(/<a [^>]*href="([^"]+)"[^>]*data-source[^>]*>/g, (tag, url) => (SOURCES.has(new URL(url, 'https://none').hostname) ? '' : tag));
     for (const [, url] of own.matchAll(/(?:src|srcset|href)="(https?:\/\/[^"]+)"/g))
       if (!html.includes(`<link rel="canonical" href="${url}"`)) fail(file, `loads or links to another site: ${url}`);
     for (const [, href] of html.matchAll(/\shref="([^"]+)"/g)) {
@@ -46,7 +52,7 @@ for (const app of apps) {
   const inlineCss = [...pages.values()].map((html) =>
     sum([...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(([, css]) => Buffer.byteLength(css) / 1024)),
   );
-  const report = { css: Math.max(0, ...inlineCss) + sum(await size('.css')), js: sum(await size('.js')), largestAvif: Math.max(...(await size('.avif'))) };
+  const report = { css: Math.max(0, ...inlineCss) + sum(await size('.css')), js: sum(await size('.js')), largestAvif: Math.max(0, ...(await size('.avif'))) };
   for (const [key, value] of Object.entries(report)) if (value > LIMITS[key]) fail('', `${key} is ${value.toFixed(0)} KB, limit ${LIMITS[key]} KB`);
   console.log(
     `${app}: ${pages.size} pages, ${Object.entries(report)
@@ -62,6 +68,7 @@ for (const app of apps) {
     if (/x-mtk-(signature|time|site)|signing key/i.test(text)) fail(file, 'contains server-only lead code');
   }
 
+  if (!files.includes('font-license.txt')) fail('font-license.txt', 'needs the license of its fonts');
   // Cloudflare sends these headers. Without the file, search engines could index a demo.
   const headers = files.includes('_headers') ? await readFile(path.join(dist, '_headers'), 'utf8') : '';
   if (!/^\/\*\n(?:\s+.+\n)*?\s+X-Robots-Tag: noindex, nofollow$/m.test(headers.replaceAll('\r', '')))
@@ -81,7 +88,7 @@ for (const app of apps) {
 // Every photo in an app must be approved in the manifest.
 const manifest = JSON.parse(await readFile(path.join(root, 'media/manifest.json'), 'utf8'));
 for (const app of apps)
-  for (const file of await readdir(path.join(root, 'apps', app, 'src/assets/photos'))) {
+  for (const file of await readdir(path.join(root, folders[app], 'src/assets/photos')).catch(() => [])) {
     const photo = manifest.find((item) => `${item.id}.jpg` === file);
     if (photo?.status !== 'approved' || !photo.usedBy?.includes(app)) problems.push(`${app}/${file}: not approved for this app in media/manifest.json`);
   }

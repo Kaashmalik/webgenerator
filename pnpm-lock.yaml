@@ -305,6 +305,52 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  apps/site-template:
+    dependencies:
+      '@fontsource-variable/archivo':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/gabarito':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/jost':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@mtk/connect':
+        specifier: workspace:*
+        version: link:../../packages/connect
+      '@mtk/seo':
+        specifier: workspace:*
+        version: link:../../packages/seo
+      '@mtk/site-schema':
+        specifier: workspace:*
+        version: link:../../packages/site-schema
+      '@mtk/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      astro:
+        specifier: 7.5.3
+        version: 7.5.3(@types/node@24.19.5)(@typescript-eslint/types@8.76.0)(jiti@2.7.0)(yaml@2.9.1)
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@24.19.5)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@astrojs/check':
+        specifier: 0.9.12
+        version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.3))(prettier@3.10.3)(typescript@5.9.3)
+      '@tailwindcss/vite':
+        specifier: 4.3.5
+        version: 4.3.5(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+      tailwindcss:
+        specifier: 4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   packages/connect:
     dependencies:
       '@mtk/site-schema':
@@ -337,6 +383,9 @@ importers:
       '@mtk/connect':
         specifier: workspace:*
         version: link:../connect
+      '@mtk/interactions':
+        specifier: workspace:*
+        version: link:../interactions
       '@mtk/seo':
         specifier: workspace:*
         version: link:../seo
@@ -730,6 +779,9 @@ packages:
 
   '@fontsource-variable/archivo@5.3.1':
     resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
+
+  '@fontsource-variable/gabarito@5.3.1':
+    resolution: {integrity: sha512-jQLTDOGzJ/45XxKIVjtjzznNn9Q2f5X8LAYkFTrjP0jPd9BYL6RAxTkbLUCQ6r5S0z0Ebmvjqw9654qzN96EHQ==}
 
   '@fontsource-variable/jost@5.3.1':
     resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
@@ -3102,6 +3154,8 @@ snapshots:
       levn: 0.4.1
 
   '@fontsource-variable/archivo@5.3.1': {}
+
+  '@fontsource-variable/gabarito@5.3.1': {}
 
   '@fontsource-variable/jost@5.3.1': {}
 

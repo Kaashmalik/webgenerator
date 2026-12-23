@@ -1,0 +1,28 @@
+---
+import CtaBand from '@mtk/ui/CtaBand.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+import { content, site } from '../site.ts';
+
+const { title, lead, zones, outside } = content.pages.areas;
+---
+
+<Layout title="Service areas" description={lead} crumbs={[{ name: 'Service areas', path: '/service-areas/' }]}>
+  <PageIntro {title} {lead} />
+  <section class="px-gutter py-16 lg:py-24">
+    <h2 class="sr-only">Areas</h2>
+    <ul>
+      {zones.map((zone) => (
+        <li class="border-rule grid gap-x-10 gap-y-1 border-t-4 py-7 md:grid-cols-[1.2fr_1fr_1.6fr]">
+          <h3 class="heading-lg">{zone.name}</h3>
+          <p class="text-xl font-semibold">{zone.when}</p>
+          <p class="text-xl">{zone.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 max-w-prose text-xl">{outside}</p>
+  </section>
+  <CtaBand title={content.home.close.title} action={site.primaryAction}>
+    <p>{content.home.close.text}</p>
+  </CtaBand>
+</Layout>

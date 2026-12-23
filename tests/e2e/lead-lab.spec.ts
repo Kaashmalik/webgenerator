@@ -1,8 +1,9 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 
 // The whole path on this computer with made-up people: lab website, its server route, fake CRM. See tools/lead-lab.mjs.
-const site = 'http://localhost:4511';
-const crm = 'http://127.0.0.1:4512';
+const port = Number(process.env['LAB_PORT'] ?? 4511);
+const site = `http://localhost:${port}`;
+const crm = `http://127.0.0.1:${port + 1}`;
 type Lead = { siteId: string; isDemo: boolean; jobs: { id: string; label: string }[]; submission: Record<string, unknown> & { jobIds: string[] } };
 const leads = async (request: APIRequestContext) => (await (await request.get(`${crm}/lab/leads`)).json()) as Lead[];
 const mode = (request: APIRequestContext, is: string) => request.post(`${crm}/lab/mode?is=${is}`);
@@ -22,7 +23,7 @@ test.beforeEach(async ({ request }) => {
 
 test('one lead arrives with the shown jobs, the first landing and the demo tag', async ({ page, request }) => {
   const outside: string[] = [];
-  page.on('request', (r) => !/^(http:\/\/localhost:4511\/|data:|blob:)/.test(r.url()) && outside.push(r.url()));
+  page.on('request', (r) => !r.url().startsWith(`${site}/`) && !/^(data|blob):/.test(r.url()) && outside.push(r.url()));
   await page.goto(`${site}/services/doors/?utm_source=google&utm_medium=cpc&utm_campaign=doors`);
   await page.getByRole('checkbox', { name: /Sticking door/ }).check();
   await page.goto(`${site}/faq/?utm_source=later`);
