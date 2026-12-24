@@ -1,6 +1,6 @@
 // Cloudflare Pages project: serves the built files only. Deploying needs the owner's yes each time.
 {
-  "name": "goodhum-appliance-demo",
+  "name": "mendwell-appliance-demo",
   "compatibility_date": "2026-12-01",
   "pages_build_output_dir": "./dist",
 }

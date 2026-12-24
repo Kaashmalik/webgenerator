@@ -8,7 +8,7 @@ One Pages project per demo. Each app already has its `wrangler.jsonc` and `publi
 
 | Setting | Value |
 | --- | --- |
-| Pages project | `tally-home-repair-demo` (from `apps/demo-punch-list`), `dusk-lighting-demo` (from `apps/demo-dusk`), `goodhum-appliance-demo` (from `sites/demo-appliance`, build with `node tools/site.mjs build demo-appliance`) |
+| Pages project | `tally-home-repair-demo` (from `apps/demo-punch-list`), `dusk-lighting-demo` (from `apps/demo-dusk`), `mendwell-appliance-demo` (from `sites/demo-appliance`, build with `node tools/site.mjs build demo-appliance`) |
 | Install | `corepack pnpm install --frozen-lockfile` |
 | Build | `corepack pnpm --filter <app> run build` |
 | Output | `dist`. Pages serves `about/index.html` at `/about/`, matching Astro's `trailingSlash: 'always'`, and uses `404.html` for missing pages |
@@ -19,11 +19,11 @@ Deploy from the app folder after a build: `npx wrangler pages deploy` (Wrangler 
 
 `public/_headers` sends `noindex` and basic security headers on every path, and caches `/_astro/` files for a year. `check-build.mjs` fails if the noindex header is missing. A content security policy is a Phase 9 task, because it depends on Crisp.
 
-**Custom address, with DNS staying on Vercel:** in the Pages project, add the custom domain (for example `handyman-demo.mtkcodex.tech`). Then in Vercel DNS add a CNAME record from `handyman-demo` to `tally-home-repair-demo.pages.dev`, and from `lighting-demo` to `dusk-lighting-demo.pages.dev`, and from `appliance-demo` to `goodhum-appliance-demo.pages.dev`. Nothing else in `mtkcodex.tech` changes.
+**Custom address, with DNS staying on Vercel:** in the Pages project, add the custom domain (for example `handyman-demo.mtkcodex.tech`). Then in Vercel DNS add a CNAME record from `handyman-demo` to `tally-home-repair-demo.pages.dev`, and from `lighting-demo` to `dusk-lighting-demo.pages.dev`, and from `appliance-demo` to `mendwell-appliance-demo.pages.dev`. Nothing else in `mtkcodex.tech` changes.
 
 Order: build, `check-build`, deploy to `pages.dev`, phone and desktop check, owner approval, then the custom address and CNAME, check again. To roll back, choose the previous deployment in the Pages dashboard and roll back to it.
 
-Live since 23 December 2026: Dusk and Goodhum from commit `cb416b4`, Tally from the redesign. Roll Tally back to deployment `a71dab32` (the redesign before its video fix) or `933aca54` (before the redesign), and Dusk to `c113407b`. This is Goodhum's first deployment, so it has nothing to roll back to. A rollback has not been tested yet.
+Live since 23 December 2026: Dusk and Goodhum from commit `cb416b4`, Tally from the redesign. Roll Tally back to deployment `a71dab32` (the redesign before its video fix) or `933aca54` (before the redesign), and Dusk to `c113407b`. Mendwell (from `c390b76`) has its own project, `mendwell-appliance-demo`, since 24 December 2026, so it has nothing to roll back to there. The old `goodhum-appliance-demo` project is still online with the same Mendwell build (`13656238`); its last Goodhum version is `64365a01`. A rollback has not been tested yet.
 
 ## Client sites: Cloudflare
 
