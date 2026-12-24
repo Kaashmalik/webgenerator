@@ -32,6 +32,8 @@
 | team-daniel, -elena, -marcus, -maya, -owen, -priya (`-portrait`, and `-work` for all but Daniel), blog-handrail, blog-sticking-door, blog-stud-finder, blog-toilet-tank | AI-generated | Supplied by the owner, 23 December 2026 | Tally team, service, city and blog pages. The six people are invented. Portraits cropped and evened out to match |
 | job- (8), guide- (7), for- (2), blog-door-seal, blog-freeze-faucet | AI-generated | Supplied by the owner, 23 December 2026 | Tally job, guide, customer and blog pages. The people are invented |
 | gallery-sliding-window, gallery-garage-door, each `-before` and `-after` | AI-generated | Supplied by the owner, 23 December 2026 | Tally home, gallery and service pages. 1254 x 1254. The window's before photo is darkened 2% to match its after |
+| appliance-fridge, -oven, -dishwasher, -washer, -dryer, -microwave | Not recorded | Supplied by the owner, 24 December 2026, six WebP files | Goodhum picker cards (cropped close, `-card`), repairs cards, repair pages and the symptom panel. 960 x 540. No brands or people. The Terms page says they are examples, not repairs done. Ask the owner where they came from before a public release |
+| appliance-fridge-label, -oven-label, -dishwasher-label, -washer-label, -dryer-label, -microwave-label | AI-generated | Supplied by the owner, 24 December 2026, 1920 x 1080 | Goodhum model number guide and repair pages, cropped around the label. The fridge is the owner's corrected version. Prompts in `media/incoming/goodhum/PROMPTS.md`. The Terms page says some photos are AI-made |
 
 **Not used:** iStock video 2181802535. The copies supplied are the unpaid preview, one with its watermark covered. It needs a paid licence and a clean download.
 
@@ -61,15 +63,15 @@ All photos: Unsplash License (free commercial use, credit not required), downloa
 
 **Still to find:** gutter cleaning close-up, sliding door repair, interior painting, landscape path lights, pressure washing at a house.
 
-**Drawn in code, owned by MTK Codex:** Tally roof-and-check logo and favicon, Punch List house, tape measure, Dusk roofline house, roofline light effects, icons in the drafts, all Goodhum appliances.
+**Drawn in code, owned by MTK Codex:** Mendwell logo and favicon (`tools/brand-mendwell.mjs`, files in `design/brand/mendwell`), Tally roof-and-check logo and favicon, Punch List house, tape measure, Dusk roofline house, roofline light effects, icons in the drafts, and the appliance drawings a site on the shared template shows when it has no photos.
 
-**Fonts:** Archivo, Jost and Gabarito (Goodhum), all SIL Open Font License 1.1, self-hosted from Fontsource 5.3.1. Sofia Sans is used only in the B references.
+**Fonts:** Archivo, Jost and Gabarito (Mendwell, formerly Goodhum), all SIL Open Font License 1.1, self-hosted from Fontsource 5.3.1. Sofia Sans is used only in the B references.
 
 **Share images, 22 December 2026**
 
 | File | Source | Note |
 | --- | --- | --- |
-| `sites/demo-appliance/public/og.jpg` | Screenshot of Goodhum's own home page, all drawn in code | Without the sample bar |
+| `sites/demo-appliance/public/og.jpg` | Screenshot of Mendwell's own home page with its photo cards, retaken 24 December 2026 | Without the sample bar |
 | `apps/demo-punch-list/public/og.jpg`, `apps/demo-dusk/public/og.jpg` | Screenshots of each site's own home page at 1200 x 630, made from the approved photos above | Shown when a link is shared. They include the "Sample website by MTK Codex" bar. Retake them when the home page changes |
 
 ## Video

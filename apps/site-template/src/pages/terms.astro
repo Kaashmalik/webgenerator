@@ -1,9 +1,11 @@
 ---
 import PageIntro from '../components/PageIntro.astro';
 import Layout from '../layouts/Layout.astro';
-import { site } from '../site.ts';
+import { photoOf } from '../photos.ts';
+import { content, site } from '../site.ts';
 
 const demo = site.kind === 'demo';
+const hasPhotos = content.units.some((unit) => photoOf(unit));
 const sections = [
   demo
     ? {
@@ -11,7 +13,10 @@ const sections = [
         text: 'You cannot book work here. The name, phone number, areas, hours and answers are samples, and nothing on this site is an offer.',
       }
     : { title: 'Quotes', text: 'Nothing on this website is a fixed offer. A price is agreed when we confirm it to you in writing.' },
-  { title: 'Pictures', text: 'The appliances are our own drawings. They do not show a particular maker’s product.' },
+  {
+    title: 'Pictures',
+    text: `${hasPhotos ? 'The photos show example appliances, not repairs we have done, and some were made with AI.' : 'The appliances are our own drawings.'} They do not show a particular maker’s product.`,
+  },
   {
     title: 'The checks on this website',
     text: 'They are general, for typical household appliances. Read your own manual first, and unplug an appliance before you clean or move it. If you are not sure a step is safe, leave it.',

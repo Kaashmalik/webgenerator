@@ -9,10 +9,10 @@ describe('a site from one config file', () => {
     const { site, content } = defineSiteFile(input);
     expect(site.services).toHaveLength(content.units.length);
     expect(site.jobs).toHaveLength(content.units.flatMap((unit) => unit.faults).length);
-    expect(site.jobs.map((job) => job.id)).toContain(content.home.start);
+    expect(site.jobs.map((job) => job.id)).toContain('washer-shaking');
   });
   it('stops the build, naming the place, when the config is wrong', () => {
-    expect(() => defineSiteFile({ ...input, home: { ...input.home, start: 'nothing' } })).toThrow(/home\.start/);
+    expect(() => defineSiteFile({ ...input, home: { ...input.home, heading: '' } })).toThrow(/home\.heading/);
     expect(() => defineSiteFile({ ...input, look: { ...input.look, colors: { ...input.look.colors, ink: 'red;}' } } })).toThrow(/look\.colors\.ink/);
   });
   it('keeps a preview build of a client site out of search', () => {
@@ -55,6 +55,7 @@ describe('a site from one config file', () => {
       ['#ffffff', colors.strong],
       ['#ffffff', colors.strongHover],
       [colors.error, colors.page],
+      [colors.focus ?? colors.ink, colors.wall],
     ] as const)
       expect(ratio(text, back), `${text} on ${back}`).toBeGreaterThanOrEqual(4.5);
   });

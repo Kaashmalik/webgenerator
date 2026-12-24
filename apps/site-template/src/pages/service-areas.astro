@@ -1,8 +1,8 @@
 ---
-import CtaBand from '@mtk/ui/CtaBand.astro';
+import CloseBand from '../components/CloseBand.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Layout from '../layouts/Layout.astro';
-import { content, site } from '../site.ts';
+import { content } from '../site.ts';
 
 const { title, lead, zones, outside } = content.pages.areas;
 ---
@@ -22,7 +22,5 @@ const { title, lead, zones, outside } = content.pages.areas;
     </ul>
     <p class="mt-6 max-w-prose text-xl">{outside}</p>
   </section>
-  <CtaBand title={content.home.close.title} action={site.primaryAction}>
-    <p>{content.home.close.text}</p>
-  </CtaBand>
+  <CloseBand />
 </Layout>

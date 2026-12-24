@@ -319,6 +319,9 @@ importers:
       '@mtk/connect':
         specifier: workspace:*
         version: link:../../packages/connect
+      '@mtk/interactions':
+        specifier: workspace:*
+        version: link:../../packages/interactions
       '@mtk/seo':
         specifier: workspace:*
         version: link:../../packages/seo

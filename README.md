@@ -1,6 +1,6 @@
 # MTK Codex home services websites
 
-Three demo websites, Tally Home Repair (handyman), Dusk (outdoor lighting) and Goodhum (appliance repair), and the shared parts that build client sites. Goodhum comes from one config file: see [sites](sites/README.md).
+Three demo websites, Tally Home Repair (handyman), Dusk (outdoor lighting) and Mendwell (appliance repair), and the shared parts that build client sites. Mendwell comes from one config file: see [sites](sites/README.md).
 
 ```
 corepack pnpm install --frozen-lockfile

@@ -44,5 +44,8 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   integrations: [headers, sitemap(site.origin), securityHeaders(site.leads.turnstileSiteKey ? { 'script-src': [turnstile], 'frame-src': [turnstile] } : {})],
-  vite: { plugins: [tailwindcss()], resolve: { alias: { '@site-config': file } } },
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: { alias: { '@site-config': file, '@site-photos': path.join(folder, 'src/assets/photos'), '@site-assets': path.join(folder, 'src/assets') } },
+  },
 });

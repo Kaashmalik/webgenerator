@@ -3,6 +3,8 @@ import Faq from '@mtk/ui/Faq.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import { faultId, type Unit } from '../../config.ts';
 import Layout from '../../layouts/Layout.astro';
+import Photo from '@mtk/ui/Photo.astro';
+import { labelPhotoOf, photoOf } from '../../photos.ts';
 import { content, site } from '../../site.ts';
 
 export const getStaticPaths = () => content.units.map((unit) => ({ params: { service: unit.id }, props: { unit } }));
@@ -11,6 +13,8 @@ interface Props {
 }
 const { unit } = Astro.props;
 const { page } = unit;
+const photo = photoOf(unit);
+const labelPhoto = labelPhotoOf(unit);
 const others = site.services.filter((service) => service.id !== unit.id);
 ---
 
@@ -22,7 +26,13 @@ const others = site.services.filter((service) => service.id !== unit.id);
     { name: unit.title, path: `/services/${unit.id}/` },
   ]}
 >
-  <PageIntro title={page.heading} lead={page.lead} drawing={unit.drawing} back={{ label: 'All repairs', href: '/services/' }} />
+  <PageIntro
+    title={page.heading}
+    lead={page.lead}
+    drawing={unit.drawing}
+    photo={photo && { src: photo, alt: `A clean ${unit.name.toLowerCase()} in a sunny home` }}
+    back={{ label: 'All repairs', href: '/services/' }}
+  />
 
   <section class="px-gutter py-16 lg:py-24">
     <h2 class="heading-lg">Which one sounds like yours?</h2>
@@ -69,6 +79,11 @@ const others = site.services.filter((service) => service.id !== unit.id);
       <div>
         <h2 class="heading-sm">Where the model number is</h2>
         <p class="mt-2 max-w-prose">{unit.label}</p>
+        {labelPhoto && (
+          <div class="rounded-control mt-4 aspect-video max-w-md overflow-hidden">
+            <Photo src={labelPhoto} alt="" sizes="(min-width: 32rem) 28rem, 92vw" widths={[360, 540, 800]} />
+          </div>
+        )}
       </div>
       <div>
         <h2 class="heading-sm">What we leave to others</h2>

@@ -47,6 +47,8 @@
   --color-surface: #ffffff;
   --color-wall: #eeeeee;
   --color-tint: #f4f4f4;
+  /* A warm off-white that suits the photos. */
+  --color-paper: #f7f4ee;
   --color-ink: #111111;
   --color-strong: #111111;
   --color-strong-hover: #333333;

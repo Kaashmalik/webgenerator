@@ -1,5 +1,6 @@
 // Turns downloaded originals into site-ready photos: retouches flagged details, strips metadata and copies
 // approved files into the app that uses them. Astro then makes the responsive AVIF and WebP versions.
+import { existsSync } from 'node:fs';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -7,6 +8,8 @@ import { addBrand } from './brand-photos.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const originals = path.join(root, 'design/directions/photos');
+/** Sites made from one config file keep their photos in their own folder. */
+const folderOf = (app) => (existsSync(path.join(root, 'sites', app)) ? path.join('sites', app) : path.join('apps', app));
 const manifest = JSON.parse(await readFile(path.join(root, 'media/manifest.json'), 'utf8'));
 
 const fileOf = (photo) => path.join(originals, photo.file ?? `${photo.id}.jpg`);
@@ -63,7 +66,7 @@ await Promise.all(
           .toBuffer();
       for (const step of photo.retouch ?? []) image = await patch(image, step);
       for (const app of photo.usedBy) {
-        const folder = path.join(root, 'apps', app, 'src/assets/photos');
+        const folder = path.join(root, folderOf(app), 'src/assets/photos');
         await mkdir(folder, { recursive: true });
         await sharp(image)
           .jpeg({ quality: 88, mozjpeg: true })

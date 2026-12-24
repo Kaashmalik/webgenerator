@@ -1,6 +1,6 @@
 # Sites made from one config file
 
-Each folder is one site on the shared template in `apps/site-template`. `demo-appliance` (Goodhum) is the example.
+Each folder is one site on the shared template in `apps/site-template`. `demo-appliance` (Mendwell) is the example.
 
 ```
 node tools/site.mjs list

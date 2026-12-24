@@ -1,0 +1,33 @@
+---
+import { site } from '../site.ts';
+import './logo.css';
+
+/** A site's own mark, when it has one in src/assets/mark.svg, beside its name as live text. Otherwise its icon and its name. */
+const mark = Object.values(import.meta.glob<string>('@site-assets/mark.svg', { query: '?raw', import: 'default', eager: true }))[0];
+const [name = site.brand, ...rest] = site.brand.split(' ');
+interface Props {
+  /** The footer is dark, so the colors swap there. */
+  place?: 'header' | 'footer';
+}
+const { place = 'header' } = Astro.props;
+---
+
+{mark ? (
+  <span class:list={['lockup', place]}>
+    <Fragment set:html={mark.replace('<svg', '<svg class="mark" aria-hidden="true"')} />
+    <span class="words">
+      <span class="name">{name}</span>
+      {/* Without this space the two lines read as one word. */} <span class="trade">{rest.join(' ')}</span>
+    </span>
+  </span>
+) : place === 'footer' ? (
+  <p class="heading-lg max-w-[12em]">{site.brand}</p>
+) : (
+  <Fragment>
+    <img src="/favicon.svg" alt="" width="32" height="32" />
+    <span class="leading-none whitespace-nowrap">
+      <span class="text-2xl font-bold tracking-tight">{name}</span>
+      {rest.length > 0 && <span class="hidden text-base min-[25rem]:inline"> {rest.join(' ')}</span>}
+    </span>
+  </Fragment>
+)}

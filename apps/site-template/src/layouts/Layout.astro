@@ -5,6 +5,7 @@ import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?u
 import type { Crumb } from '@mtk/seo';
 import BaseLayout from '@mtk/ui/BaseLayout.astro';
 import SiteHeader from '@mtk/ui/SiteHeader.astro';
+import Logo from '../components/Logo.astro';
 import { content, lookCss, site } from '../site.ts';
 import '../styles/theme.css';
 
@@ -15,7 +16,6 @@ interface Props {
   crumbs?: Crumb[];
 }
 const fontUrl = { gabarito, archivo, jost }[content.look.font];
-const [name = site.brand, ...rest] = site.brand.split(' ');
 ---
 
 <BaseLayout {site} themeColor={content.look.colors.wall} {...Astro.props}>
@@ -24,15 +24,12 @@ const [name = site.brand, ...rest] = site.brand.split(' ');
     <style is:inline set:html={lookCss}></style>
   </Fragment>
   <div slot="header" class="bg-wall">
-    <SiteHeader {site}>
-      <img src="/favicon.svg" alt="" width="32" height="32" />
-      <span class="leading-none whitespace-nowrap">
-        <span class="text-2xl font-bold tracking-tight">{name}</span>
-        {rest.length > 0 && <span class="hidden text-base min-[25rem]:inline"> {rest.join(' ')}</span>}
-      </span>
+    <SiteHeader {site} homeLabel={`${site.brand} home`}>
+      <Logo />
     </SiteHeader>
   </div>
   <slot />
+  <Logo slot="footer-brand" place="footer" />
   <div slot="footer" class="mb-4 grid gap-x-10 gap-y-6 sm:grid-cols-2">
     <nav aria-label="Repairs">
       <h2 class="font-bold">Repairs</h2>

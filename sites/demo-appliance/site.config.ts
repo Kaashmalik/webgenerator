@@ -1,14 +1,14 @@
 import type { SiteFile } from '../../apps/site-template/src/config.ts';
 
-/** Goodhum Appliance Repair, a made-up business. Sample copy: a client must confirm every scope line before real use. */
+/** Mendwell Appliance Repair, a made-up business. Sample copy: a client must confirm every scope line before real use. */
 export default {
   site: {
     id: 'demo-appliance',
     kind: 'demo',
-    brand: 'Goodhum Appliance Repair',
+    brand: 'Mendwell Appliance Repair',
     trade: 'appliance-repair',
     origin: 'https://appliance-demo.mtkcodex.tech',
-    title: 'Goodhum: appliance repair',
+    title: 'Mendwell: appliance repair',
     description: 'Appliance repair that starts with a free check. Pick the appliance and the fault, see what to check for free, then ask for a quote.',
     phone: { display: '555-0142', e164: '+15555550142' },
     faqs: [
@@ -27,30 +27,30 @@ export default {
   },
   look: {
     font: 'gabarito',
-    radius: '22px',
+    radius: '14px',
     colors: {
       page: '#ffffff',
       surface: '#ffffff',
-      wall: '#ffc9bf',
-      ink: '#3d0c11',
-      strong: '#3d0c11',
-      strongHover: '#5e1a21',
-      accent: '#c62a1c',
-      accentHover: '#a92014',
+      wall: '#f7f4ee',
+      ink: '#182b3a',
+      strong: '#182b3a',
+      strongHover: '#2a4559',
+      accent: '#182b3a',
+      accentHover: '#2a4559',
       onAccent: '#ffffff',
-      tint: '#d9f1e8',
-      line: '#d3c3c2',
+      tint: '#e6ecef',
+      line: '#d6d1c7',
       error: '#a31621',
+      focus: '#8a5f1f',
     },
   },
   home: {
-    heading: 'It’s making that noise again',
-    lead: 'Pick the appliance and what it’s doing. We’ll show you what to check for free before you pay anyone for a visit.',
-    start: 'washer-shaking',
+    heading: 'What’s wrong with your appliance?',
+    lead: 'Tell us what’s happening. We’ll show you what to check for free.',
     steps: {
       title: 'If the free checks don’t fix it',
       items: [
-        { title: 'Send the fault', text: 'What you picked is already in the quote request. Add the brand and model if you can find them.' },
+        { title: 'Send the fault', text: 'Tell us the appliance and what it’s doing. Add the brand and model if you can find them.' },
         { title: 'Agree the visit', text: 'We tell you the visit price and the time window first. Nothing is booked until you say yes.' },
         { title: 'Approve the repair', text: 'We find the fault, show it to you and give one price. We start only if you want us to.' },
       ],
@@ -68,7 +68,7 @@ export default {
         { title: 'It isn’t safe', text: 'If the damage makes it unsafe to keep using, we switch it off and explain why.' },
       ],
     },
-    close: { title: 'Get it humming again', text: 'Tell us what it’s doing. The brand and model help, but you can start without them.' },
+    close: { title: 'Good appliances are worth fixing', text: 'Tell us what it’s doing. The brand and model help, but you can start without them.' },
   },
   pages: {
     services: { title: 'Six machines, one repair shop', lead: 'Pick yours to see the common faults, what to check yourself and what a repair visit covers.' },
@@ -128,7 +128,7 @@ export default {
         },
       ],
     },
-    estimate: { title: 'Tell us what it’s doing', lead: 'Tick every fault you’ve noticed. We reply with a visit price and a time.' },
+    estimate: { title: 'Tell us what it’s doing', lead: 'Tell us the fault and how to reach you. We reply with a visit price and a time.' },
   },
   hours: ['Monday to Friday, 8 am to 6 pm', 'Saturday, 9 am to 1 pm'],
   units: [
@@ -143,7 +143,7 @@ export default {
         {
           id: 'warm',
           label: 'Too warm inside',
-          job: 'Fridge: too warm inside',
+          job: 'Fridge: Too warm inside',
           sign: 'heat',
           tryFirst: [
             'Set the fridge to 37°F and the freezer to 0°F, then wait a day.',
@@ -155,7 +155,7 @@ export default {
         {
           id: 'leaking',
           label: 'Water on the floor',
-          job: 'Fridge: water on the floor',
+          job: 'Fridge: Water on the floor',
           sign: 'leak',
           tryFirst: [
             'Look for a blocked drain hole at the back, inside.',
@@ -167,7 +167,7 @@ export default {
         {
           id: 'noisy',
           label: 'Buzzing or clicking',
-          job: 'Fridge: buzzing or clicking',
+          job: 'Fridge: Buzzing or clicking',
           sign: 'noise',
           tryFirst: [
             'Pull it slightly away from the wall and the cabinets.',
@@ -212,7 +212,7 @@ export default {
         {
           id: 'cold',
           label: 'Won’t heat up',
-          job: 'Oven: will not heat up',
+          job: 'Oven: Won’t heat up',
           sign: 'dead',
           tryFirst: [
             'Set the clock and cancel any timer. Some ovens won’t heat without it.',
@@ -224,7 +224,7 @@ export default {
         {
           id: 'uneven',
           label: 'Burns one side',
-          job: 'Oven: bakes unevenly',
+          job: 'Oven: Burns one side',
           sign: 'heat',
           tryFirst: [
             'Put one tray in the middle, with space on all sides.',
@@ -236,7 +236,7 @@ export default {
         {
           id: 'burner',
           label: 'A burner won’t light',
-          job: 'Range: a burner will not light',
+          job: 'Oven: A burner won’t light',
           sign: 'dead',
           tryFirst: [
             'Gas: let it cool, clean and dry the burner cap, then seat it flat.',
@@ -277,7 +277,7 @@ export default {
         {
           id: 'draining',
           label: 'Water stays in the bottom',
-          job: 'Dishwasher: does not drain',
+          job: 'Dishwasher: Water stays in the bottom',
           sign: 'leak',
           tryFirst: [
             'Lift out the filter in the bottom and rinse it.',
@@ -289,7 +289,7 @@ export default {
         {
           id: 'dirty',
           label: 'Dishes come out dirty',
-          job: 'Dishwasher: dishes come out dirty',
+          job: 'Dishwasher: Dishes come out dirty',
           sign: 'dirt',
           tryFirst: [
             'Rinse the filter and check that the spray arms spin.',
@@ -301,7 +301,7 @@ export default {
         {
           id: 'dead',
           label: 'Won’t start',
-          job: 'Dishwasher: will not start',
+          job: 'Dishwasher: Won’t start',
           sign: 'dead',
           tryFirst: [
             'Push the door until it clicks.',
@@ -347,7 +347,7 @@ export default {
         {
           id: 'shaking',
           label: 'Shakes and bangs',
-          job: 'Washer: shakes and bangs',
+          job: 'Washer: Shakes and bangs',
           sign: 'noise',
           tryFirst: [
             'Pause it and spread the load evenly. One heavy item alone often causes this.',
@@ -359,7 +359,7 @@ export default {
         {
           id: 'wet',
           label: 'Clothes stay soaking',
-          job: 'Washer: does not spin or drain',
+          job: 'Washer: Clothes stay soaking',
           sign: 'leak',
           tryFirst: [
             'Take half the load out and run a spin on its own.',
@@ -371,7 +371,7 @@ export default {
         {
           id: 'dead',
           label: 'Won’t start',
-          job: 'Washer: will not start',
+          job: 'Washer: Won’t start',
           sign: 'dead',
           tryFirst: ['Close the door or lid until it clicks.', 'Plug a lamp into the same outlet to test it.', 'Check that both water taps are open.'],
           stop: 'the plug or outlet is warm or marked. Don’t use it again.',
@@ -411,7 +411,7 @@ export default {
         {
           id: 'cold',
           label: 'Turns but stays cold',
-          job: 'Dryer: turns but does not heat',
+          job: 'Dryer: Turns but stays cold',
           sign: 'dead',
           tryFirst: [
             'Check that it is not set to air dry.',
@@ -423,7 +423,7 @@ export default {
         {
           id: 'slow',
           label: 'Takes two cycles',
-          job: 'Dryer: takes too long',
+          job: 'Dryer: Takes two cycles',
           sign: 'heat',
           tryFirst: [
             'Clean the lint screen, and wash it if water sits on it.',
@@ -435,7 +435,7 @@ export default {
         {
           id: 'squeal',
           label: 'Squeals or thumps',
-          job: 'Dryer: squeals or thumps',
+          job: 'Dryer: Squeals or thumps',
           sign: 'noise',
           tryFirst: [
             'Look for coins, buttons or a bra wire in the drum.',
@@ -476,7 +476,7 @@ export default {
         {
           id: 'sparks',
           label: 'Sparks inside',
-          job: 'Microwave: sparks inside',
+          job: 'Microwave: Sparks inside',
           sign: 'spark',
           tryFirst: [
             'Stop it, and take out foil, metal trims and twist ties.',
@@ -488,7 +488,7 @@ export default {
         {
           id: 'cold',
           label: 'Runs but doesn’t heat',
-          job: 'Microwave: runs but does not heat',
+          job: 'Microwave: Runs but doesn’t heat',
           sign: 'dead',
           tryFirst: [
             'Turn off demo mode if the display shows it.',

@@ -1,9 +1,9 @@
 ---
-import CtaBand from '@mtk/ui/CtaBand.astro';
 import Faq from '@mtk/ui/Faq.astro';
+import CloseBand from '../components/CloseBand.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Layout from '../layouts/Layout.astro';
-import { content, site } from '../site.ts';
+import { content } from '../site.ts';
 
 const { title, lead, groups } = content.pages.questions;
 ---
@@ -18,7 +18,5 @@ const { title, lead, groups } = content.pages.questions;
       </section>
     ))}
   </div>
-  <CtaBand title={content.home.close.title} action={site.primaryAction}>
-    <p>{content.home.close.text}</p>
-  </CtaBand>
+  <CloseBand />
 </Layout>

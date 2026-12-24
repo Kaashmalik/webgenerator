@@ -7,9 +7,9 @@ const tabTo = async (page: Page, link: Locator, browserName: string) => {
   else await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
 };
-const sites = { 'Tally Home Repair': 'http://localhost:4501', Dusk: 'http://localhost:4502', Goodhum: 'http://localhost:4503' };
+const sites = { 'Tally Home Repair': 'http://localhost:4501', Dusk: 'http://localhost:4502', Mendwell: 'http://localhost:4503' };
 /** The page used for a second full pass: every shared part on one page, where a site has one. */
-const second = { 'Tally Home Repair': '/parts/', Dusk: '/parts/', Goodhum: '/services/washer/' };
+const second = { 'Tally Home Repair': '/parts/', Dusk: '/parts/', Mendwell: '/services/washer/' };
 const widths = [360, 768, 1280, 1920];
 /** Pages whose controls are measured: the home page everywhere, and on Tally one of each kind. */
 const tapPages = {
@@ -29,7 +29,7 @@ const tapPages = {
     'blog/stop-a-running-toilet/',
   ],
   Dusk: [''],
-  Goodhum: [''],
+  Mendwell: [''],
 };
 
 for (const [name, origin] of Object.entries(sites))
@@ -268,7 +268,7 @@ const pages = {
     'privacy',
     'terms',
   ],
-  Goodhum: [
+  Mendwell: [
     'services',
     'services/refrigerator',
     'services/oven',

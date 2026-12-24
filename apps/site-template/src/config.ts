@@ -59,13 +59,13 @@ export const contentSchema = z.object({
       tint: hex,
       line: hex,
       error: hex,
+      /** The ring round a focused card or symptom. It must not look like the selected border. */
+      focus: hex.optional(),
     }),
   }),
   home: z.object({
     heading: text(60),
     lead: text(200),
-    /** The fault shown before anyone picks. */
-    start: id,
     steps: z.object({ title: text(60), items: z.array(step).length(3) }),
     labels: z.object({ title: text(60), lead: text(200) }),
     honest: z.object({ title: text(60), lead: text(200), items: z.array(step).min(2).max(4) }),
@@ -99,7 +99,6 @@ export function defineSiteFile(input: SiteFile): { site: Site; content: Content 
   if (!parsed.success) throw new Error(`Site config "${facts.id}" is not valid:\n${z.prettifyError(parsed.error)}`);
   const content = parsed.data;
   const jobs: Job[] = content.units.flatMap((unit) => unit.faults.map((fault) => ({ id: faultId(unit, fault), label: fault.job })));
-  if (!jobs.some((job) => job.id === content.home.start)) throw new Error(`Site config "${facts.id}": home.start is not one of its faults`);
   const site = defineSite({
     ...facts,
     // A build for a private preview address stays out of search, whatever the config says. Workers have no `process`.

@@ -5,9 +5,11 @@ import Button from './Button.astro';
 interface Props {
   site: Site;
   tone?: 'accent' | 'strong';
+  /** What the logo link is called, when a site words it differently. */
+  homeLabel?: string;
 }
 // The optional `panel` slot opens under the first link on wide screens, for a site with many pages behind it.
-const { site, tone = 'strong' } = Astro.props;
+const { site, tone = 'strong', homeLabel = `${site.brand}, home` } = Astro.props;
 const { navigation, phone, primaryAction } = site;
 // On the page that holds the form, jump to it. A normal link would reload and lose what was typed.
 const actionHref = Astro.url.pathname === primaryAction.href ? '#quote-form' : primaryAction.href;
@@ -16,7 +18,7 @@ const current = (href: string) =>
 ---
 
 <header class="px-gutter relative z-10 flex items-center gap-8 py-4 lg:gap-5 xl:gap-8">
-  <a href="/" class="mr-auto inline-flex min-h-11 items-center gap-2 no-underline" aria-label={`${site.brand}, home`}>
+  <a href="/" class="mr-auto inline-flex min-h-11 items-center gap-2 no-underline" aria-label={homeLabel}>
     <slot>{site.brand}</slot>
   </a>
   <nav aria-label="Main" class="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6">

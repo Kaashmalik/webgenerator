@@ -1,14 +1,21 @@
 ---
+import Photo from '@mtk/ui/Photo.astro';
 import { faultId } from '../config.ts';
+import { UNIT_PARAM } from '../diagnosis.ts';
+import { cardPhotoOf, photoOf } from '../photos.ts';
 import { content, site } from '../site.ts';
 import Drawing from './Drawing.astro';
 import './finder.css';
 
-const { units, home } = content;
+const { units } = content;
 const faults = units.flatMap((unit) => unit.faults.map((fault) => ({ unit, fault, id: faultId(unit, fault) })));
-const startUnit = faults.find(({ id }) => id === home.start)!.unit;
+const known = units.map((unit) => ({ id: unit.id, faults: unit.faults.map((fault) => faultId(unit, fault)) }));
 
-/** Native radio buttons decide what shows, so it all works before any script and without one. */
+/**
+ * Native radio buttons and checkboxes decide what shows, so it all works before any script and without one: then the advice for every ticked
+ * symptom shows, one below the other. The script shows one at a time. Nothing is picked for the visitor.
+ */
+// A drawing acts out its fault. A photo cannot, so only a site without photos needs these rules.
 const effects = {
   leak: ['.puddle{opacity:1;animation:seep .9s ease-out}'],
   noise: ['.sign-noise{opacity:1}', '.body{animation:rattle .16s linear 9}'],
@@ -21,85 +28,127 @@ const css = [
   ...units.map(({ id }) => `.finder:has(#unit-${id}:checked) #panel-${id}{display:grid}`),
   ...faults.flatMap(({ unit, fault, id }) => {
     const on = `.finder:has(#unit-${unit.id}:checked):has(#fault-${id}:checked)`;
-    return [`.finder:has(#fault-${id}:checked) #answer-${id}{display:block}`, ...effects[fault.sign].map((rule) => `${on} [data-unit=${unit.id}] ${rule}`)];
+    return [`${on} #answer-${id}{display:block}`, ...(cardPhotoOf(unit) ? [] : effects[fault.sign]).map((rule) => `${on} [data-unit=${unit.id}] ${rule}`)];
   }),
 ].join('');
 ---
 
 <style is:inline set:html={css}></style>
-<div class="finder">
-  <fieldset class="wall pt-10 lg:pt-14">
-    <legend class="sr-only">Which appliance?</legend>
-    {/* Tallest first on wide screens; on phones two rows of three, each standing on its own line. */}
-    <div class="px-gutter grid grid-cols-3 items-end gap-x-3 gap-y-6 lg:grid-cols-6 lg:gap-x-6">
-      {units.map((unit) => (
-        <label class="pick" data-unit={unit.id}>
-          <input class="sr-only" type="radio" name="unit" id={`unit-${unit.id}`} value={unit.id} checked={unit.id === startUnit.id} autocomplete="off" />
-          <span class="tag">{unit.name}</span>
-          <Drawing drawing={unit.drawing} class="max-w-44" />
-        </label>
-      ))}
+<div class="finder" data-units={JSON.stringify(known)} data-quote={site.primaryAction.href}>
+  <fieldset class="px-gutter min-w-0">
+    <legend class="heading-sm">Choose your appliance</legend>
+    <div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+      {units.map((unit) => {
+        const photo = cardPhotoOf(unit);
+        return (
+          <label class="pick" data-unit={unit.id}>
+            <input class="sr-only" type="radio" name="unit" id={`unit-${unit.id}`} value={unit.id} autocomplete="off" />
+            <span class="view">
+              {photo ? (
+                <Photo src={photo} alt="" sizes="(min-width: 80rem) 195px, (min-width: 64rem) 15vw, (min-width: 48rem) 30vw, 46vw" widths={[200, 320, 480]} />
+              ) : (
+                <Drawing drawing={unit.drawing} class="h-full p-2" />
+              )}
+            </span>
+            <span class="tag">{unit.name}</span>
+            <svg class="tick" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 12.5l4 4 8-9" />
+            </svg>
+          </label>
+        );
+      })}
     </div>
-    <div class="floor -mt-2" aria-hidden="true"></div>
   </fieldset>
 
-  <div class="px-gutter bg-page py-12 lg:py-16">
-    {units.map((unit) => (
-      <section id={`panel-${unit.id}`} class="panel gap-x-[6vw] gap-y-8 lg:grid-cols-[1fr_1.35fr]" aria-label={unit.name}>
-        <fieldset>
-          <legend class="heading-lg">What is the {unit.name.toLowerCase()} doing?</legend>
-          <div class="mt-6 grid gap-2.5">
-            {unit.faults.map((fault, index) => {
-              const id = faultId(unit, fault);
-              const first = unit.id === startUnit.id ? id === home.start : index === 0;
-              return (
-                <label class="fault">
-                  <input
-                    class="size-5 accent-[var(--color-ink)]"
-                    type="radio"
-                    name={`fault-${unit.id}`}
-                    id={`fault-${id}`}
-                    value={id}
-                    checked={first}
-                    autocomplete="off"
-                  />
-                  {fault.label}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-        <div>
-          {unit.faults.map((fault) => {
-            const id = faultId(unit, fault);
-            return (
-              <div id={`answer-${id}`} class="answer">
-                <h3 class="heading-sm">Try this first. It is free.</h3>
-                <ol class="mt-3">
-                  {fault.tryFirst.map((item, index) => (
-                    <li class="border-line grid grid-cols-[2.25rem_1fr] border-t py-3.5 text-xl leading-snug">
-                      <span class="font-bold" aria-hidden="true">
-                        {index + 1}
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ol>
-                <p class="bg-wall rounded-card mt-4 p-5">
-                  <strong>Stop there if: </strong>
-                  {fault.stop}
-                </p>
-                <a
-                  class="bg-accent text-on-accent hover:bg-accent-hover rounded-control mt-6 inline-flex min-h-13 w-full items-center justify-center px-7 text-xl font-semibold no-underline sm:w-auto"
-                  href={`${site.primaryAction.href}?jobs=${id}`}
-                >
-                  Still broken? Get a quote
-                </a>
+  <p role="status" class="sr-only" data-said></p>
+  <div class="px-gutter pt-5 pb-10 lg:pt-6 lg:pb-14">
+    <p class="prompt text-xl">Pick your appliance to see its common faults.</p>
+    {units.map((unit) => {
+      const photo = photoOf(unit);
+      return (
+        <section id={`panel-${unit.id}`} class="panel gap-x-8 gap-y-5 lg:grid-cols-[1fr_1.35fr]" aria-label={unit.name}>
+          <fieldset class="min-w-0" aria-describedby={`hint-${unit.id}`}>
+            <legend class="heading-sm">What’s happening with your {unit.name.toLowerCase()}?</legend>
+            <p id={`hint-${unit.id}`}>Select all that apply.</p>
+            <div class="mt-3 grid gap-2.5">
+              {unit.faults.map((fault) => {
+                const id = faultId(unit, fault);
+                return (
+                  <label class="fault">
+                    <input
+                      class="size-5 accent-[var(--color-ink)]"
+                      type="checkbox"
+                      name={`fault-${unit.id}`}
+                      id={`fault-${id}`}
+                      value={id}
+                      autocomplete="off"
+                    />
+                    {fault.label}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+          <div class="advice rounded-card border-line bg-surface min-w-0 overflow-hidden border">
+            <div class="empty">
+              {photo && (
+                <div class="hidden lg:block">
+                  <Photo src={photo} alt="" sizes="(min-width: 64rem) 16rem, 1px" widths={[256, 512]} class="aspect-video" />
+                </div>
+              )}
+              <p class="px-5 py-4 text-xl sm:px-7">Select a symptom to see what to check first.</p>
+            </div>
+            <div class="found p-5 sm:p-7">
+              {/* Filled by the script when there is more than one symptom to read about. */}
+              <div data-views hidden>
+                <p id={`views-${unit.id}`} class="font-semibold"></p>
+                <div class="views" role="tablist" aria-labelledby={`views-${unit.id}`}></div>
               </div>
-            );
-          })}
-        </div>
-      </section>
-    ))}
+              <div class="grid gap-8">
+                {unit.faults.map((fault) => {
+                  const id = faultId(unit, fault);
+                  return (
+                    <div id={`answer-${id}`} class="answer" data-name={fault.label}>
+                      <h3 class="heading-sm">Free checks for “{fault.label}”</h3>
+                      <ol class="mt-3">
+                        {fault.tryFirst.map((item, index) => (
+                          <li class="border-line grid grid-cols-[2.25rem_1fr] border-t py-3 text-xl leading-snug">
+                            <span class="font-bold" aria-hidden="true">
+                              {index + 1}
+                            </span>
+                            {item}
+                          </li>
+                        ))}
+                      </ol>
+                      <p class="bg-wall rounded-control mt-2 p-4">
+                        <strong>Stop there if: </strong>
+                        {fault.stop}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+              <a
+                class="bg-accent text-on-accent hover:bg-accent-hover rounded-control mt-6 inline-flex min-h-13 w-full items-center justify-center px-6 text-center text-xl font-semibold no-underline sm:w-auto"
+                href={`${site.primaryAction.href}?${UNIT_PARAM}=${unit.id}`}
+                data-quote-link
+              >
+                Still having trouble? Get a quote
+              </a>
+              <p class="mt-2">Your selection will be included.</p>
+            </div>
+          </div>
+          {photo && (
+            <div class="shot rounded-card border-line overflow-hidden border">
+              <Photo src={photo} alt="" sizes="(min-width: 64rem) 42vw, 1px" widths={[480, 720, 960]} class="aspect-video" />
+            </div>
+          )}
+        </section>
+      );
+    })}
   </div>
 </div>
+
+<script>
+  import './finder.client.ts';
+</script>

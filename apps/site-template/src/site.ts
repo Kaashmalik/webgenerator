@@ -28,6 +28,7 @@ export const lookCss = `:root{${Object.entries({
   '--color-control': c.ink,
   '--color-error': c.error,
   '--color-focus': c.ink,
+  '--color-focus-pick': c.focus ?? c.ink,
 })
   .map(([name, value]) => `${name}:${value}`)
   .join(';')}}footer{--color-focus:#ffffff}`;
