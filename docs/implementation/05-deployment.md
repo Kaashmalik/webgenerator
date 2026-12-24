@@ -23,7 +23,7 @@ Deploy from the app folder after a build: `npx wrangler pages deploy` (Wrangler 
 
 Order: build, `check-build`, deploy to `pages.dev`, phone and desktop check, owner approval, then the custom address and CNAME, check again. To roll back, choose the previous deployment in the Pages dashboard and roll back to it.
 
-Live since 23 December 2026: Dusk and Goodhum from commit `cb416b4`, Tally from the redesign. Roll Tally back to deployment `a71dab32` (the redesign before its video fix) or `933aca54` (before the redesign), and Dusk to `c113407b`. Mendwell (from `c390b76`) has its own project, `mendwell-appliance-demo`, since 24 December 2026, so it has nothing to roll back to there. The old `goodhum-appliance-demo` project is still online with the same Mendwell build (`13656238`); its last Goodhum version is `64365a01`. A rollback has not been tested yet.
+Live since 23 December 2026: Dusk and Goodhum from commit `cb416b4`, Tally from the redesign. Roll Tally back to deployment `a71dab32` (the redesign before its video fix) or `933aca54` (before the redesign), and Dusk to `c113407b`. Mendwell (from `c390b76`) has its own project, `mendwell-appliance-demo`, since 24 December 2026, so it has nothing to roll back to there. The old `goodhum-appliance-demo` project only redirects to the new address (one `_redirects` rule, 302, same path); its last Goodhum version is `64365a01`. A rollback has not been tested yet.
 
 ## Client sites: Cloudflare
 
