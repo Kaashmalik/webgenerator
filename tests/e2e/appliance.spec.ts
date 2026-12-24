@@ -604,6 +604,28 @@ test('the symptom panel shows a photo on a desktop and never downloads it on a p
   await expect(page.locator('.panel img:visible')).toHaveCount(1);
 });
 
+test('the appliance cards load with the page, without waiting to be scrolled to', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 300 });
+  await page.goto(origin);
+  const cards = page.locator('.pick img');
+  await expect(cards).toHaveCount(6);
+  expect(await cards.evaluateAll((all) => all.map((el) => (el as HTMLImageElement).loading))).toEqual(Array(6).fill('eager'));
+  expect(await cards.evaluateAll((all) => all.every((el) => (el as HTMLImageElement).naturalWidth > 0))).toBe(true);
+});
+
+for (const way of ['mouse', 'keyboard'] as const)
+  test(`reaching a card by ${way} gets its own large photos ready before it is picked`, async ({ page }) => {
+    await page.setViewportSize(desktop);
+    await page.goto(origin);
+    const ready = (unit: string) =>
+      page.locator(`#panel-${unit} img`).evaluateAll((all) => all.map((el) => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0));
+    if (way === 'mouse') await page.locator('.pick[data-unit=refrigerator]').hover();
+    else await page.locator('#unit-refrigerator').focus();
+    await expect.poll(() => ready('refrigerator')).toEqual([true, true]);
+    await expect(page.locator('.panel:visible')).toHaveCount(0);
+    expect(await ready('oven')).toEqual([false, false]);
+  });
+
 for (const width of [390, 1280])
   test(`the open checker and the open estimate pass axe at ${width}px`, async ({ page }) => {
     const check = async () => {

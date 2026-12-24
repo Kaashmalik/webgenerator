@@ -45,7 +45,13 @@ const css = [
             <input class="sr-only" type="radio" name="unit" id={`unit-${unit.id}`} value={unit.id} autocomplete="off" />
             <span class="view">
               {photo ? (
-                <Photo src={photo} alt="" sizes="(min-width: 80rem) 195px, (min-width: 64rem) 15vw, (min-width: 48rem) 30vw, 46vw" widths={[200, 320, 480]} />
+                <Photo
+                  src={photo}
+                  alt=""
+                  sizes="(min-width: 80rem) 195px, (min-width: 64rem) 15vw, (min-width: 48rem) 30vw, 46vw"
+                  widths={[200, 320, 480]}
+                  priority
+                />
               ) : (
                 <Drawing drawing={unit.drawing} class="h-full p-2" />
               )}

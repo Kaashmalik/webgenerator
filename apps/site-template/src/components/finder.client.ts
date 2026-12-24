@@ -125,6 +125,17 @@ if (finder) {
     tapped = false;
   });
 
+  // The large photos sit in hidden panels, so the browser would only fetch them after the pick. Reaching a card fetches its own early.
+  // Wide screens only: a phone never shows them.
+  const wide = matchMedia('(width >= 64rem)');
+  const fetchPhotos = (event: Event) => {
+    const unit = (event.target as HTMLElement).closest<HTMLElement>('.pick')?.dataset.unit;
+    if (!unit || !wide.matches) return;
+    for (const photo of finder.querySelectorAll<HTMLImageElement>(`#panel-${unit} img`)) photo.loading = 'eager';
+  };
+  finder.addEventListener('pointerover', fetchPhotos);
+  finder.addEventListener('focusin', fetchPhotos);
+
   const saved = (history.state as { picked?: Partial<Saved> } | null)?.picked;
   if (saved && !unitBoxes.some((box) => box.checked)) {
     for (const box of unitBoxes) box.checked = box.value === saved.unit;

@@ -18,7 +18,7 @@ Version 2.1, 22 December 2026. Combines the original Word plan, the phased playb
 | 7 | Dusk demo | All pages built, with the light kit guide. Owner approval open: [10-dusk.md](10-dusk.md) |
 | 8 | SEO, accessibility, performance | **Done except the manual keyboard and contrast pass.** Lighthouse mobile 97 to 100 on performance, 100 on accessibility and best practices |
 | 9 | Security and release checks | Review done 23 December 2026. The [release checklist](RELEASE_CHECKLIST.md) is open |
-| 10 | Deployment | All three demos on Cloudflare Pages (`tally-home-repair-demo.pages.dev`, `dusk-lighting-demo.pages.dev`, `mendwell-appliance-demo.pages.dev`), 23 December 2026, Mendwell 24 December. Tally is the redesign; Dusk is from `cb416b4`, Mendwell from `c390b76`. Custom addresses and release gates open |
+| 10 | Deployment | All three demos on Cloudflare Pages (`tally-home-repair-demo.pages.dev`, `dusk-lighting-demo.pages.dev`, `mendwell-appliance-demo.pages.dev`), 23 December 2026, Mendwell 24 December. Tally is the redesign; Dusk is from `cb416b4`, Mendwell is `c390b76` plus the faster photo loading. Custom addresses and release gates open |
 | 11 | Generator and pilot clients | Command and third trade done: [sites/README.md](../../sites/README.md). Pilot clients open |
 
 Service growth across the demos and the agency catalog follows the [service expansion plan](MTK_Codex_Service_Expansion_Plan.md). Current state: [12-service-map.md](12-service-map.md).
