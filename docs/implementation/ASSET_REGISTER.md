@@ -33,7 +33,7 @@
 | job- (8), guide- (7), for- (2), blog-door-seal, blog-freeze-faucet | AI-generated | Supplied by the owner, 23 December 2026 | Tally job, guide, customer and blog pages. The people are invented |
 | gallery-sliding-window, gallery-garage-door, each `-before` and `-after` | AI-generated | Supplied by the owner, 23 December 2026 | Tally home, gallery and service pages. 1254 x 1254. The window's before photo is darkened 2% to match its after |
 | appliance-fridge, -oven, -dishwasher, -washer, -dryer, -microwave | Not recorded | Supplied by the owner, 24 December 2026, six WebP files | Goodhum picker cards (cropped close, `-card`), repairs cards, repair pages and the symptom panel. 960 x 540. No brands or people. The Terms page says they are examples, not repairs done. Ask the owner where they came from before a public release |
-| appliance-fridge-label, -oven-label, -dishwasher-label, -washer-label, -dryer-label, -microwave-label | AI-generated | Supplied by the owner, 24 December 2026, 1920 x 1080 | Goodhum model number guide and repair pages, cropped around the label. The fridge is the owner's corrected version. Prompts in `media/incoming/goodhum/PROMPTS.md`. The Terms page says some photos are AI-made |
+| appliance-fridge-label, -oven-label, -dishwasher-label, -washer-label, -dryer-label, -microwave-label | AI-generated | Supplied by the owner, 24 December 2026, 1920 x 1080 | Goodhum model number guide and repair pages, cropped around the label. The fridge is the owner's corrected version. Prompts in `media/incoming/goodhum/PROMPTS.md`.|
 
 **Not used:** iStock video 2181802535. The copies supplied are the unpaid preview, one with its watermark covered. It needs a paid licence and a clean download.
 
