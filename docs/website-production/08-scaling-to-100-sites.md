@@ -2,18 +2,29 @@
 
 How many separate brands can share code without looking alike, breaking together or leaking into each other. Most of this chapter is **Proposed**: today there are three demos and no client site.
 
+**This chapter is about many sites.** One very large site is a different problem, with its own proof: [chapter 13](13-enterprise-architecture.md#proof-one-large-site).
+
+| Proof | Question | State |
+| --- | --- | --- |
+| [One site with 200 or more pages](13-enterprise-architecture.md#proof-one-large-site) | Can an approved inventory drive the build, the checks and a way back? | **Unproven** |
+| [100 or more sites](#proof-many-sites) | Do sites stay apart, and can one be upgraded and rolled back alone? | **Unproven** |
+
+Neither may be sold as ready until its exercise has recorded evidence. Passing one says nothing about the other.
+
 <a id="registry"></a>
 
 ## Registry
 
-One private record of every site. **It does not exist yet (G7).** **The fingerprint part is needed from the first client**, because every site is compared with all others. Start as a private table. Move it to a file that the tools read when it has about ten rows. It never holds passwords, keys or a client's customer data.
+One private record of every site. **It does not exist yet (G7).** **The fingerprint part is needed from the first client**, because every site is compared with all others. Start it with the three [reference designs](02-design-and-brand.md#reference-designs). Start as a private table. Move it to a file that the tools read when it has about ten rows. It never holds passwords, keys or a client's customer data.
 
 | Field | Meaning |
 | --- | --- |
 | `id` | Same as the folder name. Never reused |
 | `client` | Business name |
-| `domain` | Live address |
-| `package`, `pages` | `premium`, `growth` or `enterprise`, and the number of published routes |
+| `domain` | Live address, and every other hostname that may serve the site |
+| `targets` | Host project name for preview, staging and production. Each must equal `name` in the `wrangler.jsonc` that deploys it |
+| `bindings` | Names of the D1 database, Turnstile widget and secrets. Never values |
+| `package`, `routes` | `premium`, `growth` or `enterprise`; contracted, live and conditional routes, by the [counting rule](01-intake-and-scope.md#counting-rule) |
 | `route` | `template` or `app` |
 | `deliveryLead` | One person, until launch |
 | `themeVersion` | Version of the approved direction, such as `A v2`. Changes only with a new approval |
@@ -24,11 +35,11 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
 | `assets` | `approved`, `partial` or `pending` |
 | `previewUrl` | Private address |
 | `status` | `intake`, `design`, `content`, `build`, `qa`, `live`, `paused`, `ended` |
-| `release` | Current commit, deployment ID, date |
+| `release` | Current commit, deployment ID, date, and where the built files are kept |
 | `history` | Earlier releases and rollbacks: date, commit, deployment ID, reason |
 | `rollback` | Last good deployment ID |
 | `leads` | `preview`, `email`, `client-crm` or `jellybean`, and whether live |
-| `maintenanceOwner` | One person |
+| `maintenanceOwner`, `backup` | One person each |
 | `nextCheck` | Date |
 
 ```json
@@ -36,8 +47,10 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
   "id": "fennimore-hvac",
   "client": "Fennimore Heating & Air (made-up example)",
   "domain": "https://fennimore-hvac.example",
+  "targets": { "preview": "fennimore-hvac-preview", "staging": "fennimore-hvac-staging", "production": "fennimore-hvac" },
+  "bindings": { "d1": "fennimore-hvac-limits", "turnstile": "fennimore-hvac", "secrets": ["LEADS_LIVE", "TURNSTILE_SECRET"] },
   "package": "premium",
-  "pages": 12,
+  "routes": { "contracted": 12, "live": 0, "conditional": 0 },
   "route": "app",
   "deliveryLead": "To be named",
   "themeVersion": "A v2",
@@ -57,6 +70,7 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
   "rollback": null,
   "leads": { "destination": "preview", "live": false },
   "maintenanceOwner": "To be named",
+  "backup": "To be named",
   "nextCheck": "2027-02-01"
 }
 ```
@@ -109,7 +123,7 @@ Today the root and shared packages say 0.3.0 and the template says 0.1.0. Nothin
 | Risk | Rule | Check |
 | --- | --- | --- |
 | Content of one site in another | A site imports only its own folder and `packages/*` | Search the built files for every other brand, phone and domain in the registry |
-| Deploy to the wrong project | One folder, one `wrangler.jsonc`, one name equal to the site ID | Read the name, dry run, then deploy |
+| Deploy to the wrong project | One folder, one `wrangler.jsonc`, and a project name that equals `targets` in the registry. New client sites use the site ID as the name. The three demos do not: `demo-dusk` deploys to `dusk-lighting-demo` | Compare the name with the registry, dry run, then deploy |
 | Leads to the wrong client | One key, one D1 database, one Turnstile widget and one `siteId` for each site | A test request arrives in the right place and nowhere else |
 | Shared secret | No secret is used twice. Rotating one affects one site | Setting names listed for each site, values never |
 | A photo used for the wrong client | `usedBy` in the manifest, plus the permission in the register | `corepack pnpm images` refuses a photo that is not approved |
@@ -117,6 +131,37 @@ Today the root and shared packages say 0.3.0 and the template says 0.1.0. Nothin
 | One bad change breaks all | Nothing redeploys by itself. Each site is released alone | Release record for each site |
 
 `tools/site.mjs` already builds one site at a time into its own `dist` folder, and refuses a folder whose name and site ID differ (**Exists**). The search for other brands is **Proposed**.
+
+<a id="proof-many-sites"></a>
+
+## Proof: many sites
+
+**State: unproven.** Nothing below has been run. Everything uses made-up tenants, a private registry and no real customer data. Each deploy in it needs the owner's yes.
+
+### Part 1. Two tenants stay apart
+
+Before the second client. Make two made-up sites, A and B, with different brand, phone, photos, host project, D1 database, Turnstile widget, key and test inbox. Each has a complete registry row.
+
+| ID | Prove | Pass when | State |
+| --- | --- | --- | --- |
+| FLEET-1 | **Configuration** | Building A reads only A's folder and `packages/*`. A wrong or missing registry row stops it | Unproven |
+| FLEET-2 | **Assets** | A's files hold no name, phone, domain, photo or logo of B, and the other way round. A photo approved only for B stops A's build | Unproven |
+| FLEET-3 | **Targets** | The dry run for A names only A's project. Swapping A's and B's project names is refused before any upload | Unproven |
+| FLEET-4 | **Lead destinations** | One request on A arrives once, at A only, and one on B at B only. A's key is refused for B | Unproven |
+| FLEET-5 | **Access** | A person invited to A's preview cannot open B's | Unproven |
+
+### Part 2. Upgrade and go back, one site at a time
+
+Before a fleet, after Part 1 has passed.
+
+| ID | Prove | Pass when | State |
+| --- | --- | --- | --- |
+| FLEET-6 | **Pinned version** | A is rebuilt from its recorded tag on a clean computer. Pages and text equal the kept release | Unproven |
+| FLEET-7 | **Upgrade one** | A moves to the new shared version. B's deployment ID and files do not change | Unproven |
+| FLEET-8 | **Stop** | A planted fault in the new version is found on A, and the rollout does not reach B | Unproven |
+| FLEET-9 | **Go back alone** | A returns to its earlier release and passes its smoke check, with the form. B is untouched. IDs and minutes are recorded | Unproven |
+
+**Evidence to keep:** date, commit, tags, both registry rows, command output, deployment IDs, who ran it. Then change "unproven" to "proven on (date)", with a link.
 
 ## Staged updates
 
@@ -172,8 +217,9 @@ Speed is a result, not a promise. Do not quote sites per week until the numbers 
 
 | Live sites | Do |
 | --- | --- |
-| 1 to 3 | By hand, with notes. Settle G1, G2, G4, G5. Fingerprints recorded from the first site |
-| 4 to 10 | Registry in use, version tags, client mode in the checks |
+| 1 | By hand, with notes. Settle G1, G2, G4, G5, G19. Fingerprints recorded from the first site |
+| 2 to 3 | Complete registry rows. [FLEET-1 to FLEET-5](#proof-many-sites) passed before the second client |
+| 4 to 10 | Version tags in use. FLEET-6 to FLEET-9 passed before a shared update goes to clients |
 | 10 to 30 | Tools read the registry, picture comparison, search for other brands |
 | 30 to 100 | Rings by command, uptime and form monitoring, one automatic report |
 

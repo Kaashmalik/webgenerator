@@ -1,6 +1,8 @@
 # SEO and local SEO map: [BUSINESS NAME]
 
-Phases B and D. For a service at a location, decide first with [13](../13-enterprise-architecture.md#service-and-location-pages). Guide: [04](../04-content-seo-and-local-seo.md). No rankings, rich results or lead numbers are promised.
+Phases B and D. For a service at a location, decide first with [13](../13-enterprise-architecture.md#service-and-location-pages). Guide: [04](../04-content-seo-and-local-seo.md). No rankings, rich results or lead numbers are promised. **Its one job:** intent, titles, descriptions and index policy. Gate 3, in [ACCEPTANCE-AND-RELEASE](ACCEPTANCE-AND-RELEASE.md), names its version: [ ]. Route counts and old addresses are in the inventory.
+
+**Approved live hostname, exactly:** `https://[ ]`. Every other hostname ends there or is closed.
 
 ## Pages
 
@@ -69,4 +71,4 @@ An own page needs all five points in [04](../04-content-seo-and-local-seo.md#cit
 - [ ] Name, phone and hours match in all places.
 - [ ] Each listed place was confirmed by the client.
 - [ ] Structured data only repeats what the page shows.
-- [ ] After deploy: "Seen" is filled in from the real address.
+- [ ] After deploy: "Seen" is filled in from the real address, and [SEO-1 to SEO-7](../04-content-seo-and-local-seo.md#seo-release-checks) have results.

@@ -2,7 +2,19 @@
 
 Phases B to G, for Enterprise and multi-location orders. It replaces the route table in [PAGE-INVENTORY](PAGE-INVENTORY.md); the home page sections and old addresses stay there. Guide: [13](../13-enterprise-architecture.md).
 
-**Architecture:** [single location, multi-location or franchise]. **Published routes:** [ ]. **Layouts:** [ ]. Not counted: Privacy, Terms, 404.
+**Architecture:** [single location, multi-location or franchise]. **Version:** [ ]. **Layouts:** [ ].
+
+By the [counting rule](../01-intake-and-scope.md#counting-rule). Contracted = all batches + conditional.
+
+| Contracted | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Conditional |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+| Conditional route or group | Built only if | Who decides | Decision date | Result |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+**Tracked, not counted:** legal [ ], error [ ], utility [ ], redirects and aliases [ ], preview-only [ ]. Deferred service and location pairs are not contracted routes.
 
 ## 1. Page types
 
@@ -45,7 +57,7 @@ Keep the full list as a CSV beside this file, one line for each route. Start fro
 | --- | --- |
 | `path` | Unique, lowercase, hyphens, slash at both ends |
 | `page_type`, `layout` | As in part 1 |
-| `phase` | Release phase |
+| `phase` | Launch batch number, or `conditional` |
 | `owner` | Role that keeps it true |
 | `facts_needed` | Fact numbers from the brief, once known |
 | `images`, `cta`, `related` | Asset IDs, action, links |
@@ -57,9 +69,9 @@ Keep the full list as a CSV beside this file, one line for each route. Start fro
 
 ## 6. Redirects
 
-| Old path | New path | Why: replaced site, renamed, closed, merged | Code | Checked live |
+| Old path | New path, or "retired" | Why: replaced site, renamed, closed, merged | Expected code: 301, 404 or 410 | Seen live |
 | --- | --- | --- | --- | --- |
-| | | | 301 | |
+| | | | | |
 
 ---
 
@@ -84,4 +96,5 @@ The whole plan: [200-page worked example](../examples/ENTERPRISE-200-PAGE-PLAN.m
 - [ ] Every branch has a person who receives its requests.
 - [ ] No route is `approved` with something missing.
 - [ ] Each major page type has an approved sample before its batch.
-- [ ] Gate 1 approved this version: names, date.
+- [ ] Contracted, batch and conditional numbers equal SITE-SPEC.
+- [ ] Gate 1, in SITE-SPEC, names this version.

@@ -4,21 +4,36 @@ Phase B, kept current until the site ends. Enterprise and multi-location orders 
 
 Plan from this client's questions, not from another site's list. The rows below are only the standard set.
 
+**Its one job:** the list of routes and their counts. Gate 1, in [SITE-SPEC](SITE-SPEC.md), names its version.
+
+**Version:** [ ]. **Batch:** the launch batch number, `conditional`, or `not counted`.
 **Index:** what the live site should do. Every preview is `noindex`.
 **Readiness:** `planned`, `drafted`, `approved`, `built`, `tested`.
 
-| Path | User intent | Owner | Source facts | Assets | CTA | Canonical | Index | Readiness |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | | | | | | self | index | planned |
-| `/services/` | | | | | | self | index | planned |
-| `/services/[id]/` | | | | | | self | index | planned |
-| `/about/` | | | | | | self | index | planned |
-| `/estimate/` | | | | | | self | index | planned |
-| `/privacy/` | | | | | | self | index | planned |
-| `/terms/` | | | | | | self | index | planned |
-| `/404.html` | "This page is gone" | | | | Home | self | noindex | planned |
+| Path | Batch | User intent | Owner | Source facts | Assets | CTA | Canonical | Index | Readiness |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | 1 | | | | | | self | index | planned |
+| `/services/` | 1 | | | | | | self | index | planned |
+| `/services/[id]/` | 1 | | | | | | self | index | planned |
+| `/about/` | 1 | | | | | | self | index | planned |
+| `/estimate/` | 1 | | | | | | self | index | planned |
+| `/privacy/` | not counted | | | | | | self | index | planned |
+| `/terms/` | not counted | | | | | | self | index | planned |
+| `/404.html` | not counted | "This page is gone" | | | | Home | self | noindex | planned |
 
-**Package:** [Premium, Growth or Enterprise]. **Published routes:** [ ]. **Not counted:** Privacy, Terms, 404.
+## Counts
+
+By the [counting rule](../01-intake-and-scope.md#counting-rule). Contracted = all batches + conditional.
+
+| Package | Contracted | Batch 1 | Batch 2 | Conditional |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+| Conditional route | Built only if | Who decides | Decision date | Result |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+**Tracked, not counted:** legal [ ], error [ ], utility [ ], redirects and aliases [ ], preview-only [ ].
 
 ## Page types and batches
 
@@ -40,13 +55,13 @@ Growth and Enterprise only. "Sample" is the one page approved before the rest of
 
 ## Old addresses
 
-| Old URL | New path | Code | Checked after launch |
-| --- | --- | --- | --- |
-| | | 301 | |
+| Old URL | Decision: redirect or retire | New path | Expected code: 301, 404 or 410 | Seen after launch |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
 ---
 
-## Filled example (made up, HVAC, 12 published routes)
+## Filled example (made up, HVAC, 12 contracted routes, all in batch 1)
 
 | Path | User intent | Owner | Source facts | Assets | CTA | Canonical | Index | Readiness |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +78,11 @@ Growth and Enterprise only. "Sample" is the one page approved before the rest of
 | `/faq/` | Small doubts before calling | Office | F9, F10 | none | Request a visit | self | index | planned |
 | `/estimate/` | Send it in two minutes | Office | F7, F14 | none | Send | self | index | drafted |
 
-**Package:** Premium. **Published routes:** 12.
+| Package | Contracted | Batch 1 | Batch 2 | Conditional |
+| --- | --- | --- | --- | --- |
+| Premium | 12 | 12 | 0 | 0 |
+
+The Batch column is left out above, because every row is batch 1. **Not counted:** Privacy, Terms, 404. An example with a conditional route is in the [Quillbrook order](../examples/PREMIUM-HOME-SERVICE-ORDER.md#2-page-plan).
 
 **Home sections:** request rows, three plain facts, what we check in order, repair or replace, the team, area, request again.
 
@@ -79,7 +98,8 @@ No city pages: the client has nothing different to say about each town, so the h
 - [ ] Each page has its own intent. No two are the same.
 - [ ] Each source fact exists in the brief. All are confirmed before Gate 3.
 - [ ] Each page has a link in and a link out.
-- [ ] The number of published routes fits the agreed package.
+- [ ] The contracted number fits the agreed package, and batches plus conditional add up to it.
+- [ ] Each conditional route has a condition, a person and a date.
 - [ ] Enterprise: every major page type has an approved sample before its batch.
 - [ ] The plan and section order were not copied from another site.
-- [ ] Each old URL has a new path, or a decision to let it go.
+- [ ] Each old URL has a decision and an expected code.

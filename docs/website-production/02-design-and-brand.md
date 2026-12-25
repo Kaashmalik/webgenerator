@@ -4,13 +4,21 @@ Covers **C. Brand and design**. Fill in [DESIGN-DIRECTION](templates/DESIGN-DIRE
 
 **Goal:** a visitor understands the business in five seconds, and no two of our sites look alike: not in structure, theme, pages or design. This holds for all 100 and more, across every industry.
 
+**Three records, three jobs:**
+
+| Record | Holds | Lives |
+| --- | --- | --- |
+| [Registry](08-scaling-to-100-sites.md#registry) | The chosen fingerprint of **every** site, for comparison. No drafts, no approvals | For all orders, private |
+| [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md) | Working concepts of **this** order: both directions and the comparison | Until the site is live |
+| [BRAND-APPROVAL](templates/BRAND-APPROVAL.md) | The **signed** decision: which direction, logo and button words, by version | Unchanged after signing. A change needs a new version |
+
 ## How to work
 
 1. Write what the visitor feels and needs on arrival. A cold house is different from a kitchen remodel.
 2. Propose **two genuinely different directions**. They must differ in hero, navigation, service page and at least three more of the twelve choices below. A new palette on one layout is one direction.
 3. Show each at 390 and 1440 px: homepage and one service page, with realistic copy and real image crops. What counts is in the [theme selector](10-theme-selector.md#step-3-show-it).
 4. Recommend one, with the logo, in a few sentences on usability, brand fit and speed.
-5. The client picks. Record the choice, the reason and the date. Keep the other as a reference and stop developing it.
+5. The client picks, in BRAND-APPROVAL. Copy the chosen fingerprint to the registry the same day. Keep the other as a reference and stop developing it.
 
 Drafts can be plain HTML, as in `design/directions/` (**Exists**). `design/shoot.sh` holds the earlier screenshot commands; read it before reuse.
 
@@ -91,6 +99,27 @@ Rules 1 to 5 are counted from the registry. Rules 6 to 8 need screenshots side b
 | Mendwell | 2 | 2 | 2 | 2 | 2 | Gabarito, compact | Ivory, navy, brass, light | 2 | 2 | 2 | 2 | 2 |
 | Dusk | 3 | 3 | 3 | 3 | 2 | Jost, thin and large | Indigo, lamp light, dawn, dark | 3 | 4 | 3 | 6 | 3 |
 
+<a id="reference-designs"></a>
+
+### Reference designs
+
+The three demos are the first rows of every comparison. Read from the source at `b632905` on 25 December 2026:
+
+| | Tally | Mendwell | Dusk |
+| --- | --- | --- | --- |
+| Source of the home page | `apps/demo-punch-list/src/pages/index.astro` | `apps/site-template/src/pages/index.astro` with `sites/demo-appliance` | `apps/demo-dusk/src/pages/index.astro` |
+| Live address | `tally-home-repair-demo.pages.dev` | `mendwell-appliance-demo.pages.dev` | `dusk-lighting-demo.pages.dev` |
+| Home page sections, in order | list and repair photo, one visit, broken to fixed, rooms, services, promises, team, borrowed lists, questions, send your list | question and appliance picker, three steps, where the label is, when not to repair, questions, close | evening scene, lights as architecture, three places, midnight, questions, sunrise with the form |
+| Pages to compare | `/`, `/services/faucets/`, `/estimate/` | `/`, `/services/washer/`, `/estimate/` | `/`, `/services/roofline/`, `/estimate/` |
+| Screenshots at 390 and 1440 px | Pending | Pending | Pending |
+
+**In each order:**
+
+1. Before drawing, copy the three rows into the registry if they are not there, and take the pending screenshots of the live addresses, with the date.
+2. Pick the **three closest** sites to each direction. While we have only the demos, those are the three. Write why each one is close.
+3. Put home, service page and request page side by side with them, at 390 and 1440 px. Fill in the comparison table in DESIGN-DIRECTION.
+4. Repeat it on the built site, before Gate 4. A demo redesign gets a new row and date here.
+
 Client sites never reuse a demo's drawings, invented people, logo or photos.
 
 **Outside sources.** Study other sites for ideas and write down the idea, never the wording, artwork or layout. That is rule 7 of the master plan.
@@ -166,8 +195,9 @@ Use it to explain a change: a card is selected, a repair is revealed, a panel is
 
 - [ ] Two directions shown, phone and desktop, homepage and service page.
 - [ ] Twelve choices written down for the chosen one, and its fingerprint in the registry.
+- [ ] The three demo references and the closest sites were compared, with dated screenshots.
 - [ ] Originality test passed against **every** site, with screenshots of the nearest three.
 - [ ] Logo shown in both real headers and at 16 and 32 px.
 - [ ] THEME and LOGO checks have results.
 - [ ] Colors measured for contrast.
-- [ ] Gate 2 approved by the client in writing.
+- [ ] Gate 2 approved by the client in writing, in BRAND-APPROVAL.

@@ -20,7 +20,7 @@ Harrow & Finch is made up.
 | Phase | Decision |
 | --- | --- |
 | **A. Intake** | Small companies, 1 to 20 people. No personal returns. Credentials seen on the state's public lookup. No client names may be used |
-| **B. Discovery and structure** | Friction: "Am I too small, and what do I need to bring?" Premium package, 9 published routes: home, services, three service pages, who we help, about, questions, book a call. Feature: "What to bring". Choose your situation (new company, behind on books, switching accountant) and get a short list, which opens the call request |
+| **B. Discovery and structure** | Friction: "Am I too small, and what do I need to bring?" Premium package, 9 contracted routes in one launch batch, none conditional: home, services, three service pages, who we help, about, questions, book a call. Feature: "What to bring". Choose your situation (new company, behind on books, switching accountant) and get a short list, which opens the call request |
 | **C. Brand and design** | `H13 N9 S6 Q9`: a letter from the two partners, a contents list, services as questions and answers, callback only. Serif headings, one narrow column. No other site has this structure |
 | **D. Content and image production** | Two real portraits. No generated people |
 | **E. Build** | Separate app, `trade: 'other'`. Situations become job IDs, such as `behind-on-books` |

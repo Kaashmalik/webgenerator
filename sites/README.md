@@ -5,7 +5,7 @@ Each folder is one site on the shared template in `apps/site-template`. `demo-ap
 ```
 node tools/site.mjs list
 node tools/site.mjs check <id>              facts, colors, links between parts, files
-node tools/site.mjs build <id> --preview    never indexed, for a private address
+node tools/site.mjs build <id> --preview    never indexed; a client's form stays live
 node tools/site.mjs build <id>              the real build
 node tools/site.mjs preview <id>            opens the last build on localhost:4503
 ```
@@ -57,4 +57,4 @@ Then, with the owner's yes: create the D1 database and run `packages/connect/lim
 | `RESEND_API_KEY`, `LEAD_EMAIL_FROM`, `LEAD_EMAIL_TO` | Leads by email instead                                                     |
 | `ALERT_EMAIL_TO`                                     | Who hears that a lead was lost (also needs the Resend key and sender)      |
 
-A missing setting closes the form. Send one test request before launch and check that it arrives once.
+A missing setting closes the form. The form works only on the site's own `origin`, so test it first on a private staging Worker with its own origin and settings. The checks for staging and for the live address are in [the handbook](../docs/website-production/07-qa-release-and-maintenance.md#lead-checks).

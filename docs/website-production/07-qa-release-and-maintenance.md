@@ -1,6 +1,8 @@
 # 07. QA, release and maintenance
 
-Covers **F. QA and release** and **G. Maintenance**. Fill in [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) before release and [RELEASE-AND-HANDOFF](templates/RELEASE-AND-HANDOFF.md) on release day. Who reviews what is in [12](12-team-and-delivery-playbook.md). The demos have their own [release checklist](../implementation/RELEASE_CHECKLIST.md) and [deployment guide](../implementation/05-deployment.md).
+Covers **F. QA and release** and **G. Maintenance**. Fill in [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) before release and [RELEASE-AND-HANDOFF](templates/RELEASE-AND-HANDOFF.md) on release day. Who reviews what is in [12](12-team-and-delivery-playbook.md). The demos have their own [release checklist](../implementation/RELEASE_CHECKLIST.md) and [deployment guide](../implementation/05-deployment.md): they send nothing and stay `noindex`, so some client checks do not apply to them. This chapter is the checklist for client sites.
+
+**Order:** candidate → QA → corrections and retests → [preview checks](#preview) → Gate 4 → [contact path](#contact-path) and [rollback rehearsal](#rollback) → Gate 5, and Gate 6 for anything live → release → smoke check.
 
 ## Honest reporting
 
@@ -16,7 +18,7 @@ An emulated phone is not a phone. Playwright's WebKit is not Safari. A local bui
 
 ## What "ready" means
 
-Every line needs evidence or a written exception from the project owner.
+Every line needs evidence or a written exception from the project owner. **Five things never get an exception:** who can open the preview, where requests go, private data, index signals, and a proven way back. A check that has not run is written as `pending`, with a person and a date.
 
 | Area | Required | Evidence |
 | --- | --- | --- |
@@ -24,16 +26,18 @@ Every line needs evidence or a written exception from the project owner.
 | **Assets** | Each one approved, with permission. Illustrations labelled | Asset register |
 | **Design** | [Design acceptance](#design-acceptance) checks, originality test passed | Check results, screenshots |
 | **Access** | Everything works by keyboard and touch. Focus is visible. Targets 44 px. No axe WCAG 2.2 A or AA failures | Test output plus a manual pass |
-| **Build** | `corepack pnpm check` passes on the release commit, or each part is listed | Output |
+| **Build** | `corepack pnpm check` passes on the release commit, or each part is listed. Name the sites it covered: a site missing from the lists is [not checked](README.md#commands) | Output |
 | **Journeys** | The client's own journeys pass from entry to preview | Table below |
 | **Form** | Clear errors, clear confirmation, text kept after a failure | Test output |
 | **State** | Choices carry across pages, Back, refresh and send | Test output |
 | **Links and images** | No broken link, no image that fails | Build check and browser log |
-| **SEO** | Unique titles and descriptions, right canonicals | SEO map |
+| **Contact path** | One working, approved way to reach the business | [Lead checks](#lead-checks), or the phone-only change request |
+| **SEO** | The artifact and the deployed site match the approved inventory | [SEO release checks](04-content-seo-and-local-seo.md#seo-release-checks) |
 | **Indexing** | Right for its environment on the deployed address | Commands in [04](04-content-seo-and-local-seo.md#indexing) |
 | **Speed** | Targets below | Lighthouse report |
 | **Browsers** | Table below | Test output |
 | **Real phone** | iPhone and Android, where the main journey is on phones. That is nearly always | Person, device, date |
+| **Way back** | Rollback rehearsed on this client's kind of host | [Rollback checks](#rollback) |
 | **Release record** | Commit, preview address, open issues, approvals, deploy steps, smoke check, rollback | The template |
 
 <a id="design-acceptance"></a>
@@ -206,11 +210,108 @@ For J9 and J10 on a client site, use a local or private Worker with made-up data
 
 ## Preview
 
-1. Build in preview mode: `node tools/site.mjs build <id> --preview`, or the app's own switch.
+### Four different protections
+
+They are often mixed up. One never replaces another.
+
+| Protection | What it controls | What it does **not** do | Who sets it | State, 25 December 2026 |
+| --- | --- | --- | --- | --- |
+| **Repository privacy** | Who can read the code, files and photos on GitHub | Hide a website that is already online | The owner, from their home laptop, confirmed in writing | Public. Confirmation pending (G1) |
+| **Hosted access** | Who can open the preview address, page by page and file by file | Hide the repository, or keep a page out of search after it is opened | Release owner, on the host | Unverified (G19) |
+| **Search indexing** | Whether search engines may list a page: robots tag, header, sitemap | Stop a person who has the link | The build | Implemented in the template and the demos |
+| **Lead delivery** | Whether a form sends anything, and to whom | Any of the above | `leads.destination` in the config, then `LEADS_LIVE` on the server | `preview` sends nothing, implemented for `kind: 'demo'` only (G2) |
+
+### What `SITE_PREVIEW=1` does today
+
+Read in the code and tried with made-up client data on 25 December 2026. `node tools/site.mjs build <id> --preview` sets it.
+
+| Part | With `SITE_PREVIEW=1` | Status |
+| --- | --- | --- |
+| Robots tag | `noindex, nofollow` on every page | Implemented, shared template only |
+| `X-Robots-Tag` header | Added for every path | Implemented, shared template only |
+| Sitemap | None, and `robots.txt` names none | Implemented, shared template only |
+| **Form** | **No change.** A client config keeps its live destination, loads the Turnstile script and sends to `/api/quote` | It is **not** a no-send switch |
+| **Brand and notice** | No change | It is not a client preview mode |
+| **Who can open it** | No change | Set on the host |
+| **An app in `apps/`** | Nothing. Only `apps/site-template/src/config.ts` reads it | Each app needs its own switch |
+
+The schema refuses `kind: 'client'` with `destination: 'preview'`. So today a client site can be branded **or** silent, not both. That is gap G2.
+
+### Preview checks
+
+A built client preview may be shared only when all of these pass **on the deployed address**. Until G2, G5 and G19 are closed, show the client design pages and screenshots instead, and keep the built site on this computer.
+
+| ID | Check | Pass when | Status today |
+| --- | --- | --- | --- |
+| PREVIEW-1 | Repository | The owner confirmed in writing that it is private, before any real client material was saved | **Unverified:** pending |
+| PREVIEW-2 | Client's own brand | Real name and logo, and the notice "Private preview for (name)". The words "made-up business" and the MTK Codex sales link appear nowhere | **Proposed** (G2) |
+| PREVIEW-3 | Invited person | One named client contact signs in and opens home, a service page and the estimate | **Unverified** (G19) |
+| PREVIEW-4 | Signed-out person | In a private window and with `curl`, each of these is refused: home, a deep page, one direct image, one `/_astro/` file, `/og.jpg`, `/sitemap.xml` | **Unverified** (G19) |
+| PREVIEW-5 | Every hostname | PREVIEW-4 repeated on each address the host made: production, version or hash, branch alias, custom. Each is protected or switched off | **Unverified** (G19) |
+| PREVIEW-6 | Not indexable | Signed in, both signals say `noindex`: the tag and the header | Tag and header **implemented** in the template, **proposed** for a separate app. On a client's deployed address **unverified** |
+| PREVIEW-7 | No sitemap | `/sitemap.xml` answers 404 to a signed-in person, and `robots.txt` names none | **Implemented** in `packages/seo` for a build that is not indexable. Deployed: **unverified** |
+| PREVIEW-8 | Nothing is sent | Record all requests while J1 is done and the form is sent: **zero** to `/api/quote`, zero to `challenges.cloudflare.com`, zero to a CRM or chat. The page says it was a preview | **Implemented** for the `preview` destination, **proposed** for a branded client (G2) |
+| PREVIEW-9 | No live settings | No lead key, email or Turnstile secret is set on the preview host. No site key and no server code in the files | Server code check **implemented** for the demos, **proposed** for a client (G5) |
+| PREVIEW-10 | Build check for this site | Its name appears in the `test:build` output, in preview mode | **Proposed** (G5) |
+| PREVIEW-11 | Journeys for this site | Its own Playwright file runs J1 to J12 and the five widths | **Proposed** (G5) |
+
+**Hosts leak in different ways.** From Cloudflare's pages, read 25 December 2026. Read them again before setting up:
+
+| Host | Open by default | Trap |
+| --- | --- | --- |
+| Pages | [Preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/) are public, at a hash address and a branch address | The built-in Access switch covers preview deployments only, **not** the project's main `pages.dev` address or a custom domain |
+| Worker | [Version URLs](https://developers.cloudflare.com/workers/configuration/previews/) are public when enabled, and they are on by default when `workers_dev` is on | Uploading a version can publish it at its own address. Protect it with Access, or set `"preview_urls": false` and `"workers_dev": false` |
+
+### Steps
+
+1. Build in preview mode, with the no-send form.
 2. Ask the owner before the first upload, even to a private address.
-3. Limit who can open it, for example with Cloudflare Access. `noindex` hides a page from search, not from people.
-4. Check both `noindex` signals on the deployed address.
-5. Send the client the address, the commit, what is sample, what is missing, and one question list.
+3. Set access first, then upload, then run PREVIEW-3 to PREVIEW-8. If a signed-out person gets a page or a file, take the preview down first and ask why second.
+4. QA uses this preview. Correct and retest **before** the client is asked to accept it.
+5. Send the client the address, the commit, what is sample, what is missing, and one question list. Then ask for Gate 4.
+
+<a id="contact-path"></a>
+
+## Contact path and the two launch approvals
+
+**A public site must have one working, approved way to reach the business.** A form that answers "not sent" to every visitor is a failed launch, also when the message is polite.
+
+| | Gate 5: Publish | Gate 6: Live integration |
+| --- | --- | --- |
+| Question | May this artifact be public? | May this form, CRM or chat receive real customers? |
+| Names | Commit, address, contact path | Destination, person who receives it, retention |
+| Without the other | Fine for a phone-only launch | Never. There is nothing public to connect |
+
+### A. Launch with a form
+
+Both approvals are needed before visitors reach the site. A replacement site keeps the old site and its form until then.
+
+1. **Staging.** The live handler accepts a request only from the site's own `origin`, and the bot check must name the same host (**implemented**, `packages/connect`). So staging is a separate private Worker, with its own origin, D1 database, Turnstile widget and a test inbox (**proposed**, G13). Use made-up data.
+2. Run the lead checks there. Ask for Gate 6 with the evidence.
+3. Release with Gates 5 and 6 together, then send **one** approved test request on the live address, inside the smoke check.
+4. If it does not arrive: roll back, or release the approved phone-only version. Do not leave the broken form up.
+
+<a id="lead-checks"></a>
+
+| ID | Evidence | Staging | Live address |
+| --- | --- | --- | --- |
+| LEAD-1 | **Routing:** the request arrives at the approved destination, with the right site and jobs, and nowhere else | Required | Required |
+| LEAD-2 | **One accepted request:** one send makes one record or one email, and the page says "received" only after that | Required | Required |
+| LEAD-3 | **Duplicate:** the same `submissionId` sent twice, and a double press, still make one | Required | Not repeated |
+| LEAD-4 | **Failure and recovery:** with the destination broken on purpose, the page says it was not sent, keeps the text and shows the right phone number. After repair, the same visitor can send | Required | Not repeated |
+| LEAD-5 | **A person confirms receipt:** the named receiver says in writing what arrived, and when | Required, by us | Required, **by the client's receiver** |
+| LEAD-6 | The test request is deleted, and the deletion is confirmed | Required | Required |
+
+**Status today:** the code for LEAD-1 to LEAD-4 is **implemented** and tested on this computer with made-up data. All six are **unverified** on Cloudflare.
+
+### B. Launch with the phone only
+
+Allowed only when the client approves it in writing.
+
+- The phone action is the **main** button: header, hero, phone bar and the end of each page. No button leads to a form that cannot send.
+- The number was called and answered in the hours the site shows.
+- The change is recorded: a [change request](01-intake-and-scope.md#change-requests), the new scope in SITE-SPEC, and the contact path named in Gate 5. Say whether the form comes later, and when.
+- **Gap G18:** the config refuses a phone link as its main action, and refuses a client without a live destination and a Turnstile key. A phone-only site needs that change first.
 
 ## Deploy
 
@@ -218,7 +319,9 @@ Every deploy, DNS change and live integration needs its own approval. Wrangler i
 
 **Before**
 
-- [ ] Gate 5 approval names this commit
+- [ ] Gate 5 approval names this commit and its [contact path](#contact-path)
+- [ ] With a form: Gate 6 is given, and LEAD-1 to LEAD-6 passed in staging
+- [ ] [ROLL-1 to ROLL-4](#rollback) passed on this kind of host
 - [ ] Clean working tree, and the build was made from that commit
 - [ ] Secrets are set in the host for this site only
 - [ ] Current DNS records are saved, including email records
@@ -235,11 +338,13 @@ npx wrangler versions upload         uploads without sending visitors there
 npx wrangler versions deploy         sends visitors to the chosen version
 ```
 
-Read `name` in `wrangler.jsonc` out loud before you press Enter. It decides which site is replaced.
+A version that was uploaded without traffic can still have its own public address: see [the host table](#preview-checks).
+
+Read `name` in `wrangler.jsonc` out loud before you press Enter. It decides which site is replaced. Compare it with the host project in the registry. It is not always the site ID.
 
 **DNS.** Change only the web records. Never touch MX, SPF, DKIM or DMARC for a website launch. Lower the TTL a day earlier if you can.
 
-**Live requests are a separate step, Gate 6.** Launch with `LEADS_LIVE` off, or keep the old form, until one test request arrives once, in the right place, and is deleted.
+**Live requests are a separate approval, Gate 6,** also when they start on the same day. Do not publish a site whose only form is switched off.
 
 ## Smoke check
 
@@ -247,12 +352,13 @@ Within 15 minutes, on the live address:
 
 - [ ] `https://` works, and `www` and the bare domain end at one address
 - [ ] Home, one service, area, estimate, privacy: 200. A made-up path: 404
-- [ ] Index signals are right, canonical names the live domain, sitemap opens
+- [ ] [SEO release checks](04-content-seo-and-local-seo.md#seo-release-checks), deployed column: index signals, canonical host, sitemap
+- [ ] The preview, version and `workers.dev` or `pages.dev` addresses are closed or protected
 - [ ] Phone link, menu and main action work on a phone
 - [ ] No console errors, nothing blocked by the security policy
-- [ ] Old addresses redirect once
+- [ ] Each old address gives its approved answer: one redirect to its page, or 404 or 410 where that was decided
 - [ ] The client's email still works
-- [ ] With Gate 6: one test request arrives once, with the right site and jobs
+- [ ] With a form: LEAD-1, 2, 5 and 6 on the live address. Phone only: the main button calls the right number, and somebody answers
 - [ ] Version or deployment ID recorded
 
 Check again after 24 hours, and lead delivery daily for the first three days.
@@ -266,11 +372,20 @@ Roll back first and look for the cause later when: the form loses requests, the 
 | Pages | Dashboard → the project → Deployments → the last good one → Rollback |
 | Worker | `npx wrangler rollback <version-id>` from that site's folder |
 | DNS | Put back the saved records. Slow, so use it last |
-| Requests only | Set `LEADS_LIVE` to anything but `yes`. The site stays up and the form asks people to call |
+| Requests only | Set `LEADS_LIVE` to anything but `yes`. The site stays up and the form asks people to call. **For minutes, not days:** then roll back, or release the phone-only version |
 
-A rollback restores the site's files and code. It does **not** restore a database, a changed secret or DNS. Run the smoke check again, tell the client, and record it.
+A rollback restores the site's files and code. It does **not** restore a database or DNS. Whether an older Worker version brings back an older secret is **unverified**: note it in the rehearsal. Cloudflare keeps [the last 100 versions](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) and may delete those over 30 days old, so also keep the built files of the last good release. Run the smoke check again, tell the client, and record it.
 
-**No rollback has been tested yet (G10).** Do it once on a demo before the first client launch.
+**Rollback evidence.** No rollback has been tested yet (G10). Going back on a demo's Pages project does not prove a client's Worker. Before Gate 5, rehearse on a private Worker set up like the client's:
+
+| ID | Do | Record |
+| --- | --- | --- |
+| ROLL-1 | Release version A, then version B with a visible difference | Both version IDs and commits |
+| ROLL-2 | Go back to A with the written command | Command, person, minutes until A was seen |
+| ROLL-3 | Run the smoke check again, with the form or the phone path | Results. The form still arrives once |
+| ROLL-4 | Write what did not come back: data, secrets, DNS, cached pages | The list, and who repairs each |
+
+The first release of a new site has no earlier version. Its way back is the old site, or the approved phone-only version. Write down which.
 
 ## G. Maintenance
 
@@ -290,7 +405,8 @@ A rollback restores the site's files and code. It does **not** restore a databas
 
 ## Done when
 
-- [ ] Every "ready" line has evidence or a written exception.
+- [ ] Every "ready" line has evidence or an allowed written exception.
+- [ ] PREVIEW checks passed before Gate 4, LEAD and ROLL checks before Gates 5 and 6.
 - [ ] Every LOGO, THEME, USE, WIDTH and SPEED check has a result.
 - [ ] The smoke check passed on the live address.
 - [ ] The rollback target is recorded.

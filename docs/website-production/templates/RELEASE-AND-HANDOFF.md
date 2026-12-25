@@ -9,9 +9,8 @@ Phases F and G. Guide: [07](../07-qa-release-and-maintenance.md#deploy). Checks,
 | Release commit | |
 | ACCEPTANCE-AND-RELEASE complete, with no open blocker | |
 | Exceptions, accepted by | |
-| Client accepted: who, date, version | |
-| Gate 5: who, date | |
-| Gate 6, or "live requests stay off" | |
+| Gates 4, 5 and 6: link to ACCEPTANCE-AND-RELEASE | |
+| Contact path: form, or phone only | |
 | Not yet verified, and who will do it | |
 
 ## 2. Deploy
@@ -31,11 +30,12 @@ Phases F and G. Guide: [07](../07-qa-release-and-maintenance.md#deploy). Checks,
 | --- | --- | --- | --- |
 | Home, service, estimate | 200 | | |
 | Made-up path | 404 | | |
-| Robots tag and header | | | |
-| Canonical | Live domain | | |
+| SEO-1 to SEO-7, deployed column | Equal to the inventory. Results go in ACCEPTANCE-AND-RELEASE | | |
+| Preview, version and host addresses | Closed or protected | | |
 | Phone link and main action, on a phone | Work | | |
-| Old addresses | One 301 | | |
-| Test request, Gate 6 only | Arrives once, right site and jobs | | |
+| Old addresses | Each gives the code in its inventory row: 301, 404 or 410 | | |
+| With a form: one test request | LEAD-1, 2, 5 and 6 | | |
+| Phone only: the main button | Calls the right number, and somebody answers | | |
 | Client's email | Still works | | |
 
 ## 4. Rollback
@@ -45,8 +45,9 @@ Phases F and G. Guide: [07](../07-qa-release-and-maintenance.md#deploy). Checks,
 | Roll back when | |
 | Command or dashboard step | |
 | Last good ID | |
-| Not restored by it | Database, secrets, DNS |
-| Tested on, result | |
+| Where the built files of the last good release are kept | |
+| Not restored by it | Database, DNS, and what ROLL-4 found |
+| Rehearsal: link to ROLL-1 to ROLL-4 | |
 
 ## 5. Access
 

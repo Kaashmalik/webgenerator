@@ -27,7 +27,7 @@ Service growth across the demos and the agency catalog follows the [service expa
 
 ## Rules for every phase
 
-1. Finish, test and record a phase, then stop for owner approval.
+1. Finish, test and record a phase, then stop for owner approval. This is for the phases of this plan, 0 to 11. A client order stops at the handbook's [six gates](../website-production/README.md#gates) instead, where scope and design may share one review as two approvals (decision 38).
 2. Ask first before: push, merge, deploy, DNS change, database migration, paid tool, or use of real customer data.
 3. The live MTK Codex site and CRM keep working at all times. Work there happens on a branch.
 4. Jelly Bean is a separate company's system. Its design is a pattern to follow. Its code, leads, photos and figures are not used here.
@@ -144,12 +144,14 @@ SEO 69 is the demos' deliberate `noindex` ("page is blocked from indexing"); a c
 
 - [ ] Demos: Cloudflare Pages previews (`pages.dev`), then `handyman-demo`, `lighting-demo` and `appliance-demo.mtkcodex.tech` by CNAME from the Vercel DNS.
 - [ ] Client sites: Cloudflare, in the client's own domain zone. Recheck limits and prices first.
-- [ ] Written rollback tested once before launch. Errors and lead delivery checked daily for the first three days.
+- [ ] Written rollback tested once before launch, on the same kind of host the client uses: a Worker, not a demo's Pages project. Errors and lead delivery checked daily for the first three days.
 
 ## Phase 11: generator and pilot clients
 
 - [x] Command to check, build and preview a site from one config file: `node tools/site.mjs`. It never publishes.
 - [x] Proof: Goodhum, an appliance repair demo built from `sites/demo-appliance/site.config.ts`. A throwaway client site was also built from it (indexable, sitemap, bot check, Worker bundle).
+- [ ] Before the first client preview: branded no-send preview, proven access, and checks for that site ([gaps G2, G5, G19](../website-production/06-architecture-and-build.md#gaps)).
+- [ ] Two separate scaling proofs, both unproven: [one site with 200 or more pages](../website-production/13-enterprise-architecture.md#proof-one-large-site), and [many sites kept apart](../website-production/08-scaling-to-100-sites.md#proof-many-sites).
 - [ ] 2–5 real clients with written permission for facts and photos, including one switch to Jelly Bean or the client's own CRM.
 - [ ] Record hours, defects and revisions per site. Two sites a day is a target to test, not a promise.
 
@@ -159,11 +161,11 @@ SEO 69 is the demos' deliberate `noindex` ("page is blocked from indexing"); a c
 
 ## Premium redesign (started 23 December 2026)
 
-One site at a time. Tally went live on Cloudflare Pages on 23 December 2026 (108 pages) and was merged into `main`.
+One site at a time. Tally went live on Cloudflare Pages on 23 December 2026 (108 built HTML pages, built again with the same result on 25 December; 104 routes by the [commercial count](../website-production/01-intake-and-scope.md#counting-rule)) and was merged into `main`. The smaller counts below are earlier milestones of 23 December 2026.
 
-- [x] Tally: new look, drag-to-repair photos, tape-measure visit planner, 41 new pages (61 built files in all), original icon set, room-by-room house, services menu, guide search, self-made repair video
+- [x] Tally: new look, drag-to-repair photos, tape-measure visit planner, 41 new pages (61 built files at that point), original icon set, room-by-room house, services menu, guide search, self-made repair video
 - [x] Backup fonts sized to match on all three demos, so text does not move while a page loads
 - [x] Tally: the owner's 22 photos are in, with two new before and after pairs (11 in all)
-- [x] Tally: six-person sample team, eight more job pages, a Dallas–Fort Worth hub with six city pages, and a blog of 12 posts with a feed (95 pages in all). Facts, sources and the open Texas plumbing question: [13-tally-local-and-blog.md](13-tally-local-and-blog.md)
+- [x] Tally: six-person sample team, eight more job pages, a Dallas–Fort Worth hub with six city pages, and a blog of 12 posts with a feed (95 pages at that point). Facts, sources and the open Texas plumbing question: [13-tally-local-and-blog.md](13-tally-local-and-blog.md)
 - [ ] Dusk redesign
 - [ ] Goodhum redesign

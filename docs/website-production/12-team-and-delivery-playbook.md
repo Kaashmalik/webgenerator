@@ -37,7 +37,7 @@ The full list is in [01](01-intake-and-scope.md#approvals). **If a choice is rev
 | **Frontend engineer** | Approved direction, copy, assets | Working pages and features, tests | Data contract with the integration engineer | QA reviewer, art director |
 | **Backend / integration engineer** | Lead destination, consent text, approved scope | Request path, site attribution, failure handling, settings list without values | That preview sends nothing | QA and security reviewer |
 | **SEO / local SEO specialist** | Inventory, confirmed areas, old URLs | SEO map, redirects, index policy, structured data | Titles, links and pages after the build | Delivery lead |
-| **Performance / accessibility reviewer** | Preview build | Baseline and final measurements, findings | Fonts, images, scripts, focus, contrast, targets | Delivery lead |
+| **Performance / accessibility reviewer** | Release candidate | Baseline and final measurements, findings | Fonts, images, scripts, focus, contrast, targets | Delivery lead |
 | **QA / security reviewer** | Release candidate, journeys | Findings with evidence, retest results | Journeys, edge cases, build output, access, secrets | Project owner at Gate 4 |
 | **Release / maintenance owner** | Accepted release, approvals | Release, smoke check, rollback, access list, registry row | Target project, domain, index signals | Project owner at Gate 5 |
 
@@ -83,20 +83,20 @@ There are seven handoffs. They use the handbook's phases A to G; there is no sec
 | 3. Creative approval | C. Brand and design | 2. Direction |
 | 4. Content and imagery | D. Content and image production | 3. Content and assets |
 | 5. Implementation and integration | E. Build | |
-| 6. Audit and corrections | F. QA and release, first half | 4. Preview |
-| 7. Private preview and release | F. QA and release, second half, then G. Maintenance | 5. Publish, 6. Live integrations |
+| 6. QA, corrections and preview | F. QA and release, first half | 4. Preview |
+| 7. Release and handover | F. QA and release, second half, then G. Maintenance | 5. Publish, 6. Live integration |
 
-Gates 1 and 2 are normally given in one review.
+What each gate decides and where it is recorded: [gates](README.md#gates). Gates 1 and 2 are normally given in one review meeting, as two written approvals.
 
 | Handoff | Owner | Inputs | Outputs | Accept when | Move on when |
 | --- | --- | --- | --- | --- | --- |
 | **1** | Delivery lead | Returned intake form | Order record, scope, open questions, tracker | Every fact has a status and a website mark; conflicts are listed | The quick start is answered and the one batch of questions was asked |
-| **2** | UX planner, with content and SEO | Order record | Sitemap, inventory, journey, page outlines, feature proposal, old URL list | Each page has its own intent and source facts; page count fits the package; the five scope parts are filled in | Structure is ready to design with. Gate 1 comes with handoff 3 |
-| **3** | UI and brand designers | Structure, draft copy | Two directions, logo sheet, recommendation, one approval note | LOGO and THEME checks have results; originality passed | Gates 1 and 2 are written, with versions |
-| **4** | Copywriter and image producer | Approved direction | Copy, SEO map, shot list, prompts, reviewed assets, list of what is missing | No pending claim in final copy; each used asset is approved | Gate 3 is written. Missing items are named and do not touch a claim |
-| **5** | Frontend and integration engineers | Direction, copy, assets or reserved slots | First full journey, then all approved routes; live path documented | Repo checks pass; journeys pass with invented data; baseline recorded | A release candidate commit exists |
-| **6** | QA reviewer, with SEO and performance | Release candidate | Specialist reviews, fixes, retests, list of what needs a device or the live site | No open blocker; majors fixed or accepted in writing | Gate 4: owner, then client |
-| **7** | Release owner | Accepted preview | Live site, smoke check, rollback, access, registry row | [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) is complete | Gate 5 before publishing, Gate 6 before live requests |
+| **2** | UX planner, with content and SEO | Order record | Sitemap, inventory, journey, page outlines, feature proposal, old URL list | Each page has its own intent and source facts; page count fits the package; the five scope parts are filled in | Structure is ready to design with. Gate 1 can be given now or in the design review |
+| **3** | UI and brand designers | Structure, draft copy | Two directions, logo sheet, recommendation | LOGO and THEME checks have results; originality passed | Gate 1 is written in SITE-SPEC and Gate 2 in BRAND-APPROVAL, each with its version |
+| **4** | Copywriter and image producer | Approved direction | Copy, SEO map, shot list, prompts, reviewed assets, list of what is missing | No pending claim in final copy; each used asset is approved | Gate 3 is written, with deferred items named. Until then only draft work goes on, as in the table below |
+| **5** | Frontend and integration engineers | Direction, copy, assets or reserved slots | First full journey, then all approved routes; live path documented | Repo checks and the site's own checks pass; journeys pass with invented data; baseline recorded; built routes match the inventory | A release candidate commit exists |
+| **6** | QA reviewer, with SEO and performance; release owner for the hosted preview | Release candidate | Specialist reviews, fixes, retests, [preview checks](07-qa-release-and-maintenance.md#preview), list of what needs a device or the live site | No open blocker; majors fixed or accepted in writing; preview access proven | Gate 4, only after the corrections: owner, then client |
+| **7** | Release owner | Accepted preview, rollback rehearsal, lead checks from staging | Live site, smoke check, rollback, access, registry row | [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) is complete | Gate 5 before publishing, Gate 6 before real customers' requests |
 
 **A handoff has three parts:** what is delivered (link and version), what is missing, and what the next role must decide. The receiver accepts it or sends it back with a reason. Both go in the tracker.
 
@@ -111,7 +111,8 @@ Gates 1 and 2 are normally given in one review.
 | CRM or chat approval | The form in preview mode, the failure tests, the settings list | Add a live key |
 | A real phone | Browser checks and fixes | Write "passed" for the phone |
 | Domain access | Preview address, redirect list | Change DNS |
-| Gate 3 | Shell, tokens, home and one service page, as a draft | Finish pages that depend on unapproved copy |
+| Gate 3 | Shell, tokens, home and one service page, as a draft, with reserved image slots | Finish pages that depend on unapproved copy |
+| G2, G5 or G19 | Everything on this computer, and design previews without client secrets | Share a built client preview |
 
 ### By package
 
@@ -133,7 +134,7 @@ Each review is one [SPECIALIST-REVIEW](templates/SPECIALIST-REVIEW.md).
 
 | Severity | Meaning | Effect |
 | --- | --- | --- |
-| **Blocker** | Loses requests, shows a false claim or private data, cannot be used, wrong business or wrong index signal | No release |
+| **Blocker** | Loses requests, shows a false claim or private data, cannot be used, wrong business, wrong index signal, open preview, or no proven way back | No release, and **no exception** |
 | **Major** | A main journey, width or browser is clearly worse | Fix, or the project owner accepts it in writing |
 | **Minor** | Visible, but nobody is stopped | Fix or schedule |
 | **Note** | An idea | Optional |

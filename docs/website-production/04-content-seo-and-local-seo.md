@@ -54,9 +54,9 @@ Every indexable page:
 For a client with an old site:
 
 1. List every old URL from the sitemap, analytics, Search Console and a crawl.
-2. Give each one the closest new page. If nothing matches, let it return 404 or 410. Do not send everything to the home page.
-3. Put the rules in `public/_redirects`, which Cloudflare reads from the build output (**Proposed**: not used in this repo yet).
-4. After launch, request each old URL. Expect one 301 and then a 200, with no chain.
+2. Give each one an approved answer in the inventory: **301** to the closest new page, or **404** or **410** if nothing matches. Do not send everything to the home page.
+3. Put the redirects in `public/_redirects`, which Cloudflare reads from the build output (**Proposed**: not used by a client yet). It supports 301, 302, 303, 307 and 308, and is skipped for requests that Worker code answers. It has no 410: that needs a rule in the Worker, or use 404.
+4. After launch, request each old URL and compare it with its row. A redirect is one 301 and then a 200, with no chain. A retired page gives exactly the 404 or 410 that was approved.
 
 ## Indexing
 
@@ -79,6 +79,26 @@ curl -s -o /dev/null -w "%{http_code}\n" https://<address>/sitemap.xml
 ```
 
 Run it on the home page, one service page and `/estimate/`, before and after launch. A live site that kept `noindex` is a failed release.
+
+<a id="seo-release-checks"></a>
+
+## SEO release checks
+
+Compare **three things**: the approved inventory, the release artifact (`dist`), and the deployed site. The inventory is right until somebody changes it with approval. Record the results in [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md#seo-against-the-inventory).
+
+| ID | Compare | Artifact, before Gate 5 | Deployed, in the smoke check |
+| --- | --- | --- | --- |
+| SEO-1 | **Routes** | Built pages equal the approved routes of this batch, plus the listed legal, error and utility pages. None missing, none extra | Each one answers 200, and a made-up path 404 |
+| SEO-2 | **Canonical host** | Each canonical is `https://`, the one approved host, and the page's own path | `www`, bare, `http` and host addresses end at that one host, or are closed |
+| SEO-3 | **Sitemap** | Holds exactly the routes marked `index`: count and list both match | Opens on the approved host, with the same list |
+| SEO-4 | **Index policy** | Robots tag of each page equals its row. No `X-Robots-Tag` in a live client build | Tag and header, on one page of each type and on every `noindex` page |
+| SEO-5 | **Old addresses** | Each has an approved status and target. Each target is a built page | Seen status and target equal the row |
+| SEO-6 | **Titles, descriptions, H1** | Present, unique, one H1, equal to the SEO map | One page of each type |
+| SEO-7 | **Structured data** | Right type, only facts visible on the page | One page of each type in a validator |
+
+A live client build is needed for the artifact column, because a preview is `noindex` and has no sitemap. Build it locally and do not upload it.
+
+**Today:** `test:build` checks that a canonical exists, one H1 and internal links, for the demos only. It does not compare anything with an inventory. SEO-1 to SEO-7 are done by hand or with a small script on `dist` (**Proposed** as a tool, G17).
 
 ## Service areas
 

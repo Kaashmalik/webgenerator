@@ -2,9 +2,15 @@
 
 A roofing, siding, gutter, window and door company with eight branches. **Everything is made up**: the business, towns, people and dates. The name was not searched, and nothing was built. Guide: [13](../13-enterprise-architecture.md).
 
-**Full route list:** [enterprise-200-routes.csv](enterprise-200-routes.csv), exactly **200 routes on 19 layouts**. Privacy, Terms and 404 come on top and are not counted.
+**Full route list:** [enterprise-200-routes.csv](enterprise-200-routes.csv), **200 routes on 19 layouts**. By the [counting rule](../01-intake-and-scope.md#counting-rule):
 
-All routes are `planned`. A plan is a ceiling: a page whose facts or photos do not arrive is not published, and the total goes down.
+| Contracted | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Conditional | Tracked, not counted |
+| --- | --- | --- | --- | --- | --- | --- |
+| **200** | 25 | 68 | 59 | 48 | 0 | Privacy, Terms, 404 |
+
+All routes are `planned`. A plan is a ceiling: when a batch is frozen, a route whose facts or photos did not arrive becomes conditional, with an owner and a date, or a change request removes it. The 50 deferred pairs below are not contracted routes.
+
+**This plan proves arithmetic, not production.** Building, checking and rolling back a site of this size is [unproven](../13-enterprise-architecture.md#proof-one-large-site).
 
 ## Breakdown
 
@@ -102,7 +108,7 @@ The numbers are uneven on purpose. Equal numbers for every branch are a sign tha
 
 ## Samples before batches
 
-Eight samples are approved before their batches: service, commercial service, location, service at a location, project, guide, comparison and person. Hubs and single pages are approved one by one.
+Ten samples are approved before their batches: service, commercial service, location, service at a location, project, guide, checklist, comparison, person and question topic. Hubs, company pages, request pages and single pages are approved one by one.
 
 ## If something changes
 

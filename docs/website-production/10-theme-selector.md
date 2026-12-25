@@ -69,4 +69,4 @@ Use motion only where it explains something. One or two per site is enough.
 | THEME-7 | Original | [Eight rules](02-design-and-brand.md#originality-test) against every site | All pass, with screenshots |
 | THEME-8 | Motion explains a change | Use the control, then again with reduced motion on | Same information both times, nothing moves the second time |
 
-Record the choice in [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md) and show it to the client with [BRAND-APPROVAL](templates/BRAND-APPROVAL.md).
+Keep the working concepts and the comparison in [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md). The client's decision is signed only in [BRAND-APPROVAL](templates/BRAND-APPROVAL.md).

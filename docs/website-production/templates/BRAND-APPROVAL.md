@@ -1,6 +1,6 @@
 # Brand approval: [BUSINESS NAME]
 
-Phase C, for Gate 2. One page the client can say yes to. Guides: [theme selector](../10-theme-selector.md) and [logo and brand guide](../11-logo-and-brand-guide.md). Working notes stay in [DESIGN-DIRECTION](DESIGN-DIRECTION.md).
+Phase C. **Its one job:** the signed design decision, and the only record of Gate 2. One page the client can say yes to. It does not approve the scope: that is Gate 1, in [SITE-SPEC](SITE-SPEC.md). Guides: [theme selector](../10-theme-selector.md) and [logo and brand guide](../11-logo-and-brand-guide.md). Working notes stay in [DESIGN-DIRECTION](DESIGN-DIRECTION.md).
 
 ## 1. What is shown
 
@@ -36,13 +36,15 @@ Three or four sentences, no more.
 
 LOGO-9 and LOGO-11 are checked on the built site.
 
-## 4. Decision
+## 4. Decision: Gate 2
+
+After signing, do not edit this page. A change is a new version with a new approval.
 
 | Decide | Answer | Notes |
 | --- | --- | --- |
 | Logo: approve, or change what | | |
 | Direction: A or B | | |
-| Main action and its words | | |
+| Main action, its exact words, and what happens after it | | |
 | Photo direction | | |
 | Vehicle, uniform or invoice version needed? | | |
 

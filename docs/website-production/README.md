@@ -2,15 +2,17 @@
 
 How MTK Codex takes one approved client order from first call to a live, maintained website. The main market is US home services. The same process works for other local businesses, professional services and B2B: see [adapting to other businesses](examples/OTHER-BUSINESSES.md).
 
-Written 25 December 2026 against commit `c390b76` on `feat/premium-redesign`.
+Written 25 December 2026 against commit `c390b76` on `feat/premium-redesign`. Revised the same day against `b632905`, after an independent audit.
 
 **Labels used in every file**
 
 | Label | Meaning |
 | --- | --- |
 | **Exists** | Read in the code or run on that date |
-| **Gap** | Needed for client work and not in the repo. Numbered G1 to G17 in [06](06-architecture-and-build.md#gaps) |
+| **Gap** | Needed for client work and not in the repo. Numbered G1 to G19 in [06](06-architecture-and-build.md#gaps) |
 | **Proposed** | Our recommendation. Nobody has approved or built it yet |
+
+Preview, launch and scaling checks use three words instead: **implemented** (the code does it, and we read or ran it), **proposed** (not built), **unverified** (it may work, but nobody has recorded evidence).
 
 The [master plan](../implementation/MASTER_IMPLEMENTATION_PLAN.md) and [decisions](../implementation/DECISIONS.md) still rule. If this handbook disagrees with them, they win, and this handbook gets fixed.
 
@@ -35,9 +37,9 @@ The [master plan](../implementation/MASTER_IMPLEMENTATION_PLAN.md) and [decision
 **You return the completed form.** Claude then:
 
 1. **Summarizes** what is confirmed and flags answers that conflict. It keeps two lists: approved for the website, and private. Private contact details never reach a page, config, image prompt or commit.
-2. **Asks one short batch of questions**, only about missing details that affect service scope, design, customer journey or public claims.
+2. **Asks one focused batch of follow-up questions**, only about missing details that affect service scope, design, customer journey or public claims.
 3. **Marks every other unknown as Pending** and continues with what is known.
-4. **Follows the phases below.** It produces discovery, the sitemap, page details and two original design directions, and shows them together. You approve scope (Gate 1) and choose a design (Gate 2) in one review. After that come the page copy and numbered image prompts for your image model.
+4. **Follows the phases below.** It produces discovery, the sitemap, page details and two original design directions, and shows them together. One review meeting can cover both, but it ends in two recorded approvals: scope (Gate 1) and design (Gate 2). After that come the page copy and numbered image prompts for your image model.
 5. **Saves filled records only in the confirmed private client workspace.** Until you confirm one, everything stays in the conversation, and Claude says that nothing has been saved.
 
 The order is ready for discovery when the quick start is answered and the batch of questions has been asked. Pending items do not block discovery. They do block any public claim that depends on them.
@@ -46,13 +48,15 @@ The rules Claude follows are in [CLAUDE-NEW-ORDER-PROMPT.md](CLAUDE-NEW-ORDER-PR
 
 ## Before the first paid order
 
-One thing is decided and two are open. Details and the full list are in [06](06-architecture-and-build.md#gaps).
+Intake, discovery, scope and design can start now. The items below block what the last column says. Details and the full list are in [06](06-architecture-and-build.md#gaps).
 
-| Decision | Why it cannot wait |
-| --- | --- |
-| **Where client records live (G1)** | **Decided 25 December 2026:** the owner makes `github.com/Kaashmalik/webgenerator` private from their home laptop when the first paid order comes in. Claude never changes visibility. Until the owner confirms, no client record or photo goes in the repository. One order can still get its own private repository if ownership or access needs it |
-| **How an unverified client previews (G2)** | The config allows a form that sends nothing only on `kind: 'demo'`, and that prints "is a made-up business" on every page |
-| **First client's build route (G3)** | The shared template changes only words, colors and font, so a second site on it would look like Mendwell. We recommend a separate app for every client |
+| Item | State, 25 December 2026 | Blocks |
+| --- | --- | --- |
+| **Repository privacy (G1)** | **Decided, not confirmed.** The owner makes `github.com/Kaashmalik/webgenerator` private from their home laptop and confirms it in writing. It was public when checked on this date. Claude never changes visibility. One order can still get its own private repository if ownership or access needs it | Any real client material in the workspace |
+| **Branded preview that sends nothing (G2)** | **Not built.** The config allows a form that sends nothing only on `kind: 'demo'`, and that prints "is a made-up business" on every page | Sharing a built preview with a client |
+| **Hosted preview access (G19)** | **Unverified.** Nobody has shown that a signed-out visitor is refused | Same |
+| **Checks for the client's site (G5)** | **Not built.** The build and browser checks list the three demos | Gate 4 |
+| **Build route (G3)** | **Recommended:** a separate app for every client. The shared template changes only words, colors and font, so a second site on it would look like Mendwell | Phase E |
 
 ## Documents
 
@@ -77,22 +81,26 @@ One thing is decided and two are open. Details and the full list are in [06](06-
 
 Copy the first twelve into the order's folder at phase A, once the private workspace is confirmed. Add the two Enterprise templates only for an Enterprise or multi-location order.
 
-| Template | Filled in phase | Approved at |
-| --- | --- | --- |
-| [ORDER-DELIVERY-TRACKER](templates/ORDER-DELIVERY-TRACKER.md) | A to G | Kept current, no gate |
-| [CLIENT-BRIEF](templates/CLIENT-BRIEF.md) | A | Gate 1 |
-| [SITE-SPEC](templates/SITE-SPEC.md) | A and B | Gate 1 |
-| [PAGE-INVENTORY](templates/PAGE-INVENTORY.md) | B, then kept current | Gate 1 |
-| [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md) | C | Gate 2 |
-| [BRAND-APPROVAL](templates/BRAND-APPROVAL.md) | C | Gate 2 |
-| [PROMPTS](templates/PROMPTS.md) | D | Gate 3 |
-| [ASSET-REGISTER](templates/ASSET-REGISTER.md) | D | Gate 3 |
-| [SEO-AND-LOCAL-SEO-MAP](templates/SEO-AND-LOCAL-SEO-MAP.md) | B and D | Gate 3 |
-| [SPECIALIST-REVIEW](templates/SPECIALIST-REVIEW.md), one copy for each review | D, E and F | Before Gate 4 |
-| [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) | E and F | Gates 4 to 6 |
-| [RELEASE-AND-HANDOFF](templates/RELEASE-AND-HANDOFF.md) | F and G | After Gate 5 |
-| [ENTERPRISE-ROUTE-INVENTORY](templates/ENTERPRISE-ROUTE-INVENTORY.md), Enterprise or multi-location only | B, then kept current | Gate 1 |
-| [ENTERPRISE-RELEASE-AND-SEO-QA](templates/ENTERPRISE-RELEASE-AND-SEO-QA.md), one for each batch | F | Gates 4 to 6 |
+Each record has one job. If two files seem to say the same thing, the file whose job it is wins. Fill a record in when its phase starts, not before.
+
+| Template | Its one job | Filled in phase | Holds the approval for |
+| --- | --- | --- | --- |
+| [ORDER-DELIVERY-TRACKER](templates/ORDER-DELIVERY-TRACKER.md) | Links and statuses | A to G | None, it links to them |
+| [CLIENT-BRIEF](templates/CLIENT-BRIEF.md) | Facts, with source and permission | A | None. The client confirms the fact summary |
+| [SITE-SPEC](templates/SITE-SPEC.md) | Quote and scope | A and B | **Gate 1** |
+| [PAGE-INVENTORY](templates/PAGE-INVENTORY.md) | Routes and their counts | B, then kept current | None. Gate 1 names its version |
+| [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md) | Working concepts and comparison | C | None |
+| [BRAND-APPROVAL](templates/BRAND-APPROVAL.md) | The signed design decision | C | **Gate 2** |
+| [PROMPTS](templates/PROMPTS.md) | Shot list and prompts | D | None |
+| [ASSET-REGISTER](templates/ASSET-REGISTER.md) | Source, permission and decision for each asset | D | None. Gate 3 names its version |
+| [SEO-AND-LOCAL-SEO-MAP](templates/SEO-AND-LOCAL-SEO-MAP.md) | Titles, descriptions, intent, index policy | B and D | None. Gate 3 names its version |
+| [SPECIALIST-REVIEW](templates/SPECIALIST-REVIEW.md), one copy for each review | Findings and retests | D, E and F | None. Closed before Gate 4 |
+| [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) | Evidence for one release | D to F | **Gates 3, 4, 5 and 6** |
+| [RELEASE-AND-HANDOFF](templates/RELEASE-AND-HANDOFF.md) | What happened on release day, and after | F and G | None |
+| [ENTERPRISE-ROUTE-INVENTORY](templates/ENTERPRISE-ROUTE-INVENTORY.md), Enterprise or multi-location only | Routes, branches and pairs, in place of the route table | B, then kept current | Sample pages, not a gate |
+| [ENTERPRISE-RELEASE-AND-SEO-QA](templates/ENTERPRISE-RELEASE-AND-SEO-QA.md), one for each batch | Route and layout evidence for one batch | F | None. That batch's ACCEPTANCE-AND-RELEASE holds the gates |
+
+The private [registry](08-scaling-to-100-sites.md#registry) is not an order file. It keeps the chosen fingerprint of every site, for comparison.
 
 Examples: [one order from brief to launch checklist](examples/PREMIUM-HOME-SERVICE-ORDER.md), [a 200-page Enterprise plan](examples/ENTERPRISE-200-PAGE-PLAN.md), [a new HVAC site](examples/HVAC-SITE.md), [an outdoor lighting installer](examples/LIGHTING-INSTALLER-SITE.md) and [other businesses](examples/OTHER-BUSINESSES.md).
 
@@ -115,22 +123,44 @@ The twelve delivery roles, and how one or two people cover them, are in the [pla
 | --- | --- | --- | --- | --- | --- |
 | **A. Intake** | Signed order, first call | Brief; facts marked confirmed or pending | Claude drafts, client answers | Every fact has a source, or says pending | |
 | **B. Discovery and structure** | Brief | Journey, signature feature, page inventory, link plan | Claude | Each page has an intent, an owner and source facts | **1. Scope:** client and owner |
-| **C. Brand and design** | Approved scope | Two directions, one chosen, decision record | Claude | Originality test passed against every other site, phone and desktop shown | **2. Direction:** client |
+| **C. Brand and design** | Proposed scope. Design may start before Gate 1 is written | Two directions, one chosen | Claude | Originality test passed against every other site, phone and desktop shown | **2. Direction:** client |
 | **D. Content and image production** | Direction, inventory | Copy, SEO fields, shot list, reviewed assets | Claude writes, client supplies and checks | No pending fact in final copy; each asset reviewed | **3. Content and assets:** client |
-| **E. Build** | Approved content | Working site in preview mode | Claude | Repo checks pass, journeys tested | **4. Preview:** owner, then client |
-| **F. QA and release** | Approved preview | Release record, live site | Claude prepares, owner releases | Evidence for every item in 07 | **5. Publish:** client and owner. **6. Live integrations:** owner, and client for where leads go |
+| **E. Build** | Gates 1 and 2. Final copy and assets, or draft copy and reserved image slots | Release candidate in preview mode | Claude | Repo checks and the site's own checks pass, journeys tested | |
+| **F. QA and release** | Release candidate | QA, corrections and retests, then the accepted preview, then the live site | Claude prepares, owner releases | Evidence for every item in 07 | **4. Preview,** after QA and corrections: owner, then client. **5. Publish:** client and owner. **6. Live integration:** owner, and client for where leads go |
 | **G. Maintenance** | Live site | Registry entry, monitoring, updates | Maintenance owner | Monthly check recorded | Owner, for each rollout |
+
+<a id="gates"></a>
+
+### Gates
+
+This is the only gate list. Each gate is **one decision**, written in **one record**. Everything else links to that record.
+
+| Gate | The one decision | Who decides | Must be true first | Recorded in |
+| --- | --- | --- | --- | --- |
+| **1. Scope** | We build this scope: five parts and this inventory version | Client and owner | The client confirmed the fact summary | [SITE-SPEC](templates/SITE-SPEC.md) |
+| **2. Direction** | We build this direction, with this logo and these button words | Client | LOGO and THEME checks have results | [BRAND-APPROVAL](templates/BRAND-APPROVAL.md) |
+| **3. Content and assets** | These copy and asset versions are final, except the items named as deferred | Client | No pending claim in final copy | [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) |
+| **4. Preview** | This candidate commit is accepted | Owner, then client | QA ran, corrections were retested, no open blocker, [preview checks](07-qa-release-and-maintenance.md#preview) passed | Same |
+| **5. Publish** | This artifact may be public, with this [contact path](07-qa-release-and-maintenance.md#contact-path) | Client and owner | Gate 4 for this commit, rollback rehearsed | Same |
+| **6. Live integration** | This form, CRM or chat may receive real customers, at this destination | Owner, and client for the destination | The [lead checks](07-qa-release-and-maintenance.md#lead-checks) passed in staging | Same, one row for each integration |
+
+- **Gates 1 and 2** may share one review meeting. They stay two written approvals. Choosing a design does not approve the scope.
+- **Waiting for Gate 3** does not stop the build. The shell, tokens, home page and one service page go on with draft copy and reserved image slots. Nothing that depends on an unapproved claim is finished. A deferred item gets its own Gate 3 line when it arrives, before Gate 4.
+- **Gate 4 comes after QA.** The client is not our tester. An earlier look at a draft is allowed, but it is not an acceptance.
+- **Gates 5 and 6** are separate. A site with a live form needs both before visitors reach it. A phone-only launch needs Gate 5 only.
+- **Putting a preview online** is a deploy. It needs the owner's yes for that one action, and it is not a gate.
+- **Enterprise:** Gates 3 to 6 are given for each batch, in that batch's own ACCEPTANCE-AND-RELEASE.
 
 ### Evidence that completes each phase
 
 | Phase | Needed |
 | --- | --- |
 | A | Filled CLIENT-BRIEF; the list of pending facts, each with a person and a date |
-| B | SITE-SPEC with the five scope parts, and PAGE-INVENTORY; written approval of the package and page count |
+| B | SITE-SPEC with the five scope parts, and PAGE-INVENTORY with [contracted, batch and conditional routes](01-intake-and-scope.md#counting-rule); Gate 1 in writing |
 | C | DESIGN-DIRECTION with homepage and service page shots of both directions at 390 and 1440 px; BRAND-APPROVAL with the logo sheet and check results |
 | D | SEO map complete for every indexable page; asset register with no "unreviewed" row in use. Enterprise: one approved sample of each major page type before any batch |
-| E | Commit hash, command output, preview address, journey results, Lighthouse baseline |
-| F | Signed-off ACCEPTANCE-AND-RELEASE; RELEASE-AND-HANDOFF with deployment ID, smoke check and rollback target |
+| E | Candidate commit, command output and which site each command checked, journey results, Lighthouse baseline |
+| F | Closed reviews, preview and lead checks, signed-off ACCEPTANCE-AND-RELEASE; RELEASE-AND-HANDOFF with deployment ID, smoke check, and rollback target |
 | G | Registry row; the first 30-day check |
 
 An approval is a written message that names the thing approved and its version or commit. Silence is not an approval. Work that does not depend on a waiting approval can continue.
@@ -157,6 +187,16 @@ Run from the repository root. Node is pinned in `.node-version` (24.19.0), pnpm 
 
 `check` runs `test:secrets`, `format:check`, `lint`, `typecheck`, `test`, `build`, `test:build`, `build:lab` and `test:e2e`. Each also runs alone, as `corepack pnpm <name>`. For another browser, set `PW_BROWSER` to `firefox`, `webkit` or `msedge`.
 
-`build`, `test:build` and `test:e2e` know only the three demos. A new site must be added to them (G5).
+**What each one covers.** Read in the code on 25 December 2026:
+
+| Command | Finds a new app in `apps/` by itself? |
+| --- | --- |
+| `lint`, `format:check`, `typecheck` | Yes |
+| `build` | **Yes**, every folder in `apps/` with a `build` script. From `sites/` it builds only `demo-appliance` |
+| `test:build` | **No.** Three demos, listed by name in `tools/check-build.mjs` |
+| `test:e2e` | **No.** Servers for the three demos and the lead lab, in `playwright.config.ts` |
+| `build:lab`, `lab` | **No.** Tally only |
+
+So a green `check` says nothing about the pages of a site that is not in those lists (G5). Always write which site a result belongs to.
 
 Nothing here deploys. That is a separate, approved step in [07](07-qa-release-and-maintenance.md#deploy).

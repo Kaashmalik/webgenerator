@@ -1,20 +1,25 @@
 # Site spec: [BUSINESS NAME]
 
-Phases A and B. Guides: [01](../01-intake-and-scope.md), [03](../03-page-and-feature-library.md), [06](../06-architecture-and-build.md).
+Phases A and B. Guides: [01](../01-intake-and-scope.md), [03](../03-page-and-feature-library.md), [06](../06-architecture-and-build.md). **Its one job:** the quote and scope, and the record of Gate 1.
 
 | Field | Fill in |
 | --- | --- |
+| Version of this spec | |
 | Site ID | |
 | Domain, and preview address when it exists | |
 | Site type now: demo identity, or verified client | |
-| Package and approved number of published routes | |
+| Package | |
+| Inventory version | |
+| Contracted routes | |
+| Routes per launch batch | |
+| Conditional routes: condition, owner, decision date | |
 | Build route, and why | |
 | Shared code version or commit | |
 | Nearest existing sites, from the registry | |
 
 ## Scope in five parts
 
-Each part is quoted on its own line. What to write is in [01](../01-intake-and-scope.md#quote-five-parts-separately).
+Each part is quoted on its own line, with a quantity. What to write is in [01](../01-intake-and-scope.md#quote-five-parts-separately), and what counts as a route is in the [counting rule](../01-intake-and-scope.md#counting-rule).
 
 | Part | Included | Not included | Price line |
 | --- | --- | --- | --- |
@@ -52,6 +57,7 @@ Each part is quoted on its own line. What to write is in [01](../01-intake-and-s
 | Consent sentence | |
 | Message after sending, and confirmed reply time | |
 | Destination in preview; destination when live | |
+| [Contact path](../07-qa-release-and-maintenance.md#contact-path) at launch: form, or phone only with its change request | |
 
 ## Pages
 
@@ -60,6 +66,15 @@ See [PAGE-INVENTORY](PAGE-INVENTORY.md). Modules chosen: [ ]. Modules left out, 
 ## Out of scope
 
 [List it. Change requests are measured against this.]
+
+## Gate 1: scope approval
+
+The only record of this gate. Choosing a design is a separate approval, in [BRAND-APPROVAL](BRAND-APPROVAL.md), also when both happen in one meeting.
+
+| Approved | Version | Who | Date | Conditions |
+| --- | --- | --- | --- | --- |
+| Scope and inventory, by the client | | | | |
+| Scope and inventory, by the project owner | | | | |
 
 ## Open questions
 
@@ -74,7 +89,10 @@ See [PAGE-INVENTORY](PAGE-INVENTORY.md). Modules chosen: [ ]. Modules left out, 
 | Field | Value |
 | --- | --- |
 | Site ID | `fennimore-hvac` |
-| Package | Premium, 12 published routes |
+| Package | Premium |
+| Contracted routes | 12 |
+| Routes per launch batch | Batch 1: 12 |
+| Conditional routes | None |
 | Build route | Separate app, with its own layout |
 | Nearest existing site | Mendwell, because both start with a problem |
 | Journey | Searches "AC not cooling" on a phone at home → sees four problems and the phone number → picks one → gives day, ZIP and phone → hears that the office calls to confirm |
@@ -87,7 +105,7 @@ See [PAGE-INVENTORY](PAGE-INVENTORY.md). Modules chosen: [ ]. Modules left out, 
 
 | Part | Included | Not included | Price line |
 | --- | --- | --- | --- |
-| 1. Published routes | 12: home, services hub, 5 services, areas, pricing, about, FAQ, estimate | City pages | Set by the owner |
+| 1. Published routes | 12 contracted, all in one batch, none conditional: home, services hub, 5 services, areas, pricing, about, FAQ, estimate | City pages | Set by the owner |
 | 2. Layouts and templates | 6: home, services hub, service template, estimate, about, one shared text layout | | Set by the owner |
 | 3. Copy and imagery | Copy for 12 routes, 4 client photos edited, 6 generated illustrations | Photo shoot | Set by the owner |
 | 4. Features and integrations | Appointment request; requests by email | Calendar, chat, CRM | Set by the owner |
@@ -101,4 +119,5 @@ The matching config is in [06](../06-architecture-and-build.md#configuration-exa
 - [ ] The feature contract has no empty row.
 - [ ] All five scope parts are filled in, each with its own price line.
 - [ ] Out of scope is written.
-- [ ] Gate 1 approved by the client and the project owner: names, dates.
+- [ ] Contracted, batch and conditional numbers equal the inventory.
+- [ ] Gate 1 is filled in above by the client and the project owner.

@@ -2,7 +2,7 @@
 
 ## The short way
 
-1. Type `webgenerator new order`. Claude returns the complete [intake form](templates/CLIENT-BRIEF.md#intake-form).
+1. Type `webgenerator new order`. Claude returns the complete [intake form](templates/CLIENT-BRIEF.md#intake-form), blank and from Part 1 only, and waits.
 2. Fill it in and send it back in the same session. Claude follows the rules on this page.
 
 What happens at each step is in the [README](README.md#start-a-new-order).
@@ -23,7 +23,7 @@ ORDER
 - Private client workspace, and "I confirm it is private":
 - Already approved, by whom and when:
 
-If there is no brief, return the complete intake form from docs/website-production/templates/CLIENT-BRIEF.md, unchanged, and stop. Create no files.
+If there is no brief, return the complete intake form from Part 1 only of docs/website-production/templates/CLIENT-BRIEF.md, blank and unchanged. Add nothing to it, create no files, and wait for my answers.
 
 READ FIRST
 1. docs/website-production/README.md
@@ -35,19 +35,20 @@ THE FIRST RULE
 This site must not look like any other site we have made. It needs its own structure, theme, page plan, type, color, images and quote journey, and a modern design that fits this one business. Compare it with every site in the registry and with Tally, Mendwell and Dusk, using all eight rules of the originality test in 02-design-and-brand.md. Changing the logo, colors or words of an existing layout is a failure. Reuse shared code only for things visitors cannot see. Do not use the shared template for a client while gap G3 is open.
 
 BEFORE PHASE A
-- Tell me which decisions in the README's "Before the first paid order" are still open.
+- Tell me which items in the README's "Before the first paid order" are still open.
 - Save filled records only in the private client workspace I confirmed. Until I confirm it, keep everything in this conversation, create no order files, and tell me nothing is saved. Do not change the GitHub repository's visibility. I do that myself.
 - Once it is confirmed, copy the twelve standard templates from docs/website-production/templates/ into it, and the two Enterprise templates if they apply.
 - Check git status. Work on a new branch. Do not change the demos or other clients' sites.
 
 WHEN I RETURN A BRIEF
 1. Summarize the confirmed information and flag conflicting answers. Show two lists: approved for the website, and private. "Approved for website" must be written beside a detail before it goes into public copy. Keep private contact details out of pages, configs, image prompts and commits.
-2. Ask one short batch of questions, only for missing details that affect service scope, design, customer journey or public claims.
+2. Ask one focused batch of follow-up questions, only for missing details that affect service scope, design, customer journey or public claims.
 3. Mark every other unknown Pending and continue with what you have. Do not ask again until a gate needs it.
 4. Then work through the phases. Show discovery, sitemap, page details and two design directions together.
 
 PACKAGES
-- Premium: up to 25 published routes. Growth: 26 to 75. Enterprise: 76 to 200 or more, exact scope agreed per order. Rules are in 01-intake-and-scope.md.
+- Premium: up to 25 published routes. Growth: 26 to 75. Enterprise: 76 to 200 or more, exact scope agreed per order.
+- Count with the counting rule in 01-intake-and-scope.md. Always show contracted routes, routes per launch batch and conditional routes separately.
 - If the brief says "Recommend a package" or is blank, recommend the smallest one that answers the customer's questions, with the reason. The number is a ceiling, not a target.
 - Scope five parts separately: published routes; layouts and page templates; original copy, photography and generated imagery; custom features and integrations; launch phases and maintenance. Leave prices to me.
 - Enterprise: get one finished sample of each major page type approved before producing its batch. Every page needs its own useful content and confirmed facts and coverage. Keep QA evidence for each rollout.
@@ -56,11 +57,11 @@ PACKAGES
 
 WORK THROUGH THE PHASES
 A. Intake: turn the brief into the order record in CLIENT-BRIEF part 2. Give each claim a status, a website mark and a source.
-B. Discovery and structure: customer questions, friction, journey, signature feature or "none", routes and internal links. Fill in SITE-SPEC, with the five scope parts, and PAGE-INVENTORY. Go straight on to C.
-C. Brand and design: check the registry first. Make two genuinely different directions, with the homepage and one service page at 390 and 1440 px. Use 10-theme-selector.md and 11-logo-and-brand-guide.md. Fill in DESIGN-DIRECTION, with fingerprint and originality results. Before any full build, show me BRAND-APPROVAL: the recommended logo in the real desktop and phone headers and at 16 and 32 px, both directions with realistic copy and crops, the main button, the photo direction, and a few sentences on usability, brand fit and speed. Stop here: I approve scope (Gate 1) and choose the design (Gate 2) in one review.
-D. Content and image production, only after the design choice: page copy, SEO map, numbered shot list and prompts for my image model, with exact file names and the folder to drop the results in. Review each asset before you use it. Fill in PROMPTS, ASSET-REGISTER and SEO-AND-LOCAL-SEO-MAP. Stop at Gate 3.
-E. Build: choose the route in 06. Build shell and tokens, home, one service page, request journey, then the rest. Run checks as you go. Record the Lighthouse baseline when the first complete journey works. Keep the form in preview mode. Stop at Gate 4.
-F. QA and release: test the built site against every LOGO, THEME, USE, WIDTH and SPEED check in 07-qa-release-and-maintenance.md and fill in ACCEPTANCE-AND-RELEASE. Show me screenshots at 360, 390, 768, 1024 and 1440 px, the journey results, and Lighthouse baseline against final. Mark device tests and asset approvals that are not done as pending. Repeat the originality test on the real pages. Stop at Gate 5 before anything is published, and at Gate 6 before any live form, CRM or chat.
+B. Discovery and structure: customer questions, friction, journey, signature feature or "none", routes and internal links. Fill in SITE-SPEC, with the five scope parts, and PAGE-INVENTORY. Go straight on to C; Gate 1 may be given in the design review.
+C. Brand and design: compare with the registry and the three demo reference designs in 02 first. Make two genuinely different directions, with the homepage and one service page at 390 and 1440 px. Use 10-theme-selector.md and 11-logo-and-brand-guide.md. Fill in DESIGN-DIRECTION, with fingerprint and originality results. Before any full build, show me BRAND-APPROVAL: the recommended logo in the real desktop and phone headers and at 16 and 32 px, both directions with realistic copy and crops, the main button, the photo direction, and a few sentences on usability, brand fit and speed. Stop here. One review can cover both, but ask me for two separate approvals: scope (Gate 1, in SITE-SPEC) and design (Gate 2, in BRAND-APPROVAL).
+D. Content and image production, only after the design choice: page copy, SEO map, numbered shot list and prompts for my image model, with exact file names including the extension, and the folder to drop the results in. Follow the image contract in 05. Review each asset before you use it. Fill in PROMPTS, ASSET-REGISTER and SEO-AND-LOCAL-SEO-MAP. Ask for Gate 3. While you wait, build the shell, tokens, home page and one service page with draft copy and reserved image slots.
+E. Build: choose the route in 06. Build shell and tokens, home, one service page, request journey, then the rest. Finish a page only when its copy and assets are approved. Run checks as you go, including this site's own checks. Record the Lighthouse baseline when the first complete journey works. Keep the form in preview mode. End with a release candidate commit and go on to QA.
+F. QA and release: test the built site against every LOGO, THEME, USE, WIDTH and SPEED check in 07-qa-release-and-maintenance.md and fill in ACCEPTANCE-AND-RELEASE. Show me screenshots at 360, 390, 768, 1024 and 1440 px, the journey results, and Lighthouse baseline against final. Mark device tests and asset approvals that are not done as pending. Repeat the originality test on the real pages. Correct what you find and retest it. Then run the preview checks in 07 and stop at Gate 4: I accept first, then the client. Stop at Gate 5 before anything is published, and at Gate 6 before any live form, CRM or chat. They are two approvals. Never publish a site without a working, approved contact path, and show me rollback evidence for the real host first.
 G. Maintenance: RELEASE-AND-HANDOFF, registry row with fingerprint, owners, monitored flows, 30-day check, handover.
 
 ROLES AND HANDOFFS

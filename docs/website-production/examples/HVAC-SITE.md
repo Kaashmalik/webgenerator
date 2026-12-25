@@ -9,11 +9,11 @@ Fennimore Heating & Air is **made up**. The name was not searched, the facts are
 | Phase | Result |
 | --- | --- |
 | **A. Intake** | A family firm near Columbus, Ohio. Repairs, tune-ups, new systems. Four facts pending: area, after-hours, visit fee, license. The old site says "24/7", but nobody answers at night, so the claim is dropped until proven |
-| **B. Discovery and structure** | Main friction: "Can somebody come this week, and will I pay for the visit?" Premium package, 12 published routes. Feature: a short appointment request. One area hub, no city pages |
+| **B. Discovery and structure** | Main friction: "Can somebody come this week, and will I pay for the visit?" Premium package, 12 contracted routes in one launch batch, none conditional. Feature: a short appointment request. One area hub, no city pages |
 | **C. Brand and design** | Two directions: Day sheet and Quiet house. Day sheet chosen, because it answers the friction on the first screen |
 | **D. Content and image production** | 10 pictures: four real ones from the client, six labelled illustrations. One is made again because of a wrong burner flame |
-| **E. Build** | A separate app with its own layout. Preview with the sample identity and `preview` destination |
-| **F. QA and release** | Requests by email after Gate 6. No calendar, no chat |
+| **E. Build** | A separate app with its own layout. On this computer it uses the `preview` destination. A branded client preview waits for G2, G5 and G19 |
+| **F. QA and release** | QA and corrections, then Gate 4. Requests by email, so Gates 5 and 6 are both needed before launch. No calendar, no chat |
 | **G. Maintenance** | The office owns hours and prices. Tune-up copy is checked each spring and fall |
 
 ## First screen
@@ -95,6 +95,6 @@ Same trade, same process, nothing shared that a visitor can see. For example, a 
 ## Build notes
 
 - Config for both stages: [06](../06-architecture-and-build.md#configuration-examples).
-- Gaps that touch this order: G1, G2, G4 and G5 first, then G10, G13 and G15 before launch.
+- Gaps that touch this order: G1, G2, G4, G5 and G19 first, then G10, G13 and G15 before launch.
 - New tests: each of the four rows reaches the preview; closed day; Back; safety message; keyboard; axe at 390 and 1440 px.
 - Business type for structured data: `HVACBusiness`, once G4 is done.

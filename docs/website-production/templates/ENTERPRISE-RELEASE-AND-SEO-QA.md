@@ -1,6 +1,6 @@
 # Enterprise release and SEO QA: [BUSINESS NAME], batch [NUMBER]
 
-Phase F, one copy for each batch. Guide: [13](../13-enterprise-architecture.md#5-two-levels-of-qa). It adds to [ACCEPTANCE-AND-RELEASE](ACCEPTANCE-AND-RELEASE.md) and [RELEASE-AND-HANDOFF](RELEASE-AND-HANDOFF.md), and does not replace them.
+Phase F, one copy for each batch. Guide: [13](../13-enterprise-architecture.md#5-two-levels-of-qa). It adds to [ACCEPTANCE-AND-RELEASE](ACCEPTANCE-AND-RELEASE.md) and [RELEASE-AND-HANDOFF](RELEASE-AND-HANDOFF.md), and does not replace them. **Its one job:** route and layout evidence for one batch.
 
 **Result words:** `passed`, `failed`, `not run`, with the reason.
 
@@ -28,11 +28,13 @@ Phase F, one copy for each batch. Guide: [13](../13-enterprise-architecture.md#5
 | ROUTE-8 | Each service at a location is offered there | Inventory against the branch list | | | |
 | ROUTE-9 | No paragraph shared between sister pages, apart from approved common text | Script; model in Tally's city-page test | | | |
 | ROUTE-10 | Each page has a useful link in and out | Script, and a person for "useful" | | | |
-| ROUTE-11 | Removed and old paths redirect once to a live page | Request each one | | | |
+| ROUTE-11 | Removed and old paths give their approved answer: one 301 to a live page, or 404 or 410 | Request each one | | | |
+
+These rows give the detail behind [SEO-1 to SEO-7](../04-content-seo-and-local-seo.md#seo-release-checks) for a batch. In ACCEPTANCE-AND-RELEASE, link to them.
 
 ## Level 2: each layout and journey
 
-Two pages of each layout: a short one and a long one.
+Two pages of each layout that is used more than once: a short one and a long one. Every page with a layout of its own is tested itself.
 
 | Layout | Pages | Five widths | Images and crops | Keyboard and axe | Lighthouse | Result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,14 +48,13 @@ Two pages of each layout: a short one and a long one.
 | ZIP of another branch; ZIP nobody covers | | | | |
 | Closed branch, old link | | | | |
 
-## Approval
+## Branch confirmations
+
+Needed before Gate 4. Gates 3 to 6 for this batch are recorded only in its [ACCEPTANCE-AND-RELEASE](ACCEPTANCE-AND-RELEASE.md), with one Gate 6 row for each new branch.
 
 | What | Who | Date, commit | Conditions |
 | --- | --- | --- | --- |
 | Local pages of each branch | Branch manager | | |
-| The batch, Gate 4 | Owner, then client | | |
-| Publish, Gate 5 | Client and owner | | |
-| Live requests for each new branch, Gate 6 | Client and owner | | |
 
 ## After release
 
@@ -63,7 +64,7 @@ Two pages of each layout: a short one and a long one.
 | Index tag, header and canonical on one page of each type | | |
 | Sitemap opens, with the expected number of routes | | |
 | One approved test request for each new branch arrives once, in the right place | | |
-| Old and removed addresses redirect | | |
+| Old and removed addresses give their approved code | | |
 | Sitemap sent in Search Console, if approved | | |
 | 7 and 28 days: indexing, errors, requests by branch | | |
 
@@ -92,5 +93,5 @@ Two pages of each layout: a short one and a long one.
 - [ ] Every Level 1 check covers **all** routes, or says which were not checked.
 - [ ] Every layout and journey in the batch has a Level 2 result.
 - [ ] A person read each new page.
-- [ ] Approvals name this batch and commit.
+- [ ] Branch confirmations, and the gates in ACCEPTANCE-AND-RELEASE, name this batch and commit.
 - [ ] "What went live" is filled in, and the inventory says `live` only for those routes.

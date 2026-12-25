@@ -1,6 +1,6 @@
 # Design direction: [BUSINESS NAME]
 
-Phase C. Guides: [02](../02-design-and-brand.md), [theme selector](../10-theme-selector.md). The page the client approves is [BRAND-APPROVAL](BRAND-APPROVAL.md). Codes: [twelve choices](../02-design-and-brand.md#twelve-choices).
+Phase C. Guides: [02](../02-design-and-brand.md), [theme selector](../10-theme-selector.md). **Its one job:** working concepts and comparison. The signed decision is only in [BRAND-APPROVAL](BRAND-APPROVAL.md), and the chosen fingerprint goes to the [registry](../08-scaling-to-100-sites.md#registry). Codes: [twelve choices](../02-design-and-brand.md#twelve-choices).
 
 **On arrival the visitor feels** [ ] **and needs** [ ].
 
@@ -12,7 +12,8 @@ Phase C. Guides: [02](../02-design-and-brand.md), [theme selector](../10-theme-s
 | --- | --- |
 | H, N, S and Q options already used in this industry | |
 | Options closed because 10 sites use them | |
-| Three nearest sites in the registry | |
+| [Reference designs](../02-design-and-brand.md#reference-designs) in the registry, with dated screenshots | Tally [ ], Mendwell [ ], Dusk [ ] |
+| Three nearest sites in the registry, and why each is near | |
 | How this customer decides, and the runner-up ([step 1](../10-theme-selector.md#step-1-how-does-this-customer-decide)) | |
 
 ## Two directions
@@ -45,14 +46,13 @@ A and B differ in H, N, S and at least three more: yes or no.
 | Service page, 390 px | | |
 | Service page, 1440 px | | |
 
-## Decision record
+## Outcome
 
 | Field | Fill in |
 | --- | --- |
 | Recommended, and why | |
-| Chosen, and the reason | |
-| Approved by, date, conditions | |
-| Fingerprint written in the registry | |
+| Decision | See BRAND-APPROVAL, version [ ] |
+| Fingerprint written in the registry, date | |
 
 ## Originality
 
@@ -102,7 +102,7 @@ Rules 6 to 8 judged by: [somebody who did not design it], on [date].
 | Motion | M4, the chosen row becomes step 1 | M3, light |
 | Weak point | Less warm | Hides the phone and the price question |
 
-**Chosen:** A. It answers "can somebody come?" on the first screen. **Approved by:** client, 12 January 2027.
+**Recommended:** A. It answers "can somebody come?" on the first screen. **Decision:** see BRAND-APPROVAL, version 2.
 
 | Rule | Result | Nearest site |
 | --- | --- | --- |
@@ -117,4 +117,5 @@ Rules 6 to 8 judged by: [somebody who did not design it], on [date].
 - [ ] All eight originality rules pass against every site, with screenshots saved.
 - [ ] The fingerprint is in the registry.
 - [ ] Contrast measured for text, controls and text over photos.
-- [ ] BRAND-APPROVAL is signed for Gate 2.
+- [ ] The three demo references were compared, with dated screenshots.
+- [ ] BRAND-APPROVAL holds the decision.

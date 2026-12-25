@@ -33,16 +33,41 @@ Write this once per order, before any prompt:
 | Clothing | One plain uniform, no logos |
 | Never | Readable text, brands, house numbers, license plates, unsafe work |
 
+<a id="image-contract"></a>
+
+## Image contract
+
+One picture is one numbered row. The **same values** appear in the shot list, above the prompt, in the asset register and in the manifest. If one changes, change all four.
+
+| Value | Rule | Example |
+| --- | --- | --- |
+| **No.** | Never reused | 01 |
+| **Export ID** | Site ID first, then the subject. No extension. It is the `id` in the manifest | `fennimore-hvac-hero` |
+| **Original file** | Export ID plus the **real** extension of the file. Generated: ask for `.png`. Client photo: normally `.jpg`. If another type comes back, change the row; never just rename the ending | `fennimore-hvac-hero.png` |
+| **Drop folder** | Where the maker puts the original: `images/incoming/` in the private order folder | `mtk-orders/fennimore-hvac/images/incoming/` |
+| **Slot** | Route and section, or a marked screenshot | `/`, right of the request card |
+| **Native size** | Pixels asked for, then pixels received | 1536 x 1920 |
+| **Desktop crop** | Ratio on the page | 4:5 |
+| **Mobile crop and focal point** | Ratio, focal point as `x% y%`, and what must stay in view | 3:2, `50% 30%`, hands and gauge |
+| **Reference** | Original file name with extension, or "none" | none |
+| **Provenance and label** | Photograph, stock, generated or edited; and the label shown on the page | Generated: "Illustration, not a job we did" |
+| **Approval** | Who, date, decision | Lead technician, 13 Jan 2027, approved |
+| **Export** | Written by the import, always JPEG | `src/assets/photos/fennimore-hvac-hero.jpg` |
+
+**Two folders.** The drop folder is private and belongs to the order. The import tool reads only `design/directions/photos/`. Copy an original there after its approval, with the same name, and only once the repository is confirmed private (G1).
+
+**Mobile crop.** `Photo.astro` makes sizes of **one** picture (**Exists**). The focal point is set in the page's CSS with `object-position`. A phone picture with a different composition needs its own row, and code that `Photo.astro` does not have (**Proposed**).
+
 ## Shot list
 
-Number every picture. The file name is the ID used everywhere else.
+Number every picture. Each row carries the [contract](#image-contract) and these creative fields:
 
 | Field | Example |
 | --- | --- |
-| No. and file name | 01, `fennimore-hvac-hero.jpg` |
-| Route and placement | `/`, right of the request card |
-| Aspect ratio | 4:5 on desktop |
-| Mobile crop | 3:2, focus point `50% 30%`, face and gauge stay in view |
+| No. and original file | 01, `fennimore-hvac-hero.png` |
+| Slot | `/`, right of the request card |
+| Desktop crop | 4:5 |
+| Mobile crop and focal point | 3:2, `50% 30%`, hands and gauge stay in view |
 | Subject | Technician checking an outdoor unit |
 | Lighting | Low morning sun from the left |
 | Composition | Technician on the right third, calm wall on the left |
@@ -132,11 +157,12 @@ Never enter an enlarged export as the native size. Tally stores its pictures at 
 
 ## Pipeline (Exists)
 
-1. Put the original in `design/directions/photos/`. It is never edited.
-2. Add an entry to `media/manifest.json`.
-3. Run `corepack pnpm images`. It stops on any used photo that is not `approved`, applies crop, retouch, brightness and brand marks, and writes a JPEG at quality 88 to the site's `src/assets/photos/`.
+1. Copy the approved original from the order's drop folder to `design/directions/photos/`, under exactly the name in its row. It is never edited.
+2. Add an entry to `media/manifest.json`: `id` is the export ID, `file` is the original with its extension. Without `file`, the tool looks for `<id>.jpg`.
+3. Run `corepack pnpm images`. It stops on any used photo that is not `approved`, applies crop, retouch, brightness and brand marks, and writes `<id>.jpg` at quality 88 to the site's `src/assets/photos/`.
 4. Pages show it through `packages/ui/src/Photo.astro`. Astro makes AVIF and WebP at several widths, and never wider than the source.
-5. `corepack pnpm test:build` fails if a demo uses a photo that is not approved for it, or has an AVIF over 260 KB.
+5. `corepack pnpm test:build` fails if a demo uses a photo that is not approved for it, or has an AVIF over 260 KB. It does not look at a client site yet (G5).
+6. QA matches each row to the file on the page: export ID, crop at 390, 768 and 1440 px, `sizes`, AVIF and WebP, alt text, label. It also checks that no original is in `dist`.
 
 ```json
 {
@@ -155,7 +181,7 @@ Never enter an enlarged export as the native size. Tally stores its pictures at 
 
 Optional fields: `file`, `crop`, `retouch` (blur or clone), `gain`, `brand`. The manifest has no fields for native size or permission, so write them in `review` and in the order's register. `usedBy` is the app folder, or the folder in `sites/`.
 
-**Public repository (G1):** originals are committed. No client photo goes in until the repository question is settled.
+**Public repository (G1):** originals are committed. No client photo goes in until the owner has confirmed that the repository is private.
 
 ## Sizes and loading
 
@@ -178,5 +204,6 @@ Originals stay outside `src/` and `public/`, so they never reach the browser. Af
 
 - [ ] Each placement in the inventory has an approved asset or a planned drawing.
 - [ ] Every row has source, permission, provenance, native size and illustrative yes or no.
+- [ ] Number, file name with extension, crops and export ID are the same in the shot list, prompt, register and manifest.
 - [ ] Crops were checked on the real page at 390 and 1440 px.
-- [ ] The client approved the set at Gate 3.
+- [ ] The client approved this version of the register at Gate 3.

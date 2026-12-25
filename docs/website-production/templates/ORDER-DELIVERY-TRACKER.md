@@ -1,12 +1,12 @@
 # Order delivery tracker: [BUSINESS NAME]
 
-Phases A to G. Guide: [12](../12-team-and-delivery-playbook.md). One tracker for each order, in the private workspace, updated the same day. No passwords, no customer data.
+Phases A to G. Guide: [12](../12-team-and-delivery-playbook.md). One tracker for each order, in the private workspace, updated the same day. No passwords, no customer data. **Its one job:** links and statuses. An approval is written in its [own record](../README.md#gates); here you only link to it.
 
 **Status:** `not started`, `in progress`, `waiting`, `in review`, `sent back`, `done`.
 
 | Now | Fill in |
 | --- | --- |
-| Package and published routes | |
+| Package; contracted, batch and conditional routes | |
 | Current phase | |
 | Next gate, and who gives it | |
 | Biggest risk | |
@@ -31,7 +31,7 @@ Phases A to G. Guide: [12](../12-team-and-delivery-playbook.md). One tracker for
 
 ## Work
 
-| No. | Phase | Deliverable | Owner | Due | Status | Approval: who, date, version | Blocker | Evidence |
+| No. | Phase | Deliverable | Owner | Due | Status | Gate, and link to its record | Blocker | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | A. Intake | Order record and open questions | | | | | | |
 | 2 | B. Discovery and structure | Journey, sitemap, inventory | | | | Gate 1 | | |
@@ -40,9 +40,11 @@ Phases A to G. Guide: [12](../12-team-and-delivery-playbook.md). One tracker for
 | 5 | D. Content and image production | Prompts and reviewed assets | | | | Gate 3 | | |
 | 6 | E. Build | First full journey, baseline | | | | | | |
 | 7 | E. Build | Remaining routes, live path documented | | | | | | |
-| 8 | F. QA and release | Specialist reviews and fixes | | | | Gate 4 | | |
-| 9 | F. QA and release | Release and smoke check | | | | Gates 5 and 6 | | |
-| 10 | G. Maintenance | Handoff, registry row, 30-day check | | | | | | |
+| 8 | F. QA and release | Specialist reviews, fixes and retests | | | | | | |
+| 9 | F. QA and release | Private preview with proven access, then acceptance | | | | Gate 4 | | |
+| 10 | F. QA and release | Rollback rehearsal and lead checks in staging | | | | | | |
+| 11 | F. QA and release | Release and smoke check | | | | Gate 5, Gate 6 | | |
+| 12 | G. Maintenance | Handoff, registry row, 30-day check | | | | | | |
 
 ## Batches
 
@@ -84,13 +86,13 @@ Images missing at Gate 3: [ ]. Findings after launch: [ ].
 
 See the [Quillbrook tracker](../examples/PREMIUM-HOME-SERVICE-ORDER.md#6-delivery-tracker).
 
-| No. | Phase | Deliverable | Owner | Due | Status | Approval: who, date, version | Blocker | Evidence |
+| No. | Phase | Deliverable | Owner | Due | Status | Gate, and link to its record | Blocker | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | D. Content and image production | 9 prompts, 5 client photos | Image producer: Claude; pictures made by the project owner | 22 Jan | waiting | | Two pictures being made again | `ASSET-REGISTER.md` |
 
 ## Complete when
 
 - [ ] Every deliverable is `done`, or removed by a change request.
-- [ ] Every gate has a name, a date and a version.
+- [ ] Every gate links to its record, and that record has a name, a date and a version.
 - [ ] Every role has a real name for work and for review, or "self-reviewed".
 - [ ] The numbers are filled in for the monthly report.

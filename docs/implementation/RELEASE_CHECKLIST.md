@@ -1,5 +1,9 @@
 # Release checklist
 
+**For the demos only.** They are fictional, `noindex`, and send nothing. A client site uses [chapter 07](../website-production/07-qa-release-and-maintenance.md) and [ACCEPTANCE-AND-RELEASE](../website-production/templates/ACCEPTANCE-AND-RELEASE.md) instead. The common items below mean the same in both.
+
+An empty box means **pending**: not run for the next release. "Done" with a date belongs to the commit it names.
+
 ## Before the public demos open
 
 **The phone and Safari checks come last.** On 22 December 2026 the owner moved them to after both demos and the MTK Codex service page were complete. They are still required before anything is published.
@@ -44,22 +48,35 @@ Run another browser with `PW_BROWSER=firefox corepack pnpm test:e2e` (or `webkit
 
 **Service page:** on the phone, try each filter and both consultation buttons.
 
-## Every release
+## Every demo release
 
-- [ ] Owner approved the preview on phone and desktop
-- [ ] CI green; code review and security review done
-- [ ] Demo notice and `noindex` on every demo page
+All pending for the next release. Do them in this order: checks and corrections first, then the owner's approval.
+
+- [ ] Full check on the release commit, with the browsers named. GitHub CI is pending: it has never run
+- [ ] Code review and security review of the changes
+- [ ] Demo notice and `noindex` on every demo page, in the tag and in the header
+- [ ] The form sends nothing: no request leaves the page
 - [ ] No invented claims; prices approved or hidden
 - [ ] Every image in the asset register, brands and house numbers handled
-- [ ] Test quote and test chat arrive once, tagged `demo`
+- [ ] Links, 404 and canonicals checked. No sitemap, and `robots.txt` names none
+- [ ] Mobile speed targets met
+- [ ] Physical phone and real Safari checked
+- [ ] Privacy text matches what the demo does today
+- [ ] Rollback target written down. A rollback has not been tested yet
+- [ ] DNS before and after recorded, if DNS changes
+- [ ] Owner approved the corrected preview on phone and desktop
+- [ ] Owner gave the final yes to deploy
+
+## Only when the demos are connected to a CRM or chat
+
+Not part of a normal demo release. Today nothing is connected (decisions 19 to 22), and no code loads Crisp. All pending:
+
+- [ ] Test quote and test chat arrive once, tagged `demo`, and a person confirms it
 - [ ] No follow-up, sequence or report includes the test lead
 - [ ] Wrong key, repeat and oversized requests refused
 - [ ] Form failure shows an honest message and a phone number
-- [ ] Links, 404, sitemap, robots and canonicals checked
 - [ ] Mobile speed targets met with Crisp loaded
 - [ ] Privacy text matches what is stored and for how long
-- [ ] DNS before and after recorded; rollback tested
-- [ ] Owner gave the final yes to deploy
 
 ## Evidence: Dusk headline contrast
 

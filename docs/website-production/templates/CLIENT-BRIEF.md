@@ -1,10 +1,10 @@
 # Client brief
 
-Phase A. Guide: [01 Intake and scope](../01-intake-and-scope.md).
+Phase A. Guide: [01 Intake and scope](../01-intake-and-scope.md). **Its one job:** the record of facts. Scope and approvals are in [SITE-SPEC](SITE-SPEC.md).
 
 | Part | Who fills it in | Used for |
 | --- | --- | --- |
-| [1. Intake form](#intake-form) | You, with the client | What Claude returns for "webgenerator new order" |
+| [1. Intake form](#intake-form) | You, with the client | What Claude returns for "webgenerator new order": this part only, blank |
 | [2. Order record](#order-record) | Claude, from the form | Fact numbers, status and sources for every other template |
 
 Filled copies go only in the confirmed private client workspace. This file stays blank.
@@ -108,8 +108,10 @@ Preferred wording, tone, and tagline if supplied:
 6. PAGES, CONTENT, AND EVIDENCE
 
 Package (Premium / Growth / Enterprise / Recommend a package):
-   Premium: up to 25 pages. Growth: 26 to 75.
-   Enterprise: 76 to 200 or more, exact scope agreed per order
+   Premium: up to 25 published pages. Growth: 26 to 75.
+   Enterprise: 76 to 200 or more, exact count agreed per order
+   Legal pages, error pages and redirects are not counted
+   Not sure? Write "Recommend a package"
 Required pages and services to feature:
 Existing URLs or content to preserve:
 Location pages requested and what is unique about each:
@@ -234,4 +236,4 @@ One row for each fact. Use its number in every other file. Add rows as needed.
 - [ ] One action is named as the goal.
 - [ ] License needs are checked for every service.
 - [ ] Private contact details appear in no page, config, prompt or commit.
-- [ ] You or the client confirmed the summary in writing.
+- [ ] The client confirmed the fact summary in writing: name, date. This is not a gate.

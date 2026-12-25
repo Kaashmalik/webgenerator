@@ -35,7 +35,7 @@ Choose for each order. **Start** belongs in the first build when the service is 
 
 About, contact, privacy and terms follow [03](../03-page-and-feature-library.md#standard-pages).
 
-**Packages.** These modules fill about 10 to 15 routes of a Premium site (up to 25). Growth (26 to 75) comes from real projects and guides. Enterprise (76 to 200 or more) needs several real locations and [chapter 13](../13-enterprise-architecture.md). Govee having a page is never a reason for us to have one.
+**Packages.** These modules fill about 10 to 15 routes of a Premium site (up to 25). Growth (26 to 75) comes from real projects and guides. Enterprise (76 to 200 or more) needs that many confirmed, useful routes, from projects, guides or places. Several locations are common there, but not required. It follows [chapter 13](../13-enterprise-architecture.md). Govee having a page is never a reason for us to have one.
 
 <a id="kit-support"></a>
 
@@ -98,27 +98,29 @@ Photo-led and calm. Light is the only effect.
 
 Use [PROMPTS](../templates/PROMPTS.md) and the image pipeline in [05](../05-images-and-media.md#pipeline-exists). Ask for real jobs first. These three columns are added for lighting: **time of day**, **lighting type** and **real or concept**.
 
-| No. | File name | Route and slot | Ratio; phone crop | Time of day | Lighting type | Real or concept |
+Every other value of the [image contract](../05-images-and-media.md#image-contract) is filled in per order. The extension is the real one: `.png` for generated pictures here, `.jpg` for the client's photos.
+
+| No. | Original file | Route and slot | Desktop crop; mobile crop, focal point | Time of day | Lighting type | Real or concept |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | `[site-id]-hero-blue-hour.jpg` | `/`, hero | 16:9; 4:5 on the gable, `55% 40%` | Blue hour, 20 minutes after sunset | Permanent, warm white | Concept until a real one exists |
-| 02 | `[site-id]-hero-daylight.jpg` | `/services/permanent-lighting/`, "By day" | 16:9; 4:5, same point | Late morning, soft sun | Same lights, off | Same as 01 |
-| 03 | `[site-id]-roofline-detail.jpg` | `/services/permanent-lighting/`, "How it is fixed" | 3:2; 1:1 on the track | Overcast day | Permanent, off | Real strongly preferred |
-| 04 | `[site-id]-path-blue-hour.jpg` | `/services/landscape-lighting/`, top | 3:2; 4:5 on the steps | Blue hour | Path lights, warm | Concept |
+| 01 | `[site-id]-hero-blue-hour.png` | `/`, hero | 16:9; 4:5 on the gable, `55% 40%` | Blue hour, 20 minutes after sunset | Permanent, warm white | Concept until a real one exists |
+| 02 | `[site-id]-hero-daylight.png` | `/services/permanent-lighting/`, "By day" | 16:9; 4:5, same point | Late morning, soft sun | Same lights, off | Same as 01 |
+| 03 | `[site-id]-roofline-detail.png`, or `.jpg` if it is a real photo | `/services/permanent-lighting/`, "How it is fixed" | 3:2; 1:1 on the track, `50% 50%` | Overcast day | Permanent, off | Real strongly preferred |
+| 04 | `[site-id]-path-blue-hour.png` | `/services/landscape-lighting/`, top | 3:2; 4:5 on the steps | Blue hour | Path lights, warm | Concept |
 | 05 | `[site-id]-project-1-before.jpg`, `-after.jpg` | `/projects/<name>/`, pair | 3:2; 1:1, same point | Both at blue hour, off and on | As installed | **Real only** |
 
-**01, reference: none**
+**01, `[site-id]-hero-blue-hour.png`, reference: none**
 
 ```
 Realistic editorial photograph for an outdoor lighting installer: a modest two-story American home with a front gable, white fascia and gray siding, seen from the sidewalk at blue hour about 20 minutes after sunset. Small, evenly spaced warm white lights sit under the roof edge and wash softly down the siding, following the gable and the gutter line without gaps. Deep blue sky with a little light at the horizon, two windows lit, wet driveway with a faint reflection. 35mm lens, eye level, straight vertical lines, natural exposure, siding texture still visible. Landscape 16:9, house right of center, calm sky and lawn on the left, still clear when cropped to 4:5 on the gable. No people, no cars, no visible cables, no colored light, no logos, no product packaging, no readable text, no house number, no watermark.
 ```
 
-**02, reference: 01**
+**02, `[site-id]-hero-daylight.png`, reference: `[site-id]-hero-blue-hour.png`**
 
 ```
 Edit the attached photo. Keep the house, camera, framing, lens and every object exactly the same. Change only the time: late morning with soft sun from the left, dry driveway, windows not lit. The lights under the roof edge are switched off and are visible only as a slim line close to the fascia color. No people, no logos, no text.
 ```
 
-**03, reference: none**
+**03, `[site-id]-roofline-detail.png`, reference: none**
 
 ```
 Realistic close editorial photograph of the underside of a white roof edge on an American home: a slim light track in matching white fixed along the soffit just behind the fascia, with small round lights at even spacing, all switched off. One neat corner joint, cable hidden. Overcast daylight, 50mm lens, camera on a ladder's height looking slightly up, shallow depth of field, natural colors. Landscape 3:2. No people, no hands, no loose wires, no logos, no readable text.

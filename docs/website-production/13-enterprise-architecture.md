@@ -2,7 +2,7 @@
 
 **Use this chapter when** the client chooses Enterprise, or when any order has more than one real location, whatever its package. Otherwise skip it.
 
-Files: [route inventory](templates/ENTERPRISE-ROUTE-INVENTORY.md), [release and SEO QA](templates/ENTERPRISE-RELEASE-AND-SEO-QA.md), [200-page worked plan](examples/ENTERPRISE-200-PAGE-PLAN.md). Packages and the samples-first rule are in [01](01-intake-and-scope.md#packages). Our own evidence at this scale is [Tally](09-demo-patterns.md#tally-as-the-enterprise-example), a demo with 108 built pages.
+Files: [route inventory](templates/ENTERPRISE-ROUTE-INVENTORY.md), [release and SEO QA](templates/ENTERPRISE-RELEASE-AND-SEO-QA.md), [200-page worked plan](examples/ENTERPRISE-200-PAGE-PLAN.md). Packages and the samples-first rule are in [01](01-intake-and-scope.md#packages). Our own evidence at this scale is [Tally](09-demo-patterns.md#tally-as-the-enterprise-example), a demo with 108 built HTML pages, which is 104 routes by the [counting rule](01-intake-and-scope.md#counting-rule). **Building 200 or more pages from an inventory is still [unproven](#proof-one-large-site).**
 
 ## 1. What two reference sites show
 
@@ -10,7 +10,9 @@ Read on 25 December 2026, in a normal browser visit: the [Mr. Handyman](https://
 
 ### Counts
 
-| | Mr. Handyman | Neighborly |
+**Unverified.** These are our own readings from one day. The method is below, but no export was kept, and an independent audit on the same day could not repeat them. Mr. Handyman's exact number of unique URLs is therefore **not known**. Do not quote these numbers to a client or use them as a target. To verify: save both sitemap files with the date, and the script that counts them.
+
+| Reading of 25 December 2026, unverified | Mr. Handyman | Neighborly |
 | --- | --- | --- |
 | Links in the HTML sitemap | 13,444 | 440 |
 | Different addresses among them | 12,015 | 435 |
@@ -21,6 +23,8 @@ Read on 25 December 2026, in a normal browser visit: the [Mr. Handyman](https://
 Addresses were compared by path, in lower case, without the query. **Not checked:** whether each address opens, may be indexed, names itself as canonical, or has its own content. So these are *listed addresses*, not a verified page count. Mr. Handyman also names a second sitemap, for `/locations/`, with nine files inside. Those were not opened, so its full total is unknown.
 
 ### Page types seen
+
+The numbers in this table are from the same unverified reading.
 
 | Type | Mr. Handyman | Source |
 | --- | --- | --- |
@@ -34,7 +38,7 @@ Addresses were compared by path, in lower case, without the query. **Not checked
 | Local posts | About 3,000 under `/<area>/about-us/ask-a-pro/` | Both |
 | National guides and posts | `/blog/` 290, `/tips-ideas/` 68 | HTML |
 
-In `sitemap.xml`, 11,168 of 11,761 addresses, about 95%, belong to a local area. The size comes from **repeating a local structure 204 times**, not from a large national site. One area lists from 4 to 383 addresses; the middle one has 40.
+In that reading, about 95% of the addresses in `sitemap.xml` belong to a local area. The size comes from **repeating a local structure for each area**, not from a large national site. One area lists from 4 to 383 addresses; the middle one has 40.
 
 Neighborly is the opposite: 27 services, 23 about pages, one page for its brands and 359 advice addresses. A parent brand explains and routes. Its brands hold the local pages.
 
@@ -215,6 +219,8 @@ export function checkInventory(routes: Route[], branches: Branch[], services: st
 }
 ```
 
+**Known limits of this sketch:** it wants a redirect for every removed route, so it does not yet accept an approved [404 or 410](04-content-seo-and-local-seo.md#redirects), and it knows nothing about conditional routes or batches.
+
 Build it with the first multi-location order. Then connect it to the build (G5), and let the build stop on any problem.
 
 ## 5. Two levels of QA
@@ -222,7 +228,7 @@ Build it with the first multi-location order. Then connect it to the build (G5),
 | Level | Covers | How | Checks |
 | --- | --- | --- | --- |
 | **1. Every route** | All pages in the release | By tool. Today partly by hand | Paths unique, internal links work, required content present, canonical equals its own address, title and description unique, sitemap holds exactly the indexable routes, service offered at that branch |
-| **2. Representatives** | Two pages of **each layout**, one short and one long, and each critical journey | Browser tests and a person | Five widths, images and crops, keyboard and axe, speed, request reaches the right branch with the right service |
+| **2. Representatives** | Two pages of **each layout** that is used more than once, one short and one long; every page that has a layout of its own; and each critical journey | Browser tests and a person | Five widths, images and crops, keyboard and axe, speed, request reaches the right branch with the right service |
 
 Level 2 never replaces reading. **A person reads every page for facts and sense before it goes live.** A tool finds a copied paragraph. It does not find a wrong claim.
 
@@ -243,6 +249,26 @@ The working list is [ENTERPRISE-RELEASE-AND-SEO-QA](templates/ENTERPRISE-RELEASE
 **Rollback.** A static site is released whole, so going back restores the previous *site*, not one page. Keep batches small. To take out one page, release again without it and with a redirect. Requests, databases and DNS do not roll back with it.
 
 **Keep clients apart.** One client, one site, one host project and one set of secrets. All branches of one client share the site. Branch destinations live in the server's settings, never in the page or the address. The full rules are in [08](08-scaling-to-100-sites.md#keep-sites-apart).
+
+<a id="proof-one-large-site"></a>
+
+## 7. Proof: one large site
+
+**State: unproven.** The [200-route plan](examples/ENTERPRISE-200-PAGE-PLAN.md) proves arithmetic only. Do not promise a release date for an Enterprise site until this exercise has recorded evidence. It is a separate milestone, with made-up content. [Many sites](08-scaling-to-100-sites.md#proof-many-sites) is a different proof.
+
+| ID | Prove | Pass when | State |
+| --- | --- | --- | --- |
+| SCALE-1 | **The inventory drives the build** | One versioned CSV of 200 or more routes decides what is built. Only the approved batch, and what is already live, comes out | Unproven |
+| SCALE-2 | **Wrong input stops it** | Each planted mistake stops the build with a clear message: an extra page, a missing page, a broken link, two equal titles, a shared paragraph, a wrong canonical, a sitemap difference, a service the branch does not offer | Unproven |
+| SCALE-3 | **All routes are checked** | ROUTE-1 to ROUTE-11 in the [batch QA](templates/ENTERPRISE-RELEASE-AND-SEO-QA.md) report "N of N", for every route | Unproven |
+| SCALE-4 | **Layouts and journeys** | Representatives of every layout pass the five widths, keyboard and axe, and each critical journey passes | Unproven |
+| SCALE-5 | **Batches add up** | Batch 2 goes out on top of batch 1. The record shows the route difference, the full build ID and the previous one | Unproven |
+| SCALE-6 | **The way back works** | After batch 2, the previous full release is restored on a private target. Route count, sitemap and smoke check equal batch 1. IDs and minutes are recorded | Unproven |
+| SCALE-7 | **Time is known** | Build time, check time and hours of human reading per page are written down | Unproven |
+
+Where branches receive their own requests, add: right branch, ZIP of another branch, ZIP nobody covers, closed branch (G16).
+
+**Evidence to keep:** date, commit, the CSV, command output, build IDs, who ran it and who read the pages.
 
 ## Done when
 

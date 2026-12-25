@@ -16,7 +16,7 @@ Guide: [12 Team and delivery playbook](../12-team-and-delivery-playbook.md).
 | Area | Around Knoxville, Tennessee |
 | Main action | Get estimate |
 | Current website | One page, five years old |
-| Package | "Recommend a package". We recommended **Premium**: six services and one area need 13 pages, not 26 |
+| Package | "Recommend a package". We recommended **Premium**: six services and one area need at most 13 routes, not 26 |
 | Goal | Fewer calls that start with "how much is a fence?", more requests with sizes in them |
 
 **Approved for website:** name, services, exclusions, (865) 555-0127. **Private:** the owner's mobile, who receives requests, budget.
@@ -49,18 +49,29 @@ One batch of six questions, sent once:
 | Never | Shows a price, or treats the sketch as a survey or a property line |
 | Test | Two sides and a gate reach the preview; Back; clear all; keyboard; 360 px |
 
-**Premium package**, 13 published routes: `/`, `/services/`, `/services/wood-fences/`, `/services/vinyl-fences/`, `/services/gates/`, `/services/fence-repair/`, `/services/decks/`, `/services/deck-repair/`, `/before-you-build/`, `/projects/`, `/service-areas/`, `/about/`, `/estimate/`. Plus privacy, terms and 404.
+**Premium package.** Counted by the [counting rule](../01-intake-and-scope.md#counting-rule):
+
+| Contracted | Launch batch 1 | Conditional | Tracked, not counted |
+| --- | --- | --- | --- |
+| **13** | **12** | **1** | Privacy, Terms, 404 |
+
+- **Batch 1, 12 routes:** `/`, `/services/`, `/services/wood-fences/`, `/services/vinyl-fences/`, `/services/gates/`, `/services/fence-repair/`, `/services/decks/`, `/services/deck-repair/`, `/before-you-build/`, `/service-areas/`, `/about/`, `/estimate/`.
+- **Conditional, 1 route:** `/projects/`.
+
+| Conditional route | Built only if | Who decides | Decision date | Result |
+| --- | --- | --- | --- | --- |
+| `/projects/` | Question 5 gives three or more finished jobs with permission | Client gives the permissions, delivery lead decides | 26 February 2027 | Open. If yes, batch 2 with 1 route. If no, a change request removes it and the contract is 12 |
 
 | Scope part | Included | Not included |
 | --- | --- | --- |
-| 1. Published routes | 13, listed above | City pages |
-| 2. Layouts and templates | 7: home, services hub, service template for 6 pages, before you build, projects, estimate, one shared text layout | |
-| 3. Copy and imagery | Copy for 13 routes, 9 generated illustrations, client photos when permission arrives | Photo shoot |
+| 1. Published routes | 13 contracted: 12 in batch 1, 1 conditional | City pages |
+| 2. Layouts and templates | 7: home, services hub, service template for 6 pages, before you build, estimate and one shared text layout in batch 1, which is 6; projects, conditional | |
+| 3. Copy and imagery | Copy for 12 routes, and for 1 more if `/projects/` is approved; 9 generated illustrations; client photos when permission arrives | Photo shoot |
 | 4. Features and integrations | Yard plan; requests by email | CRM, chat, price calculator |
-| 5. Launch and maintenance | One launch, projects page later, 30 days of defect fixes | Monthly care, quoted if wanted |
+| 5. Launch and maintenance | Batch 1 at launch; batch 2 only if `/projects/` is approved; 30 days of defect fixes after each | Monthly care, quoted if wanted |
 
 - `/before-you-build/` answers permits, homeowner associations, neighbors, and marking buried lines (811, the national call-before-you-dig number). Each local rule needs a source and a date.
-- `/projects/` is built only if question 5 gives three or more jobs.
+- Until `/projects/` is approved, no menu, page or sitemap mentions it.
 - No pricing page while question 2 is open. No city pages.
 
 ## 3. Two directions
@@ -119,27 +130,35 @@ Customers here choose by **knowing what they need**, with **checking past work**
 
 ## 5. Image prompts
 
-Drop folder: `images/incoming/` in the private order folder. Label on the page: "Illustration, not a job we did."
+Drop folder: `mtk-orders/quillbrook-fence/images/incoming/`. Label on the page: "Illustration, not a job we did." The three rows below follow the [image contract](../05-images-and-media.md#image-contract).
 
-### 01. `quillbrook-fence-yard-from-above` (landscape 3:2, reference: none)
+| No. | Original file | Export ID | Slot | Native size asked | Desktop crop | Mobile crop, focal point | Reference | Approval |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 | `quillbrook-fence-yard-from-above.png` | `quillbrook-fence-yard-from-above` | `/`, section 2 | 1536 x 1024 | 3:2 | 4:5, `60% 50%` | none | approved, client, 21 Jan |
+| 02 | `quillbrook-fence-post-setting.png` | `quillbrook-fence-post-setting` | `/services/wood-fences/`, top | 1536 x 1024 | 3:2 | 1:1, `50% 60%` | none | rejected: readable brand on the level. Being made again |
+| 03 | `quillbrook-fence-gate-before.png` | `quillbrook-fence-gate-before` | `/services/fence-repair/`, pair | 1536 x 1536 | 1:1 | 1:1, `50% 50%` | `quillbrook-fence-gate-after.png` | approved, client, 21 Jan |
 
-Page: `/`, section 2. Phone crop: 4:5, focus `60% 50%`.
+Provenance for all three: generated.
+
+### 01. `quillbrook-fence-yard-from-above.png` (landscape 3:2, reference: none)
+
+Slot: `/`, section 2. Mobile crop: 4:5, focal point `60% 50%`.
 
 ```
 Realistic aerial photograph, taken from about 40 feet up and looking down at a slight angle: the back yard of a modest single-family house in East Tennessee, with a new cedar privacy fence on the back and both sides and one gate beside the house. Straight fence line, evenly spaced posts, the fence follows a gentle slope in clean steps. Mown grass, two mature trees, a small patio. Soft morning light from the right, long gentle shadows, natural colors. Landscape 3:2, the fence corner on the right third, still clear when cropped to 4:5. No people, no vehicles, no house number, no logos, no readable text, no watermark.
 ```
 
-### 02. `quillbrook-fence-post-setting` (landscape 3:2, reference: none)
+### 02. `quillbrook-fence-post-setting.png` (landscape 3:2, reference: none)
 
-Page: `/services/wood-fences/`. Phone crop: 1:1, focus `50% 60%`.
+Slot: `/services/wood-fences/`, top. Mobile crop: 1:1, focal point `50% 60%`.
 
 ```
 Realistic close editorial photograph of a wooden fence post being set: one square pressure-treated post standing in a round dug hole, two gloved hands holding a level against its side, gravel visible at the bottom of the hole. The post is upright, a string line runs past it toward the next post. Overcast soft light, 50mm lens, low camera height, natural colors. Landscape 3:2. Exactly two hands with natural fingers inside plain work gloves. No face, no logos, no readable text, no watermark.
 ```
 
-### 03. `quillbrook-fence-gate-before` (square 1:1, reference: `quillbrook-fence-gate-after`)
+### 03. `quillbrook-fence-gate-before.png` (square 1:1, reference: `quillbrook-fence-gate-after.png`)
 
-Page: `/services/fence-repair/`, pair. Make the "after" first.
+Slot: `/services/fence-repair/`, pair. Mobile crop: 1:1, focal point `50% 50%`. Make the "after" first.
 
 ```
 Edit the attached photo. Keep the camera, framing, light, fence, grass and every nearby object exactly the same. Change only the gate: it now sags about two inches on the latch side, the latch no longer meets its catch, and the lower corner touches the grass. Realistic wear, not dramatic. No people, no logos, no text.
@@ -157,18 +176,20 @@ State on 29 January 2027.
 | Performance, accessibility, QA, security | Claude, fresh session of 28 January | Project owner read the findings |
 | Release owner | Project owner | |
 
-| No. | Phase | Deliverable | Owner | Due | Status | Approval: who, date, version | Blocker | Evidence |
+| No. | Phase | Deliverable | Owner | Due | Status | Gate, and its record | Blocker | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | A. Intake | Order record, six questions | Delivery lead | 8 Jan | done | | | `CLIENT-BRIEF.md` |
-| 2 | B. Discovery and structure | Journey, 13 pages, yard plan contract | UX planner | 12 Jan | done | Gate 1: client and owner, 14 Jan, v2 | | `SITE-SPEC.md` |
-| 3 | C. Brand and design | Two directions, logo sheet | UI and brand designer | 13 Jan | done | Gate 2: client, 14 Jan, direction A v2, logo v3 | | `BRAND-APPROVAL.md` |
-| 4 | D. Content and image production | Copy for 12 pages, SEO map | Copywriter, SEO | 20 Jan | done | Gate 3: client, 21 Jan, v3 | `/projects/` waits for permission | `SEO-AND-LOCAL-SEO-MAP.md` |
-| 5 | D. Content and image production | 9 pictures | Image producer | 22 Jan | waiting | 7 of 9 approved, 21 Jan | Two being made again | `ASSET-REGISTER.md` |
+| 2 | B. Discovery and structure | Journey, inventory v2 with 12 + 1 routes, yard plan contract | UX planner | 12 Jan | done | Gate 1, 14 Jan: `SITE-SPEC.md` v2 | | `PAGE-INVENTORY.md` v2 |
+| 3 | C. Brand and design | Two directions, logo sheet | UI and brand designer | 13 Jan | done | Gate 2, 14 Jan: `BRAND-APPROVAL.md`, direction A v2, logo v3 | | `DESIGN-DIRECTION.md` |
+| 4 | D. Content and image production | Copy for 12 routes, SEO map | Copywriter, SEO | 20 Jan | done | Gate 3, 21 Jan: `ACCEPTANCE-AND-RELEASE.md`, copy v3, deferred by name: pictures 02 and 06 | `/projects/` is conditional | `SEO-AND-LOCAL-SEO-MAP.md` |
+| 5 | D. Content and image production | 9 pictures | Image producer | 22 Jan | waiting | Gate 3 covers 7 of 9 | Two being made again: 02 and 06 | `ASSET-REGISTER.md` |
 | 6 | E. Build | Yard plan to estimate, baseline | Frontend | 20 Jan | done | | | Commit, test output |
 | 7 | E. Build | Other routes, email path documented | Frontend, integration | 27 Jan | done | | | Commit |
-| 8 | F. QA and release | Reviews and fixes | QA reviewer | 30 Jan | in progress | Gate 4: not yet | iPhone check | `SPECIALIST-REVIEW` files |
-| 9 | F. QA and release | Release | Release owner | 4 Feb | not started | Gates 5 and 6: not yet | Domain access | |
-| 10 | G. Maintenance | Handoff | Release owner | 6 Feb | not started | | | |
+| 8 | F. QA and release | Reviews, fixes and retests | QA reviewer | 30 Jan | in progress | | iPhone check | `SPECIALIST-REVIEW` files |
+| 9 | F. QA and release | Private preview, then acceptance | Release owner | 1 Feb | not started | Gate 4: not yet | Preview access not proven | |
+| 10 | F. QA and release | Rollback rehearsal, lead checks in staging | Release owner, integration | 2 Feb | not started | | Staging not set up | |
+| 11 | F. QA and release | Release | Release owner | 4 Feb | not started | Gate 5 and Gate 6: not yet | Domain access | |
+| 12 | G. Maintenance | Handoff | Release owner | 6 Feb | not started | | | |
 
 | Handoff | From, to | Delivered, version | Missing | Accepted or sent back, date, reason |
 | --- | --- | --- | --- | --- |
@@ -178,7 +199,7 @@ State on 29 January 2027.
 | 4 | Content to engineers | Copy v3, 7 pictures | 2 pictures, `/projects/` | Accepted, 21 Jan, with reserved frames |
 | 5 | Engineers to QA | Release candidate 1 | 2 pictures | Accepted, 28 Jan |
 
-**Worked in parallel:** while pictures were being made, the build used reserved 3:2 and 1:1 frames. While Gates 1 and 2 were open, the old URL list was written. Nothing waited for the license answer, because no page mentions a license.
+**Worked in parallel:** while pictures were being made, the build used reserved 3:2 and 1:1 frames. Gates 1 and 2 were given in one meeting on 14 January, as two approvals in two files. While they were open, the old URL list was written. Nothing waited for the license answer, because no page mentions a license.
 
 ## 7. Audit findings
 
@@ -207,15 +228,18 @@ After fixes 1 and 3, every journey was run again, not only the two that failed.
 | Android with Chrome | **pending**, not run | Project owner, 30 Jan |
 | Five-second checks with a new person | **pending**, not run | Project owner |
 | Pictures approved | **pending**, 7 of 9 | Image producer |
-| Client accepts the preview, Gate 4 | **pending** | Client |
+| PREVIEW-1 to PREVIEW-11, with invited and signed-out access | **pending** | Release owner |
+| Preview accepted after corrections, Gate 4 | **pending** | Project owner, then client |
 | Domain access | **pending** | Client |
-| Rollback target | **pending**: first release, so the old site is the target | Release owner |
-| Publish, Gate 5 | **pending** | Client and project owner |
-| Live requests by email, Gate 6 | **pending**. Until then the form is in preview mode or asks people to call | Project owner |
-| Index signals on the live address | **pending**, only possible after release | Release owner |
+| LEAD-1 to LEAD-6 in staging | **pending** | Integration engineer; the office confirms receipt |
+| ROLL-1 to ROLL-4 on a private target | **pending** | Release owner |
+| Way back for the first release | **pending**: the old site stays ready | Release owner |
+| Publish, Gate 5 | **pending**. Contact path: form by email | Client and project owner |
+| Live requests by email, Gate 6 | **pending**. The new site is not published before it, because its main button is the form. The old site stays up | Project owner and client |
+| SEO-1 to SEO-7: 12 routes in the sitemap, one host, old addresses | **pending**: the artifact now, the deployed site after release | SEO, release owner |
 | Real visitor speed data | **pending**, not enough visitors at first. Look again after 30 days | Maintenance owner |
 
-**Decision on 29 January: not ready.** Next: picture 02, the two phones, then Gate 4.
+**Decision on 29 January: not ready.** Next: pictures 02 and 06, the two phones, the preview checks, then Gate 4.
 
 ## What to learn from it
 

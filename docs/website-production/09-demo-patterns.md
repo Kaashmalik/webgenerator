@@ -7,7 +7,8 @@ What each demo teaches, where the code is, and when to use the idea. Tally and M
 | | Tally Home Repair | Mendwell Appliance Repair | Dusk |
 | --- | --- | --- | --- |
 | Code | `apps/demo-punch-list` | `sites/demo-appliance` on `apps/site-template` | `apps/demo-dusk` |
-| Built pages | 108 | 14 | 17 |
+| Built HTML pages | 108 | 14 | 17 |
+| Routes by the [counting rule](01-intake-and-scope.md#counting-rule) | 104 | 11 | 13 |
 | Visitor says | "I have lots of small things" | "Something is wrong with my washer" | "What could my house look like?" |
 | First screen | List beside a repair photo | Question over six appliance photos | Full-screen house the visitor darkens |
 | Travels to the form | Jobs, and one job without a tick box | Symptoms, or the appliance alone | Service only |
@@ -15,7 +16,7 @@ What each demo teaches, where the code is, and when to use the idea. Tally and M
 | Family | Editorial craft | Diagnostic interface | Cinematic showcase |
 | Status | Redesigned and live | Rebranded, photos and multi-symptom checker added | Live, redesign and owner approval open |
 
-Page counts are HTML files in the build, including 404. Tally and Dusk also include an internal `/parts/` page.
+Built pages are HTML files in `dist`, including Privacy, Terms and 404. Tally and Dusk also include an internal `/parts/` page. The commercial count leaves all of those out.
 
 ## Tally: many repairs, one estimate
 
@@ -45,11 +46,11 @@ Page counts are HTML files in the build, including 404. Tally and Dusk also incl
 
 **Description for our portfolio**
 
-> Tally Home Repair is a 108-page Enterprise-scale demo built with MTK Codex's webgenerator. It shows how a home-services business can organize a broad service catalog, project examples, and homeowner guides around an interactive repair list and estimate flow.
+> Tally Home Repair is an Enterprise-scale demo with 108 built HTML pages, made with MTK Codex's webgenerator. It shows how a home-services business can organize a broad service catalog, project examples, and homeowner guides around an interactive repair list and estimate flow.
 
 **It is a demo.** The business, team and phone number are made up, the before and after pairs are generated, and it is `noindex`. Keep the word "demo" wherever it is shown, and never call it a client or its pictures finished jobs.
 
-**The number, checked 25 December 2026.** `corepack pnpm --filter demo-punch-list run build` on commit `6efcddd` built **108 pages**: 104 content pages, plus Privacy, Terms, 404 and the internal `/parts/` page. By our [package rule](01-intake-and-scope.md#packages) it counts as 104 routes. Build again before quoting the number later.
+**Two numbers, checked 25 December 2026.** `corepack pnpm --filter demo-punch-list run build` on commit `b632905` built **108 HTML pages**. Reported separately, the **commercial count is 104 routes** by the [counting rule](01-intake-and-scope.md#counting-rule): the 108 without Privacy, Terms, 404 and the internal `/parts/` page. Always say which number you mean, and build again before quoting it later. Older notes with 61 or 95 pages are milestones of 23 December 2026.
 
 | Page type | Pages | Template |
 | --- | --- | --- |
@@ -112,7 +113,7 @@ So 108 pages come from **28 page files**: 8 shared templates make 88 pages, and 
 - Built: home, services with six service pages, gallery, areas, light kit guide, questions, estimate, legal pages.
 - Live at `dusk-lighting-demo.pages.dev`, `noindex`.
 - The Dusk redesign and owner approval are open in the master plan. Treat it as a strong idea in an older visual state.
-- The kit guide's opening line says "three makers"; the page compares three kits from two makers. Fix this in the redesign.
+- **Open wording fault, checked in the source on 25 December 2026:** the kit guide's opening line says "what three makers say". The page compares **three kits from two makers**: two from Govee, one from eufy. The line is in `apps/demo-dusk/src/pages/guides/brands.astro`, so correcting it is a code change with its own approval. Until then, do not repeat "three makers".
 
 **Friction:** outdoor lighting is hard to imagine in daylight, and it is bought with the eyes.
 

@@ -39,7 +39,8 @@ One Worker with static assets per client, inside the client's own domain zone. R
 ```
 
 - Headers go in `public/_headers`. A client site's live address must **not** send `noindex`; its previews must.
-- To roll back, use `wrangler rollback`.
+- To roll back, use `wrangler rollback`. Not tested yet: rehearse it first, as in [chapter 07](../website-production/07-qa-release-and-maintenance.md#rollback).
+- Version and `workers.dev` addresses are public unless they are protected or switched off: see the [preview checks](../website-production/07-qa-release-and-maintenance.md#preview-checks).
 
 ## Settings per site (Phase 5)
 

@@ -1,6 +1,6 @@
 # 03. Pages and features
 
-Used in **B. Discovery and structure** and **E. Build**. Packages and what counts as a page are in [01](01-intake-and-scope.md#packages).
+Used in **B. Discovery and structure** and **E. Build**. Packages are in [01](01-intake-and-scope.md#packages), and what counts as a route is in the [counting rule](01-intake-and-scope.md#counting-rule).
 
 ## Route inventory
 
@@ -9,6 +9,7 @@ Used in **B. Discovery and structure** and **E. Build**. Packages and what count
 | Column | Rule |
 | --- | --- |
 | Path | Lowercase words with hyphens, ends in `/` |
+| Batch | Launch batch number, `conditional` or `not counted` |
 | User intent | The visitor's question, in their words |
 | Owner | Who keeps it true after launch |
 | Source facts | Fact numbers from the brief. All confirmed before Gate 3 |
