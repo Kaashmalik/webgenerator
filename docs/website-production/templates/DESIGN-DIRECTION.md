@@ -1,6 +1,6 @@
 # Design direction: [BUSINESS NAME]
 
-Phase C. Guide: [02](../02-design-and-brand.md). Codes: [twelve choices](../02-design-and-brand.md#twelve-choices).
+Phase C. Guides: [02](../02-design-and-brand.md), [theme selector](../10-theme-selector.md). The page the client approves is [BRAND-APPROVAL](BRAND-APPROVAL.md). Codes: [twelve choices](../02-design-and-brand.md#twelve-choices).
 
 **On arrival the visitor feels** [ ] **and needs** [ ].
 
@@ -13,6 +13,7 @@ Phase C. Guide: [02](../02-design-and-brand.md). Codes: [twelve choices](../02-d
 | H, N, S and Q options already used in this industry | |
 | Options closed because 10 sites use them | |
 | Three nearest sites in the registry | |
+| How this customer decides, and the runner-up ([step 1](../10-theme-selector.md#step-1-how-does-this-customer-decide)) | |
 
 ## Two directions
 
@@ -116,4 +117,4 @@ Rules 6 to 8 judged by: [somebody who did not design it], on [date].
 - [ ] All eight originality rules pass against every site, with screenshots saved.
 - [ ] The fingerprint is in the registry.
 - [ ] Contrast measured for text, controls and text over photos.
-- [ ] Gate 2 approved in writing.
+- [ ] BRAND-APPROVAL is signed for Gate 2.

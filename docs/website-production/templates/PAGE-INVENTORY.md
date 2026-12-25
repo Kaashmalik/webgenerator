@@ -1,8 +1,8 @@
 # Page inventory: [BUSINESS NAME]
 
-Phase B, kept current until the site ends. Guide: [03](../03-page-and-feature-library.md).
+Phase B, kept current until the site ends. Enterprise and multi-location orders keep their routes in [ENTERPRISE-ROUTE-INVENTORY](ENTERPRISE-ROUTE-INVENTORY.md). Guide: [03](../03-page-and-feature-library.md).
 
-Plan from this client's questions, not from another site's list. The rows below are only the core set.
+Plan from this client's questions, not from another site's list. The rows below are only the standard set.
 
 **Index:** what the live site should do. Every preview is `noindex`.
 **Readiness:** `planned`, `drafted`, `approved`, `built`, `tested`.
@@ -17,6 +17,16 @@ Plan from this client's questions, not from another site's list. The rows below 
 | `/privacy/` | | | | | | self | index | planned |
 | `/terms/` | | | | | | self | index | planned |
 | `/404.html` | "This page is gone" | | | | Home | self | noindex | planned |
+
+**Package:** [Premium, Growth or Enterprise]. **Published routes:** [ ]. **Not counted:** Privacy, Terms, 404.
+
+## Page types and batches
+
+Growth and Enterprise only. "Sample" is the one page approved before the rest of its type.
+
+| Page type | Routes | Template: own or shared | Sample route | Sample approved: who, date | Batch and phase | QA evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
 
 ## Home page sections, in order
 
@@ -36,7 +46,7 @@ Plan from this client's questions, not from another site's list. The rows below 
 
 ---
 
-## Filled example (made up, HVAC, 12 content pages)
+## Filled example (made up, HVAC, 12 published routes)
 
 | Path | User intent | Owner | Source facts | Assets | CTA | Canonical | Index | Readiness |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -53,6 +63,8 @@ Plan from this client's questions, not from another site's list. The rows below 
 | `/faq/` | Small doubts before calling | Office | F9, F10 | none | Request a visit | self | index | planned |
 | `/estimate/` | Send it in two minutes | Office | F7, F14 | none | Send | self | index | drafted |
 
+**Package:** Premium. **Published routes:** 12.
+
 **Home sections:** request rows, three plain facts, what we check in order, repair or replace, the team, area, request again.
 
 | From | To | Words | Why |
@@ -67,6 +79,7 @@ No city pages: the client has nothing different to say about each town, so the h
 - [ ] Each page has its own intent. No two are the same.
 - [ ] Each source fact exists in the brief. All are confirmed before Gate 3.
 - [ ] Each page has a link in and a link out.
-- [ ] The number of content pages fits the paid band.
+- [ ] The number of published routes fits the agreed package.
+- [ ] Enterprise: every major page type has an approved sample before its batch.
 - [ ] The plan and section order were not copied from another site.
 - [ ] Each old URL has a new path, or a decision to let it go.

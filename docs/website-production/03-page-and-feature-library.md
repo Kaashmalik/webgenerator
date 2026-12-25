@@ -1,6 +1,6 @@
 # 03. Pages and features
 
-Used in **B. Discovery and structure** and **E. Build**. The page budget is in [01](01-intake-and-scope.md#page-budget).
+Used in **B. Discovery and structure** and **E. Build**. Packages and what counts as a page are in [01](01-intake-and-scope.md#packages).
 
 ## Route inventory
 
@@ -20,7 +20,9 @@ Used in **B. Discovery and structure** and **E. Build**. The page budget is in [
 
 **Route rules in this repo (Exists):** `trailingSlash: 'always'`. Service pages live at `/services/<id>/`, the form at `/estimate/`. Tally's list script looks for links that start with `/estimate/`, so keep that path even when the button says "Request a visit".
 
-## Core pages
+**By package.** Premium lists each route in one table. Growth and Enterprise also list page types, templates and batches, and Enterprise marks one sample route for each major type: see [samples first](01-intake-and-scope.md#enterprise-samples-first).
+
+## Standard pages
 
 | Page | Job | Required content | Evidence | Photos | Main CTA | Links to | Metadata | Accept when |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,6 +128,7 @@ A feature is finished when all six are written down and tested: input, what it c
 | Back and reload | The preview starts again; service choices stay in the address |
 | Wrong input | Unknown lights are ignored |
 | Never | Moves the time when a color is picked |
+| Reference | [Govee US](09-demo-patterns.md#lighting-reference), for how looks and places are grouped |
 | Test | `tests/e2e/dusk.spec.ts`, `dusk-pages.spec.ts`, `dusk-contrast.spec.ts` |
 
 **Appointment request (Proposed)**
@@ -150,6 +153,7 @@ A starting point for discovery, never a default.
 | Appliance repair | "Is it worth fixing?" | Symptom checker | Gas, refrigerant, unsafe checks |
 | HVAC | "Can someone come?" | Appointment request | Emergency and time promises, carbon monoxide |
 | Plumbing | "How do I stop the water?" | Shutoff guide and call button | Licence, after-hours claims |
+| Outdoor lighting | "What would mine look like, and will you fit my kit?" | Lighting preview, kit question. See the [installer guide](examples/LIGHTING-INSTALLER-SITE.md) | Brand claims, warranty, "works with all" |
 | Electrical | "Is this dangerous?" | When-to-stop list and call button | Never do-it-yourself wiring |
 | Garage doors | "What is broken?" | Symptom choices | Springs and cables |
 | Cleaning | "What does it cost?" | Home size and frequency | Prices without approval |

@@ -19,6 +19,8 @@ Write a fact once and read it everywhere. Never type the phone number, hours or 
 
 **Service page order that works:** the problem → what we do → what we confirm first → what we send elsewhere → how the visit goes → proof → questions → request.
 
+**Third-party products.** Name a maker only for work the client confirmed. Give the exact model, the maker's link and the date read. Never imply authorization, partnership, warranty cover or fit for every model. The worked rules are in the [lighting guide](examples/LIGHTING-INSTALLER-SITE.md#kit-support).
+
 ## Page checklist
 
 Every indexable page:

@@ -52,7 +52,7 @@ A shared package never contains a client's name, copy, color or address. A site 
 
 | Question | Shared template | Separate app |
 | --- | --- | --- |
-| Best for | "Pick the thing, pick the fault" | Every other design, and all Premium work today |
+| Best for | "Pick the thing, pick the fault" | Every other design, and all client work today |
 | Pages | Home, services, 2 to 6 service pages, areas, questions, estimate, privacy, terms, 404 | Whatever was approved |
 | Limits today | Appliance drawings and photo names, fixed menu, no About page, appliance words in Terms | More to set up |
 | Speed | One config file | New routes and styles |
@@ -249,11 +249,13 @@ Do it by hand and keep notes. Automate a step after it was done the same way on 
 | **G8** | Crisp has a setting, but no loader | Chat cannot be sold as ready | Build with the first client who staffs it | On request |
 | **G9** | No photo storage. Tally's picker keeps photos on the device | Customers cannot send photos | Scope in [08-photo-uploads.md](../implementation/08-photo-uploads.md) | On request |
 | **G10** | GitHub checks have not passed, because of a billing lock. No rollback has been tested | Less safety at release | Owner clears billing; test one rollback on a demo | First live client |
-| **G11** | Mendwell moved. `goodhum-appliance-demo.pages.dev` now redirects to `mendwell-appliance-demo.pages.dev`, but `wrangler.jsonc` and the docs still name the old project | A deploy could go to the wrong project | Owner confirms the project, then update both | Next Mendwell deploy |
+| **G11** | Mendwell moved to the Pages project `mendwell-appliance-demo`. Commit `810bf8f` updated `wrangler.jsonc` and the docs. A branch without that commit still names `goodhum-appliance-demo` | A deploy from an old branch could go to the wrong project | Check `name` in `sites/demo-appliance/wrangler.jsonc` first. Close this once every branch in use has the commit | Next Mendwell deploy |
 | **G12** | Template photos have fixed names in one shared list | Two template sites cannot have different photos | Allow a site prefix | Second template site |
 | **G13** | The live form has not run on Cloudflare | Unknown problems at launch | Test on a private Worker with made-up data | First live form |
 | **G14** | Most features are inside demo apps | Copying leads to drift | Move each one when a client needs it | When needed |
 | **G15** | Real iPhone, Android and Safari have not been tested | Release gate still open | Device check in [07](07-qa-release-and-maintenance.md#real-phone-check) | First release |
+| **G16** | No model for branches: coverage, hours, services offered or a request destination for each one | A multi-location site cannot check its local pages or send requests to the right branch | Optional `locations` list in the schema, `?location=`, destination chosen on the server. See [13](13-enterprise-architecture.md#what-the-generator-can-do-today) | First multi-location order |
+| **G17** | Nothing reads a route inventory. Unique titles, exact canonicals and redirects are checked by hand | Slow and easy to miss at 76 pages or more | The [proposed check](13-enterprise-architecture.md#proposed-inventory-check), joined to the build | First Enterprise order |
 
 ## Done when
 

@@ -1,0 +1,201 @@
+path,page_type,layout,phase,owner,facts_needed,images,cta,related,canonical,index_when_live,readiness
+/,Home,home,1,Marketing,"brand, services, coverage",own hero,Get estimate,/services/ /locations/,self,index,planned
+/services/,Services hub,services-hub,1,Marketing,approved service list,one per group,Open a service,all services,self,index,planned
+/residential/,Audience hub,audience-hub,1,Marketing,homeowner services,own,Get estimate,/services/,self,index,planned
+/commercial/,Audience hub,audience-hub,1,Commercial manager,"commercial services, terms",own,Request a site visit,commercial services,self,index,planned
+/services/roof-repair/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/roof-replacement/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/roof-inspection/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/storm-damage-repair/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/flat-roof-repair/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/skylight-repair/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/skylight-installation/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/chimney-flashing/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/gutter-installation/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/gutter-repair/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/gutter-guards/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/downspout-drainage/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/siding-repair/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/siding-replacement/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/soffit-and-fascia/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/exterior-trim/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/window-replacement/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/window-repair/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/storm-doors/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/entry-doors/,Service,service,1,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/attic-ventilation/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/ice-dam-prevention/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/exterior-painting/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/services/porch-and-awning-repair/,Service,service,2,Service manager,"scope, exclusions, license if needed","own, or approved shared detail",Get estimate,locations that offer it,self,index,planned
+/commercial/flat-roof-maintenance/,Commercial service,commercial-service,2,Commercial manager,"scope, access, paperwork",own,Request a site visit,/commercial/,self,index,planned
+/commercial/metal-roof-repair/,Commercial service,commercial-service,2,Commercial manager,"scope, access, paperwork",own,Request a site visit,/commercial/,self,index,planned
+/commercial/apartment-buildings/,Commercial service,commercial-service,2,Commercial manager,"scope, access, paperwork",own,Request a site visit,/commercial/,self,index,planned
+/commercial/retail-storefronts/,Commercial service,commercial-service,2,Commercial manager,"scope, access, paperwork",own,Request a site visit,/commercial/,self,index,planned
+/commercial/property-managers/,Commercial service,commercial-service,2,Commercial manager,"scope, access, paperwork",own,Request a site visit,/commercial/,self,index,planned
+/commercial/schools-and-churches/,Commercial service,commercial-service,2,Commercial manager,"scope, access, paperwork",own,Request a site visit,/commercial/,self,index,planned
+/locations/,Locations hub,locations-hub,1,Operations,open branches,none,Find my branch,all branches,self,index,planned
+/locations/marlow-ridge/,Location,location,1,"Branch manager, marlow-ridge","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/easthaven/,Location,location,1,"Branch manager, easthaven","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/copper-falls/,Location,location,1,"Branch manager, copper-falls","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/linden-bay/,Location,location,2,"Branch manager, linden-bay","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/fort-garrick/,Location,location,2,"Branch manager, fort-garrick","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/saltmere/,Location,location,2,"Branch manager, saltmere","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/upper-quill/,Location,location,2,"Branch manager, upper-quill","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/westering/,Location,location,2,"Branch manager, westering","branch, coverage, hours, phone, services","own, real branch",Request from this branch,services offered here,self,index,planned
+/locations/marlow-ridge/roof-repair/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/roof-repair/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/roof-inspection/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/roof-inspection/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/flat-roof-repair/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/flat-roof-repair/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/skylight-installation/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/skylight-installation/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/gutter-installation/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/gutter-installation/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/gutter-guards/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/gutter-guards/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/siding-repair/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/siding-repair/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/soffit-and-fascia/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/soffit-and-fascia/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/window-replacement/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/window-replacement/ /locations/marlow-ridge/,self,index,planned
+/locations/marlow-ridge/storm-doors/,Service at a location,service-location,2,"Branch manager, marlow-ridge","offered here, local proof, local questions","own, local",Request from this branch,/services/storm-doors/ /locations/marlow-ridge/,self,index,planned
+/locations/easthaven/storm-damage-repair/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/storm-damage-repair/ /locations/easthaven/,self,index,planned
+/locations/easthaven/skylight-repair/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/skylight-repair/ /locations/easthaven/,self,index,planned
+/locations/easthaven/chimney-flashing/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/chimney-flashing/ /locations/easthaven/,self,index,planned
+/locations/easthaven/gutter-repair/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/gutter-repair/ /locations/easthaven/,self,index,planned
+/locations/easthaven/downspout-drainage/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/downspout-drainage/ /locations/easthaven/,self,index,planned
+/locations/easthaven/siding-replacement/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/siding-replacement/ /locations/easthaven/,self,index,planned
+/locations/easthaven/exterior-trim/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/exterior-trim/ /locations/easthaven/,self,index,planned
+/locations/easthaven/window-repair/,Service at a location,service-location,2,"Branch manager, easthaven","offered here, local proof, local questions","own, local",Request from this branch,/services/window-repair/ /locations/easthaven/,self,index,planned
+/locations/copper-falls/skylight-installation/,Service at a location,service-location,2,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/skylight-installation/ /locations/copper-falls/,self,index,planned
+/locations/copper-falls/gutter-installation/,Service at a location,service-location,2,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/gutter-installation/ /locations/copper-falls/,self,index,planned
+/locations/copper-falls/gutter-guards/,Service at a location,service-location,3,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/gutter-guards/ /locations/copper-falls/,self,index,planned
+/locations/copper-falls/siding-repair/,Service at a location,service-location,3,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/siding-repair/ /locations/copper-falls/,self,index,planned
+/locations/copper-falls/soffit-and-fascia/,Service at a location,service-location,3,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/soffit-and-fascia/ /locations/copper-falls/,self,index,planned
+/locations/copper-falls/window-replacement/,Service at a location,service-location,3,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/window-replacement/ /locations/copper-falls/,self,index,planned
+/locations/copper-falls/storm-doors/,Service at a location,service-location,3,"Branch manager, copper-falls","offered here, local proof, local questions","own, local",Request from this branch,/services/storm-doors/ /locations/copper-falls/,self,index,planned
+/locations/linden-bay/gutter-repair/,Service at a location,service-location,3,"Branch manager, linden-bay","offered here, local proof, local questions","own, local",Request from this branch,/services/gutter-repair/ /locations/linden-bay/,self,index,planned
+/locations/linden-bay/downspout-drainage/,Service at a location,service-location,3,"Branch manager, linden-bay","offered here, local proof, local questions","own, local",Request from this branch,/services/downspout-drainage/ /locations/linden-bay/,self,index,planned
+/locations/linden-bay/siding-replacement/,Service at a location,service-location,3,"Branch manager, linden-bay","offered here, local proof, local questions","own, local",Request from this branch,/services/siding-replacement/ /locations/linden-bay/,self,index,planned
+/locations/linden-bay/exterior-trim/,Service at a location,service-location,3,"Branch manager, linden-bay","offered here, local proof, local questions","own, local",Request from this branch,/services/exterior-trim/ /locations/linden-bay/,self,index,planned
+/locations/linden-bay/window-repair/,Service at a location,service-location,3,"Branch manager, linden-bay","offered here, local proof, local questions","own, local",Request from this branch,/services/window-repair/ /locations/linden-bay/,self,index,planned
+/locations/linden-bay/entry-doors/,Service at a location,service-location,3,"Branch manager, linden-bay","offered here, local proof, local questions","own, local",Request from this branch,/services/entry-doors/ /locations/linden-bay/,self,index,planned
+/locations/fort-garrick/siding-repair/,Service at a location,service-location,3,"Branch manager, fort-garrick","offered here, local proof, local questions","own, local",Request from this branch,/services/siding-repair/ /locations/fort-garrick/,self,index,planned
+/locations/fort-garrick/soffit-and-fascia/,Service at a location,service-location,3,"Branch manager, fort-garrick","offered here, local proof, local questions","own, local",Request from this branch,/services/soffit-and-fascia/ /locations/fort-garrick/,self,index,planned
+/locations/fort-garrick/window-replacement/,Service at a location,service-location,3,"Branch manager, fort-garrick","offered here, local proof, local questions","own, local",Request from this branch,/services/window-replacement/ /locations/fort-garrick/,self,index,planned
+/locations/fort-garrick/storm-doors/,Service at a location,service-location,3,"Branch manager, fort-garrick","offered here, local proof, local questions","own, local",Request from this branch,/services/storm-doors/ /locations/fort-garrick/,self,index,planned
+/locations/fort-garrick/attic-ventilation/,Service at a location,service-location,3,"Branch manager, fort-garrick","offered here, local proof, local questions","own, local",Request from this branch,/services/attic-ventilation/ /locations/fort-garrick/,self,index,planned
+/locations/fort-garrick/exterior-painting/,Service at a location,service-location,3,"Branch manager, fort-garrick","offered here, local proof, local questions","own, local",Request from this branch,/services/exterior-painting/ /locations/fort-garrick/,self,index,planned
+/locations/saltmere/exterior-trim/,Service at a location,service-location,3,"Branch manager, saltmere","offered here, local proof, local questions","own, local",Request from this branch,/services/exterior-trim/ /locations/saltmere/,self,index,planned
+/locations/saltmere/window-repair/,Service at a location,service-location,3,"Branch manager, saltmere","offered here, local proof, local questions","own, local",Request from this branch,/services/window-repair/ /locations/saltmere/,self,index,planned
+/locations/saltmere/entry-doors/,Service at a location,service-location,3,"Branch manager, saltmere","offered here, local proof, local questions","own, local",Request from this branch,/services/entry-doors/ /locations/saltmere/,self,index,planned
+/locations/saltmere/ice-dam-prevention/,Service at a location,service-location,3,"Branch manager, saltmere","offered here, local proof, local questions","own, local",Request from this branch,/services/ice-dam-prevention/ /locations/saltmere/,self,index,planned
+/locations/saltmere/porch-and-awning-repair/,Service at a location,service-location,3,"Branch manager, saltmere","offered here, local proof, local questions","own, local",Request from this branch,/services/porch-and-awning-repair/ /locations/saltmere/,self,index,planned
+/locations/upper-quill/storm-doors/,Service at a location,service-location,3,"Branch manager, upper-quill","offered here, local proof, local questions","own, local",Request from this branch,/services/storm-doors/ /locations/upper-quill/,self,index,planned
+/locations/upper-quill/attic-ventilation/,Service at a location,service-location,3,"Branch manager, upper-quill","offered here, local proof, local questions","own, local",Request from this branch,/services/attic-ventilation/ /locations/upper-quill/,self,index,planned
+/locations/upper-quill/exterior-painting/,Service at a location,service-location,3,"Branch manager, upper-quill","offered here, local proof, local questions","own, local",Request from this branch,/services/exterior-painting/ /locations/upper-quill/,self,index,planned
+/locations/upper-quill/roof-repair/,Service at a location,service-location,3,"Branch manager, upper-quill","offered here, local proof, local questions","own, local",Request from this branch,/services/roof-repair/ /locations/upper-quill/,self,index,planned
+/locations/westering/ice-dam-prevention/,Service at a location,service-location,3,"Branch manager, westering","offered here, local proof, local questions","own, local",Request from this branch,/services/ice-dam-prevention/ /locations/westering/,self,index,planned
+/locations/westering/porch-and-awning-repair/,Service at a location,service-location,3,"Branch manager, westering","offered here, local proof, local questions","own, local",Request from this branch,/services/porch-and-awning-repair/ /locations/westering/,self,index,planned
+/projects/,Projects hub,projects-hub,2,Marketing,permission per job,from projects,Get estimate,projects,self,index,planned
+/projects/slate-roof-marlow-ridge/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/cedar-siding-marlow-ridge/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/storm-repair-marlow-ridge/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/gutter-run-marlow-ridge/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/bay-window-marlow-ridge/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/front-door-marlow-ridge/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/slate-roof-easthaven/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/cedar-siding-easthaven/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/storm-repair-easthaven/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/gutter-run-easthaven/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/bay-window-easthaven/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/front-door-easthaven/,Project,project,2,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/slate-roof-copper-falls/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/cedar-siding-copper-falls/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/storm-repair-copper-falls/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/gutter-run-copper-falls/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/bay-window-copper-falls/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/front-door-copper-falls/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/slate-roof-linden-bay/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/cedar-siding-linden-bay/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/storm-repair-linden-bay/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/gutter-run-linden-bay/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/bay-window-linden-bay/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/front-door-linden-bay/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/slate-roof-fort-garrick/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/cedar-siding-fort-garrick/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/storm-repair-fort-garrick/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/gutter-run-fort-garrick/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/bay-window-fort-garrick/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/front-door-fort-garrick/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/slate-roof-saltmere/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/cedar-siding-saltmere/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/storm-repair-saltmere/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/gutter-run-saltmere/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/bay-window-saltmere/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/projects/front-door-saltmere/,Project,project,3,Marketing,"real job, permission, scope, date","own, real photos only",Get estimate,its service and location,self,index,planned
+/guides/,Listing hub,listing-hub,4,Content editor,none,from guides,Open a guide,guides,self,index,planned
+/guides/signs-you-need-a-new-roof/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/repair-or-replace-a-roof/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/how-long-roofs-last/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/what-to-do-after-a-storm/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/working-with-your-insurer/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/reading-a-roofing-estimate/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/what-a-roof-inspection-covers/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/how-gutters-protect-a-foundation/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/stop-gutters-overflowing/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/where-ice-dams-come-from/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/why-attics-need-air/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/when-to-replace-siding/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/matching-old-siding/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/painting-or-replacing-siding/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/rotten-trim-explained/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/soffit-and-fascia-explained/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/drafty-windows-explained/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/condensation-between-panes/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/choosing-a-front-door/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/door-that-sticks-in-winter/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/skylights-and-leaks/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/flat-roof-basics/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/permits-for-exterior-work/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/working-near-power-lines/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/preparing-for-roof-day/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/living-through-a-siding-job/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/noise-and-neighbors/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/caring-for-a-new-roof/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/caring-for-painted-siding/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/guides/what-a-warranty-covers/,Guide,guide,4,Content editor,"sources, technical reviewer",own or approved shared,Related service,"service, project",self,index,planned
+/checklists/,Listing hub,listing-hub,4,Content editor,none,none,Open a checklist,checklists,self,index,planned
+/checklists/spring-exterior-check/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/fall-gutter-check/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/after-a-storm/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/before-you-sell/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/before-you-buy/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/winter-ready/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/property-manager-rounds/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/checklists/questions-for-a-contractor/,Checklist,checklist,4,Content editor,technical reviewer,none or drawing,Related service,"guide, service",self,index,planned
+/compare/,Listing hub,listing-hub,4,Content editor,none,none,Open a comparison,comparisons,self,index,planned
+/compare/asphalt-or-metal-roof/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/compare/wood-or-fiber-cement-siding/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/compare/vinyl-or-wood-windows/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/compare/aluminum-or-steel-gutters/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/compare/gutter-guard-types/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/compare/steel-or-fiberglass-doors/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/compare/repair-or-full-replacement/,Comparison,comparison,4,Content editor,"maker sources, dates","own, same light",Get estimate,two services,self,index,planned
+/team/,Listing hub,listing-hub,2,Operations,consent,real portraits,Meet a person,people,self,index,planned
+/team/amara-lindqvist/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/ben-okafor/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/carla-mendes/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/dov-hartley/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/elin-prasad/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/felix-tran/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/grace-adeyemi/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/henry-sokol/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/ines-barrow/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/team/jonah-whitt/,Person,person,2,Operations,"consent, role, branch",real portrait,Get estimate,branch,self,index,planned
+/questions/,Listing hub,listing-hub,3,Office,none,none,Open a topic,topics,self,index,planned
+/questions/estimates-and-prices/,Question topic,question-topic,3,Office,confirmed answers,none,Call or estimate,service,self,index,planned
+/questions/scheduling-and-weather/,Question topic,question-topic,3,Office,confirmed answers,none,Call or estimate,service,self,index,planned
+/questions/insurance-claims/,Question topic,question-topic,3,Office,confirmed answers,none,Call or estimate,service,self,index,planned
+/questions/warranties/,Question topic,question-topic,3,Office,confirmed answers,none,Call or estimate,service,self,index,planned
+/questions/permits-and-rules/,Question topic,question-topic,3,Office,confirmed answers,none,Call or estimate,service,self,index,planned
+/questions/after-the-job/,Question topic,question-topic,3,Office,confirmed answers,none,Call or estimate,service,self,index,planned
+/about/,Company page,text,1,Marketing,company history,real,Get estimate,/team/,self,index,planned
+/how-we-work/,Company page,text,1,Operations,steps confirmed,real,Get estimate,/team/,self,index,planned
+/careers/,Company page,text,2,Operations,"open roles, dated",real,Get estimate,/team/,self,index,planned
+/pricing/,Pricing,pricing,1,Owner,"approved policy, dated",none,Get estimate,/questions/estimates-and-prices/,self,index,planned
+/estimate/,Request,request,1,Office,"who replies, per branch",none,Send,/locations/,self,index,planned
+/contact/,Request,request,1,Office,"phones, hours",none,Call or write,/locations/,self,index,planned

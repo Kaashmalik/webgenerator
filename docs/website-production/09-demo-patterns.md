@@ -41,6 +41,46 @@ Page counts are HTML files in the build, including 404. Tally and Dusk also incl
 
 **Careful:** the logic is shared, but the page script and markup are in the app. The storage key is `punch-list:jobs`. The Texas plumbing question is open. Before and after pairs are generated.
 
+## Tally as the Enterprise example
+
+**Description for our portfolio**
+
+> Tally Home Repair is a 108-page Enterprise-scale demo built with MTK Codex's webgenerator. It shows how a home-services business can organize a broad service catalog, project examples, and homeowner guides around an interactive repair list and estimate flow.
+
+**It is a demo.** The business, team and phone number are made up, the before and after pairs are generated, and it is `noindex`. Keep the word "demo" wherever it is shown, and never call it a client or its pictures finished jobs.
+
+**The number, checked 25 December 2026.** `corepack pnpm --filter demo-punch-list run build` on commit `6efcddd` built **108 pages**: 104 content pages, plus Privacy, Terms, 404 and the internal `/parts/` page. By our [package rule](01-intake-and-scope.md#packages) it counts as 104 routes. Build again before quoting the number later.
+
+| Page type | Pages | Template |
+| --- | --- | --- |
+| Services | Hub and 37 | One shared template for the 37 |
+| Guides | Hub and 14 | One shared |
+| Blog | Hub and 12 | One shared |
+| Rooms | Hub and 6 | One shared |
+| Service areas | Hub and 6 | One shared |
+| Team | Hub and 6 | One shared |
+| Ready-made lists | Hub and 4 | One shared |
+| Customer groups | Hub and 3 | One shared |
+| Projects | 1 gallery with 11 before and after pairs | Own |
+| Home, about, contact, estimate, FAQ, how it works, pricing | 7 | Own |
+| Privacy, Terms, 404, `/parts/` | 4 | Own |
+
+So 108 pages come from **28 page files**: 8 shared templates make 88 pages, and 20 pages have their own file. This is why routes and templates are [quoted separately](01-intake-and-scope.md#quote-five-parts-separately).
+
+### How the pages work together
+
+| Page | The visitor's question | What it does | Leads to |
+| --- | --- | --- | --- |
+| **Room**, such as `/rooms/kitchen/` | "What needs doing in here?" | Shows that room's jobs as tick boxes | The list, service pages, guides, estimate |
+| **Service**, such as `/services/faucets/` | "Do you do this, and how does it go?" | Scope, visit steps, who comes. Where the job has a tick box, it can join the list | Related services, team, projects, areas, a guide, estimate |
+| **Projects** `/projects/` | "What would it look like after?" | Before and after pairs | Estimate |
+| **Guide**, such as `/guides/find-your-water-shutoff/` | "Can I sort this out, or do I need somebody?" | Useful alone, and honest about when to call | Service pages, other guides, estimate |
+| **Estimate** `/estimate/` | "Can you do all of it in one visit?" | Collects everything ticked anywhere, editable, then the request | A preview of what the business would receive |
+
+**One journey:** kitchen → tick "Dripping faucet" → open the faucet service page → read the shutoff guide → tick two more jobs → estimate shows all of them. The list follows the visitor for the whole tab. A job without a tick box travels as `?about=`.
+
+**Do better for a client:** the project gallery links to the estimate, but not to each service. On a client site, every real project should link to its service, and to its area if there is a page for it.
+
 ## Mendwell: from symptom to request
 
 **Friction:** people do not know the name of the fault, and fear paying for a visit they did not need.
@@ -63,7 +103,7 @@ Page counts are HTML files in the build, including 404. Tally and Dusk also incl
 **Do not use it when** a wrong check is dangerous (gas, live wiring, garage springs), when it looks like medical or legal advice, or when all answers lead to the same call.
 **Do not copy:** the six-photo opening, the door logo, navy and brass.
 
-**Careful:** repo and wrangler names still say Goodhum in places. The project name question is G11. The origin of the six main appliance photos is not recorded.
+**Careful:** some folder names and older notes still say Goodhum. For the hosting project name, see G11. The origin of the six main appliance photos is not recorded.
 
 ## Dusk: see the result first
 
@@ -93,6 +133,43 @@ Page counts are HTML files in the build, including 404. Tally and Dusk also incl
 **Do not use it when** the picture would promise a result the business cannot match, or there is no good photo at the right time of day.
 **Do not copy:** the sunset-to-sunrise page, the street under each title, indigo and lamp light.
 
+<a id="lighting-reference"></a>
+
+### Lighting reference: Govee US
+
+The one entry for this reference. Other chapters link here.
+
+| | Primary | Secondary |
+| --- | --- | --- |
+| **Name** | Govee US | Govee Smart Lighting Guides |
+| **Address** | <https://us.govee.com/> | <https://us.govee.com/blogs/smart-lighting-guides> |
+| **What it is** | Official manufacturer website. Product discovery | The same maker's article list |
+| **Use it for** | How products are grouped, shown and compared; product facts, model by model | How homeowner guides are organized |
+| **Applies to** | Dusk, and future US outdoor lighting installers | The same |
+
+**Look at it, do not copy it.** Page structure, words, pictures and interactions on our sites are our own. We have no agreement with Govee.
+
+**Read on 25 December 2026.** In a browser: the home page, the "Help Me Choose" quiz (first question only) and the comparison page. As saved HTML: the outdoor, permanent and yard collections, two product pages (Permanent Outdoor Lights Pro and 2), contact, the business program, the guides page and the installation tips list. Not read: carts, accounts, manuals, single articles, the phone layout. It was a sale day, so the home page was unusually full of offers.
+
+| What Govee does | Question it answers | An installer's version | When |
+| --- | --- | --- | --- |
+| Main menu starts with Outdoor and Indoor, then "Shop By Room" | "Where do I look?" | Menu by kind of work: permanent, seasonal, landscape | Initial |
+| Groups the same lights a second way, by place and occasion: yard, bedroom, holiday | "What suits this spot?" | Entry by part of the home: roofline, path, trees, patio | Initial |
+| Category tiles with one picture and a short name | "Which of these is mine?" | Three or four service tiles with real photos | Initial |
+| Yard page asks which moment you are lighting, with three scenes | "What mood do I want?" | Two or three looks in a [preview](03-page-and-feature-library.md#contract-for-every-feature), carried to the estimate | Expanded, or initial if it is the signature feature |
+| Quiz: first question is indoor or outdoor, as two pictures with a progress bar | "I don't know where to start" | Two or three questions that end in an estimate, not a product | Expanded |
+| Comparison page: a category, then up to three models side by side | "What is the difference?" | A short table of the kits the installer supports, with source and date | Expanded |
+| Product page: what's in the box, specifications, manual, colors for light and dark eaves, feet by house type | "Will it fit my house?" | "What we check at your house": edge, height, corners, power | Initial, on the service page |
+| Collection page ends with buyer questions: cutting, length, adding more later | "What should I know first?" | Questions about installation, on the service page | Initial |
+| Guides split into lighting, room ideas, reviews, and installation and repair | "How do I do this?" | Four small groups: choose, plan, prepare, bring your own kit | Expanded |
+| Support, contact form and chat on each page | "Who helps me?" | Phone and estimate on each page | Initial |
+
+**Leave behind:** countdowns, discount pop-ups, carousels, star ratings we cannot source, and dark pages with neon icons.
+
+**Dusk's kit guide** covers two Govee kits. On the day we read it, Govee's permanent lights collection showed four: Pro, 2 Pro, Prism and 2. Check all of them in the redesign.
+
+How to turn this into an installer's site, with pages, estimate fields, shot list and checks: [the lighting installer guide](examples/LIGHTING-INSTALLER-SITE.md).
+
 ## Shared by all three
 
 These are standards, not style:
@@ -111,7 +188,7 @@ These are standards, not style:
 | --- | --- | --- |
 | Many small jobs | Tally's list | Hero structure and how the total is shown |
 | A thing with symptoms | Mendwell's checker | Order of questions and the choice style |
-| A visual result | Dusk's preview | The scene, and carry the choice to the form |
+| A visual result | Dusk's preview. For lighting, also the [installer guide](examples/LIGHTING-INSTALLER-SITE.md) | The scene, and carry the choice to the form |
 | Urgent or scheduled visits | None. See the [HVAC example](examples/HVAC-SITE.md) | |
 | Proof through projects | Tally's comparison only | Build a real project page |
 | Advice or a meeting | None. See [other businesses](examples/OTHER-BUSINESSES.md) | |

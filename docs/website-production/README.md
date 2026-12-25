@@ -9,7 +9,7 @@ Written 25 December 2026 against commit `c390b76` on `feat/premium-redesign`.
 | Label | Meaning |
 | --- | --- |
 | **Exists** | Read in the code or run on that date |
-| **Gap** | Needed for client work and not in the repo. Numbered G1 to G15 in [06](06-architecture-and-build.md#gaps) |
+| **Gap** | Needed for client work and not in the repo. Numbered G1 to G17 in [06](06-architecture-and-build.md#gaps) |
 | **Proposed** | Our recommendation. Nobody has approved or built it yet |
 
 The [master plan](../implementation/MASTER_IMPLEMENTATION_PLAN.md) and [decisions](../implementation/DECISIONS.md) still rule. If this handbook disagrees with them, they win, and this handbook gets fixed.
@@ -58,7 +58,7 @@ One thing is decided and two are open. Details and the full list are in [06](06-
 
 | File | Use it for |
 | --- | --- |
-| [01 Intake and scope](01-intake-and-scope.md) | Questions, facts, page budget, approvals, change requests |
+| [01 Intake and scope](01-intake-and-scope.md) | Questions, facts, packages, scope in five parts, approvals, change requests |
 | [02 Design and brand](02-design-and-brand.md) | Directions, originality test, layout, component and motion standards |
 | [03 Pages and features](03-page-and-feature-library.md) | Page requirements, route inventory, signature features |
 | [04 Content, SEO, local SEO](04-content-seo-and-local-seo.md) | Copy, metadata, city pages, structured data, indexing |
@@ -67,24 +67,34 @@ One thing is decided and two are open. Details and the full list are in [06](06-
 | [07 QA, release, maintenance](07-qa-release-and-maintenance.md) | What "ready" means, checks, deploy, rollback |
 | [08 Scaling to 100 sites](08-scaling-to-100-sites.md) | Registry, versions, staged updates, isolation |
 | [09 Demo patterns](09-demo-patterns.md) | What to reuse from Tally, Mendwell and Dusk |
+| [10 Theme selector](10-theme-selector.md) | From how customers decide to two directions; THEME checks |
+| [11 Logo and brand guide](11-logo-and-brand-guide.md) | Logo rules, files, logo sheet; LOGO checks |
+| [12 Team and delivery playbook](12-team-and-delivery-playbook.md) | Roles, handoffs, reviews, small team version |
+| [13 Enterprise architecture](13-enterprise-architecture.md) | Only for Enterprise or multi-location orders: structure, local pages, two QA levels, phased release |
 | [New order prompt](CLAUDE-NEW-ORDER-PROMPT.md) | The rules behind "webgenerator new order", and a prompt to paste with a finished brief |
 
 ## Templates
 
-Copy all eight into the order's folder at phase A, once the private workspace is confirmed.
+Copy the first twelve into the order's folder at phase A, once the private workspace is confirmed. Add the two Enterprise templates only for an Enterprise or multi-location order.
 
 | Template | Filled in phase | Approved at |
 | --- | --- | --- |
+| [ORDER-DELIVERY-TRACKER](templates/ORDER-DELIVERY-TRACKER.md) | A to G | Kept current, no gate |
 | [CLIENT-BRIEF](templates/CLIENT-BRIEF.md) | A | Gate 1 |
 | [SITE-SPEC](templates/SITE-SPEC.md) | A and B | Gate 1 |
 | [PAGE-INVENTORY](templates/PAGE-INVENTORY.md) | B, then kept current | Gate 1 |
 | [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md) | C | Gate 2 |
+| [BRAND-APPROVAL](templates/BRAND-APPROVAL.md) | C | Gate 2 |
 | [PROMPTS](templates/PROMPTS.md) | D | Gate 3 |
 | [ASSET-REGISTER](templates/ASSET-REGISTER.md) | D | Gate 3 |
 | [SEO-AND-LOCAL-SEO-MAP](templates/SEO-AND-LOCAL-SEO-MAP.md) | B and D | Gate 3 |
+| [SPECIALIST-REVIEW](templates/SPECIALIST-REVIEW.md), one copy for each review | D, E and F | Before Gate 4 |
 | [ACCEPTANCE-AND-RELEASE](templates/ACCEPTANCE-AND-RELEASE.md) | E and F | Gates 4 to 6 |
+| [RELEASE-AND-HANDOFF](templates/RELEASE-AND-HANDOFF.md) | F and G | After Gate 5 |
+| [ENTERPRISE-ROUTE-INVENTORY](templates/ENTERPRISE-ROUTE-INVENTORY.md), Enterprise or multi-location only | B, then kept current | Gate 1 |
+| [ENTERPRISE-RELEASE-AND-SEO-QA](templates/ENTERPRISE-RELEASE-AND-SEO-QA.md), one for each batch | F | Gates 4 to 6 |
 
-Examples: [a new HVAC site](examples/HVAC-SITE.md) and [other businesses](examples/OTHER-BUSINESSES.md).
+Examples: [one order from brief to launch checklist](examples/PREMIUM-HOME-SERVICE-ORDER.md), [a 200-page Enterprise plan](examples/ENTERPRISE-200-PAGE-PLAN.md), [a new HVAC site](examples/HVAC-SITE.md), [an outdoor lighting installer](examples/LIGHTING-INSTALLER-SITE.md) and [other businesses](examples/OTHER-BUSINESSES.md).
 
 **Order folder:** the private client workspace the owner confirms for that order. **Proposed default:** `mtk-orders/<site-id>/`, beside this repository and not inside it.
 
@@ -96,6 +106,8 @@ Examples: [a new HVAC site](examples/HVAC-SITE.md) and [other businesses](exampl
 | Client | One named person | Facts, copy, photos, direction, publication |
 | Claude | The session running the order | Everything reversible inside approved scope |
 | Reviewer | A person, not the builder | Whether evidence is real |
+
+The twelve delivery roles, and how one or two people cover them, are in the [playbook](12-team-and-delivery-playbook.md#roles).
 
 ## Workflow
 
@@ -114,11 +126,11 @@ Examples: [a new HVAC site](examples/HVAC-SITE.md) and [other businesses](exampl
 | Phase | Needed |
 | --- | --- |
 | A | Filled CLIENT-BRIEF; the list of pending facts, each with a person and a date |
-| B | SITE-SPEC and PAGE-INVENTORY; written approval of the page count |
-| C | DESIGN-DIRECTION with homepage and service page shots of both directions at 390 and 1440 px |
-| D | SEO map complete for every indexable page; asset register with no "unreviewed" row in use |
-| E | Commit hash, command output, preview address, journey results |
-| F | Signed-off ACCEPTANCE-AND-RELEASE with deployment ID, smoke check and rollback target |
+| B | SITE-SPEC with the five scope parts, and PAGE-INVENTORY; written approval of the package and page count |
+| C | DESIGN-DIRECTION with homepage and service page shots of both directions at 390 and 1440 px; BRAND-APPROVAL with the logo sheet and check results |
+| D | SEO map complete for every indexable page; asset register with no "unreviewed" row in use. Enterprise: one approved sample of each major page type before any batch |
+| E | Commit hash, command output, preview address, journey results, Lighthouse baseline |
+| F | Signed-off ACCEPTANCE-AND-RELEASE; RELEASE-AND-HANDOFF with deployment ID, smoke check and rollback target |
 | G | Registry row; the first 30-day check |
 
 An approval is a written message that names the thing approved and its version or commit. Silence is not an approval. Work that does not depend on a waiting approval can continue.

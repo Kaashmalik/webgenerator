@@ -1,6 +1,6 @@
 # SEO and local SEO map: [BUSINESS NAME]
 
-Phases B and D. Guide: [04](../04-content-seo-and-local-seo.md). No rankings, rich results or lead numbers are promised.
+Phases B and D. For a service at a location, decide first with [13](../13-enterprise-architecture.md#service-and-location-pages). Guide: [04](../04-content-seo-and-local-seo.md). No rankings, rich results or lead numbers are promised.
 
 ## Pages
 

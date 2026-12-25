@@ -107,8 +107,9 @@ Preferred wording, tone, and tagline if supplied:
 
 6. PAGES, CONTENT, AND EVIDENCE
 
-Package or approximate number of pages:
-   Core 6 to 12, Premium 12 to 25, Expanded 25 to 50 or more
+Package (Premium / Growth / Enterprise / Recommend a package):
+   Premium: up to 25 pages. Growth: 26 to 75.
+   Enterprise: 76 to 200 or more, exact scope agreed per order
 Required pages and services to feature:
 Existing URLs or content to preserve:
 Location pages requested and what is unique about each:
@@ -138,7 +139,7 @@ Required CRM, Crisp, booking, analytics, or other integrations:
 Who should receive real inquiries?
 Who needs access to the private preview?
 Who approves the design, copy, and public release?
-Budget and package:
+Budget:
 Target date:
 Anything outside scope:
 ```
@@ -158,7 +159,7 @@ Claude fills this in from the returned form, in the private workspace.
 | Private workspace, who confirmed it, and when | |
 | Project owner | |
 | Client approver (private) | |
-| Page band, budget, target date | |
+| Package, or "recommend"; budget; target date | |
 
 ### Facts
 

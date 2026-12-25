@@ -13,7 +13,10 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
 | `id` | Same as the folder name. Never reused |
 | `client` | Business name |
 | `domain` | Live address |
+| `package`, `pages` | `premium`, `growth` or `enterprise`, and the number of published routes |
 | `route` | `template` or `app` |
+| `deliveryLead` | One person, until launch |
+| `themeVersion` | Version of the approved direction, such as `A v2`. Changes only with a new approval |
 | `templateVersion` | Shared code version it was built with |
 | `features` | For example `punch-list`, `appointment`, `compare` |
 | `industry`, `fingerprint` | The [twelve design choices](02-design-and-brand.md#twelve-choices), for the originality test |
@@ -21,7 +24,8 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
 | `assets` | `approved`, `partial` or `pending` |
 | `previewUrl` | Private address |
 | `status` | `intake`, `design`, `content`, `build`, `qa`, `live`, `paused`, `ended` |
-| `release` | Commit, deployment ID, date |
+| `release` | Current commit, deployment ID, date |
+| `history` | Earlier releases and rollbacks: date, commit, deployment ID, reason |
 | `rollback` | Last good deployment ID |
 | `leads` | `preview`, `email`, `client-crm` or `jellybean`, and whether live |
 | `maintenanceOwner` | One person |
@@ -32,7 +36,11 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
   "id": "fennimore-hvac",
   "client": "Fennimore Heating & Air (made-up example)",
   "domain": "https://fennimore-hvac.example",
+  "package": "premium",
+  "pages": 12,
   "route": "app",
+  "deliveryLead": "To be named",
+  "themeVersion": "A v2",
   "templateVersion": "0.4.0",
   "features": ["appointment"],
   "industry": "hvac",
@@ -45,6 +53,7 @@ One private record of every site. **It does not exist yet (G7).** **The fingerpr
   "previewUrl": null,
   "status": "build",
   "release": null,
+  "history": [],
   "rollback": null,
   "leads": { "destination": "preview", "live": false },
   "maintenanceOwner": "To be named",
@@ -153,7 +162,8 @@ Once a month, one page, real numbers only:
 - Sites on each version, and how far behind
 - Form failures and missed requests, by site
 - Checks that are late
-- For each finished order: hours, defects after launch, revision rounds, pages. This is an open item in phase 11 of the master plan
+- Faults seen on more than one site
+- For each finished order, from its [tracker](templates/ORDER-DELIVERY-TRACKER.md): days from brief to release, days waiting for the client, hours by phase, items sent back, images missing at Gate 3, defects after launch, pages. This is an open item in phase 11 of the master plan
 - Gaps closed and new ones
 
 Speed is a result, not a promise. Do not quote sites per week until the numbers exist.

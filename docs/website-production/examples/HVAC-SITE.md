@@ -9,7 +9,7 @@ Fennimore Heating & Air is **made up**. The name was not searched, the facts are
 | Phase | Result |
 | --- | --- |
 | **A. Intake** | A family firm near Columbus, Ohio. Repairs, tune-ups, new systems. Four facts pending: area, after-hours, visit fee, license. The old site says "24/7", but nobody answers at night, so the claim is dropped until proven |
-| **B. Discovery and structure** | Main friction: "Can somebody come this week, and will I pay for the visit?" Premium, 12 content pages. Feature: a short appointment request. One area hub, no city pages |
+| **B. Discovery and structure** | Main friction: "Can somebody come this week, and will I pay for the visit?" Premium package, 12 published routes. Feature: a short appointment request. One area hub, no city pages |
 | **C. Brand and design** | Two directions: Day sheet and Quiet house. Day sheet chosen, because it answers the friction on the first screen |
 | **D. Content and image production** | 10 pictures: four real ones from the client, six labelled illustrations. One is made again because of a wrong burner flame |
 | **E. Build** | A separate app with its own layout. Preview with the sample identity and `preview` destination |

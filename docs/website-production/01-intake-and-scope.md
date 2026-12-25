@@ -59,23 +59,54 @@ The form in [CLIENT-BRIEF](templates/CLIENT-BRIEF.md#intake-form) comes first, a
 5. **Pages.** One row each in [PAGE-INVENTORY](templates/PAGE-INVENTORY.md).
 6. **Links.** Services → service → proof or area → estimate. Each page needs at least one useful link in and one out.
 
-## Page budget
+<a id="page-budget"></a>
 
-Planning bands, always subject to confirmed scope. Count indexable content pages. Do not count 404, Privacy, Terms or an internal parts page.
+## Packages
 
-| Band | Pages | Fits | Needs |
+| Package | Published routes | Fits | Needs |
 | --- | --- | --- | --- |
-| **Core** | 6 to 12 | A focused business with a few services | Confirmed facts for every page |
-| **Premium** | 12 to 25 | Distinct service pages, trust, coverage, supporting content | The same, plus real proof or good approved photography |
-| **Expanded** | 25 to 50 or more | A larger confirmed catalog, or towns that really differ | The same, plus a named person who keeps it current |
+| **Premium** | Up to 25 | A focused business: its services, proof, coverage and one clear journey | Confirmed facts for every page, and real proof or good approved photography |
+| **Growth** | 26 to 75 | A wider catalog, several customer groups, or towns that really differ | The same, plus a named person who keeps it current |
+| **Enterprise** | 76 to 200 or more, exact scope agreed per order | A large confirmed catalog with projects, guides, people or many locations | The same, plus a client content owner, a rollout plan and [samples approved first](#enterprise-samples-first) |
 
-- Start from the smallest band that answers the ten questions.
+**What counts:** content pages a visitor can open. Privacy, Terms, 404 and internal pages are included and listed, but not counted.
+
+- The package is a ceiling, not a target. Recommend the smallest one that answers the customer's questions, and say why. A 7-page site can be the right Premium site.
 - A page earns its place with its own intent, its own facts and its own call to action. If two pages would share most of their words, make one.
-- Tally's 108 built pages show range for a demo. They are not a target for a client.
+- Crossing into the next package after Gate 1 is a [change request](#change-requests).
+- [Tally](09-demo-patterns.md#tally-as-the-enterprise-example) shows Enterprise scale. It is a demo, not a target for a client.
+
+### Quote five parts separately
+
+A page count alone says little about the work. Every scope and quote lists these on their own lines, in [SITE-SPEC](templates/SITE-SPEC.md#scope-in-five-parts):
+
+| Part | Write down |
+| --- | --- |
+| **1. Published routes** | The number, and how it splits by page type |
+| **2. Layouts and page templates** | Which pages have a layout of their own, and which types share one. 40 service pages on one template are 40 routes and 1 template |
+| **3. Copy, photography and imagery** | Pages of original copy, client photos to edit, stock, generated pictures, and who supplies each |
+| **4. Features and integrations** | Each one by name, with its preview behavior and its live path. "None" is an answer |
+| **5. Launch phases and maintenance** | What goes live when, defect fixes included, and what ongoing care covers and excludes |
+
+Prices are set by the project owner. This handbook holds none.
+
+### Enterprise: samples first
+
+1. **List the major page types** at Gate 1, for example service, room, project, guide, location.
+2. **Finish one real sample of each**, with final copy, pictures, links, metadata and phone layout. Choose a typical page, not the easiest.
+3. **The client approves each sample** in writing. This is the first half of Gate 3. No batch of a type starts before its sample is approved.
+4. **Produce in batches** of one type, small enough to review properly. Ten to twenty pages is a good start (**Proposed**).
+5. **Check each page in the batch:** its own useful content, confirmed facts and coverage, no paragraph copied from a sister page, own title and description, links in and out.
+6. **QA each rollout** and keep the evidence: full build, links, duplicate titles, the journeys, the five widths on at least two pages of the type, the sample beside the finished pages. Gates 3 to 5 are given for each batch.
+7. **If a sample or batch fails,** fix the template or the brief before writing more pages.
+
+The structure, local pages and release steps are in [13](13-enterprise-architecture.md), which also applies to any order with more than one real location.
+
+Growth orders use the same steps when one type has more than ten pages.
 
 ## Deliverables
 
-Standard: responsive site, approved copy and images, working quote or request form, metadata, sitemap and robots file, launch checks, handover note, 30-day defect fix.
+What every package includes: responsive site, approved copy and images, working quote or request form, metadata, sitemap and robots file, launch checks, handover note, 30-day defect fix.
 
 Quoted separately: CRM work, online payment, live calendar booking, photo upload, paid ads, translations, ongoing content, professional photography, logo design from zero.
 
@@ -109,6 +140,7 @@ Not a change request: fixing our defects, correcting a fact we got wrong, small 
 
 - [ ] Each fact in the brief has a status, a website mark, a source and a date.
 - [ ] Each pending fact names who will answer and by when.
-- [ ] The inventory fits the paid band.
+- [ ] The inventory fits the agreed package.
+- [ ] The scope quotes the five parts separately.
 - [ ] The journey and signature feature, or "none", are written with a reason.
 - [ ] Gate 1 is approved in writing by the client and the project owner.

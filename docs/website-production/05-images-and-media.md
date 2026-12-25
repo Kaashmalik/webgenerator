@@ -51,6 +51,8 @@ Number every picture. The file name is the ID used everywhere else.
 
 **File names.** Lowercase words with hyphens. Start client files with the site ID, because all originals share one folder and IDs must be unique. Pairs end in `-before` and `-after`.
 
+**Lighting jobs** add three columns: time of day, lighting type, and real or concept. See the [example list and prompts](examples/LIGHTING-INSTALLER-SITE.md#shot-list).
+
 **Exception (G12):** the shared template looks for fixed names, `appliance-<drawing>.jpg`, `-card` and `-label`. Two template sites cannot have different photos until that is changed.
 
 ## Prompts

@@ -1,6 +1,6 @@
 # 02. Design and brand
 
-Covers **C. Brand and design**. Fill in [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md).
+Covers **C. Brand and design**. Fill in [DESIGN-DIRECTION](templates/DESIGN-DIRECTION.md) and [BRAND-APPROVAL](templates/BRAND-APPROVAL.md). Choose a composition with the [theme selector](10-theme-selector.md), and make the logo with the [logo and brand guide](11-logo-and-brand-guide.md).
 
 **Goal:** a visitor understands the business in five seconds, and no two of our sites look alike: not in structure, theme, pages or design. This holds for all 100 and more, across every industry.
 
@@ -8,8 +8,8 @@ Covers **C. Brand and design**. Fill in [DESIGN-DIRECTION](templates/DESIGN-DIRE
 
 1. Write what the visitor feels and needs on arrival. A cold house is different from a kitchen remodel.
 2. Propose **two genuinely different directions**. They must differ in hero, navigation, service page and at least three more of the twelve choices below. A new palette on one layout is one direction.
-3. Show each at 390 and 1440 px: homepage and one service page, with real headings and a real image or its prompt.
-4. Recommend one and say why in two sentences.
+3. Show each at 390 and 1440 px: homepage and one service page, with realistic copy and real image crops. What counts is in the [theme selector](10-theme-selector.md#step-3-show-it).
+4. Recommend one, with the logo, in a few sentences on usability, brand fit and speed.
 5. The client picks. Record the choice, the reason and the date. Keep the other as a reference and stop developing it.
 
 Drafts can be plain HTML, as in `design/directions/` (**Exists**). `design/shoot.sh` holds the earlier screenshot commands; read it before reuse.
@@ -58,6 +58,8 @@ These are starting points, **not themes and not a limit**. Using one does not ex
 | **Motion** | Damage to repair | Panel change | Light | Form progress | Photo change |
 | **Closest demo** | Tally | Mendwell | Dusk | None yet | None yet |
 
+Lighting work: see the [reference](09-demo-patterns.md#lighting-reference) and the [visual direction for installers](examples/LIGHTING-INSTALLER-SITE.md#visual-direction).
+
 **More directions to draw from:** field notebook, shop counter, parts catalog, town newspaper, blueprint, swatch book, season calendar, workshop wall, hotel guide, museum label, route map, recipe card. Take the idea of order and tone, not a costume.
 
 ## Originality test
@@ -95,8 +97,7 @@ Client sites never reuse a demo's drawings, invented people, logo or photos.
 
 ## Brand
 
-- Use the client's real logo if they have one. Ask for a vector file, and check it at header size and 16 px.
-- For a new wordmark, prefer live text plus one simple mark, as Tally and Mendwell do. Search the name first. A web search is not a trademark check, and the client owns that risk.
+- Logo: follow the [logo and brand guide](11-logo-and-brand-guide.md).
 - Fonts already in the repo: Archivo, Jost and Gabarito, all SIL Open Font License, self-hosted. A new font needs its license file in the build and a fallback sized to match, so text does not jump. See the `@font-face` rules in `apps/demo-punch-list/src/styles/theme.css`.
 - Colors go in tokens (`--color-accent`, `--color-focus` and so on). Shared parts read only tokens.
 
@@ -115,10 +116,11 @@ Client sites never reuse a demo's drawings, invented people, logo or photos.
 | 360 | No sideways scroll, no clipped buttons, headings wrap well |
 | 390 | The design reference for phones |
 | 768 | A real tablet layout, not a stretched phone |
+| 1024 | Small laptop and sideways tablet: the menu fits, nothing is squeezed |
 | 1280 and 1440 | The desktop reference |
 | 1920 | Content stays centered, photos stay sharp |
 
-The browser tests use 360, 768, 1280 and 1920 (**Exists**). Also look at a short phone held sideways: sticky parts must not cover the form.
+The shared browser tests use 360, 768, 1280 and 1920 (**Exists**). Acceptance uses 360, 390, 768, 1024 and 1440: see [WIDTH checks](07-qa-release-and-maintenance.md#design-acceptance). Also look at a short phone held sideways: sticky parts must not cover the form.
 
 ## Component defaults
 
@@ -165,5 +167,7 @@ Use it to explain a change: a card is selected, a repair is revealed, a panel is
 - [ ] Two directions shown, phone and desktop, homepage and service page.
 - [ ] Twelve choices written down for the chosen one, and its fingerprint in the registry.
 - [ ] Originality test passed against **every** site, with screenshots of the nearest three.
+- [ ] Logo shown in both real headers and at 16 and 32 px.
+- [ ] THEME and LOGO checks have results.
 - [ ] Colors measured for contrast.
 - [ ] Gate 2 approved by the client in writing.
