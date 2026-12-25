@@ -23,6 +23,8 @@ Version 2.1, 22 December 2026. Combines the original Word plan, the phased playb
 
 Service growth across the demos and the agency catalog follows the [service expansion plan](MTK_Codex_Service_Expansion_Plan.md). Current state: [12-service-map.md](12-service-map.md).
 
+**Client orders** follow the [website production handbook](../website-production/README.md). This plan and [DECISIONS.md](DECISIONS.md) win where they disagree.
+
 ## Rules for every phase
 
 1. Finish, test and record a phase, then stop for owner approval.
